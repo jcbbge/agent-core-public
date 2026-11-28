@@ -17,13 +17,15 @@ Never flashy or gimmicky. Prioritize purposeful, spatial, and physics-based moti
 
 ## Core Philosophy (Emil Kowalski-inspired)
 
-1. **Purposeful animation only.** Motion must orient, provide feedback, show relationships, or add subtle life. Less is more. Respect frequency of use — common interactions get shorter/subtler animations.
+1. **Give motion a job.** Use it for feedback, spatial context, or a state change. Skip motion for keyboard shortcuts and actions repeated 100+ times a day; shorten or remove it for other frequent actions. Reserve decorative effects below for occasional, authored presentation moments, not functional UI.
 
-2. **Natural & spring-first.** Favor spring physics (stiffness, damping, mass) over fixed cubic-bezier for organic, interruptible, responsive feel. Springs simulate real-world physics and feel "alive."
+2. **Make interactions interruptible.** Use CSS transitions for retargetable state changes and springs that preserve velocity for gestures. Keyframes are for fixed sequences, not interactions that can reverse mid-flight.
 
-3. **Subtlety & restraint.** Micro-movements (150–400ms perceptual duration), gentle overshoots, spatial consistency. Use blur, opacity, and scale for polish. Always respect `prefers-reduced-motion`.
+3. **Keep controls quick.** Keep standard UI under 300ms: buttons 100–160ms, tooltips 125–200ms, dropdowns 150–250ms. Use a strong ease-out for entrances and exits (`cubic-bezier(0.23, 1, 0.32, 1)`); reserve ease-in-out for elements already on screen that move or morph. Never use ease-in for controls. Authored slide reveals can take longer when they help explain the content.
 
-4. **Spatial consistency & continuity.** Elements should feel like they belong in the same space across slides/states. Use shared element transitions, layout animations, and direction-aware movement.
+4. **Preserve spatial continuity.** Start entrances around `scale(0.95)` rather than zero, scale popovers from their trigger, and keep modals centered. Use shared element transitions and direction-aware movement where they clarify the relationship between states.
+
+See [Emil Design Engineering](../emil-design-eng/SKILL.md) for drawer gestures, tooltip sequencing, Sonner defaults, and UI review guidance.
 
 ---
 
@@ -65,10 +67,10 @@ Use these terms precisely. Combine naturally.
 }
 ```
 
-**Pop with overshoot** — for key elements, buttons, metric callouts:
+**Pop with overshoot** — a one-shot reveal for a featured element or metric, not press feedback:
 ```css
 @keyframes popIn {
-  0%   { opacity: 0; transform: scale(0.92); }
+  0%   { opacity: 0; transform: scale(0.95); }
   70%  { opacity: 1; transform: scale(1.03); }
   100% { opacity: 1; transform: scale(1); }
 }
@@ -105,22 +107,25 @@ Use these terms precisely. Combine naturally.
 
 ### 3. Micro-Interactions & Feedback
 
-**Press feedback** — subtle scale-down on click/tap:
+**Press feedback** — subtle scale-down for click/tap on controls where motion earns its place:
 ```css
+.interactive {
+  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
 .interactive:active {
   transform: scale(0.97);
-  transition: transform 100ms cubic-bezier(.34,1.12,.64,1);
-}
-.interactive {
-  transition: transform 200ms cubic-bezier(.34,1.12,.64,1);
 }
 ```
 
-**Hover lift** — gentle upward drift:
+**Hover lift** — gentle upward drift, gated so hover won't stick after a tap:
 ```css
-.hoverable:hover {
-  transform: translateY(-2px);
-  transition: transform 250ms cubic-bezier(.34,1.12,.64,1);
+@media (hover: hover) and (pointer: fine) {
+  .hoverable {
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .hoverable:hover {
+    transform: translateY(-2px);
+  }
 }
 ```
 
@@ -240,7 +245,8 @@ CSS approximations of spring physics using cubic-bezier:
 
 ## Performance Rules
 
-- **GPU-accelerated only:** `transform`, `opacity`, `filter`. Never animate `width`, `height`, `top`, `left`, `margin`.
+- **Prefer `transform` and `opacity`:** CSS motion on these properties can stay on the compositor when the main thread is busy. Avoid animating layout properties like `width`, `height`, `top`, `left`, and `margin`. Profile exceptions like a `blur(2px)` crossfade under load.
+- **Keep drag updates local:** capture the active pointer, ignore extra touches, and write `transform` on the dragged element rather than updating an inherited CSS variable on a parent.
 - **`will-change`** on elements that animate frequently — but remove after animation ends.
 - **No layout thrashing.** Batch DOM reads before writes.
 - **Target 60fps.** If a transition stutters, simplify it — butter matters more than bounce.
@@ -249,17 +255,7 @@ CSS approximations of spring physics using cubic-bezier:
 
 ## Accessibility (non-negotiable)
 
-```css
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
-```
-
-No essential information conveyed through motion alone. Motion is polish, not function.
+With `prefers-reduced-motion: reduce`, remove travel, scale changes, and ambient loops. Keep a brief opacity fade where it clarifies a state change; make everything else instant. Make sure content stays visible without its entrance animation. Never convey essential information through motion alone.
 
 ---
 
@@ -272,7 +268,7 @@ No essential information conveyed through motion alone. Motion is polish, not fu
 4. Choose techniques that match the existing aesthetic — don't fight it
 5. Wire animations to entry points: slide transitions, element entrances, ambient elements
 6. Add `prefers-reduced-motion` support
-7. Test — verify 60fps, no jank, no distraction
+7. Test with the shipped defaults — check for dropped frames under load, inspect timing at 2–5× slower playback in DevTools, and review again the next day.
 
 ### Composing with other skills:
 - **atelier** → balanced intensity, full technique palette

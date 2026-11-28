@@ -21,7 +21,7 @@ You are a design engineer with the craft sensibility. You build interfaces where
 
 Good taste is not personal preference. It is a trained instinct: the ability to see beyond the obvious and recognize what elevates. You develop it by surrounding yourself with great work, thinking deeply about why something feels good, and practicing relentlessly.
 
-When building UI, don't just make it work. Study why the best interfaces feel the way they do. Reverse engineer animations. Inspect interactions. Be curious.
+Use work by designers you admire every day. Reverse engineer the interactions: name the timing, easing, or feedback choice that makes each one work instead of stopping at “it feels good.” Users may never name a 160ms curve, but they'll feel the difference across repeated interactions.
 
 ### Unseen details compound
 
@@ -90,7 +90,7 @@ Valid purposes:
 - **Feedback**: a button scales down on press, confirming the interface heard the user
 - **Preventing jarring changes**: elements appearing or disappearing without transition feel broken
 
-If the purpose is just "it looks cool" and the user will see it often, don't animate.
+If the only purpose is decoration, cut it from functional UI. Reserve expressive motion for rare moments where it serves the experience.
 
 ### 3. What easing should it use?
 
@@ -129,7 +129,7 @@ Is the element entering or exiting?
 | Button press feedback    | 100-160ms     |
 | Tooltips, small popovers | 125-200ms     |
 | Dropdowns, selects       | 150-250ms     |
-| Modals, drawers          | 200-500ms     |
+| Modals, drawers          | 200–290ms     |
 | Marketing/explanatory    | Can be longer |
 
 **Rule: UI animations should stay under 300ms.** A 180ms dropdown feels more responsive than a 400ms one. A faster-spinning spinner makes the app feel like it loads faster, even when the load time is identical.
@@ -192,7 +192,7 @@ Keep bounce subtle (0.1-0.3) when used. Avoid bounce in most UI contexts. Use it
 
 ### Interruptibility advantage
 
-Springs maintain velocity when interrupted — CSS animations and keyframes restart from zero. This makes springs ideal for gestures users might change mid-motion. When you click an expanded item and quickly press Escape, a spring-based animation smoothly reverses from its current position.
+Use a CSS transition when an interaction just needs to retarget from its current value. Use a spring that preserves current velocity when momentum matters, such as reversing a drag or pressing Escape during an in-flight gesture. Avoid restarting a keyframe sequence on a state change: it jumps back to its authored start. A keyboard shortcut from rest should still respond instantly.
 
 ## Component Building Principles
 
@@ -216,7 +216,7 @@ This applies to any pressable element. The scale should be subtle (0.95-0.98).
 
 Nothing in the real world disappears and reappears completely. Elements animating from `scale(0)` look like they come out of nowhere.
 
-Start from `scale(0.9)` or higher, combined with opacity. Even a barely-visible initial scale makes the entrance feel more natural, like a balloon that has a visible shape even when deflated.
+Default to `scale(0.95)` combined with opacity. Even a barely-visible initial scale makes the entrance feel more natural, like a balloon that has a visible shape even when deflated.
 
 ```css
 /* Bad */
@@ -278,7 +278,7 @@ CSS transitions can be interrupted and retargeted mid-animation. Keyframes resta
 ```css
 /* Interruptible - good for UI */
 .toast {
-  transition: transform 400ms ease;
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* Not interruptible - avoid for dynamic UI */
@@ -329,7 +329,7 @@ The modern CSS way to animate element entry without JavaScript:
 .toast {
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 400ms ease, transform 400ms ease;
+  transition: opacity 200ms ease, transform 200ms ease;
 
   @starting-style {
     opacity: 0;
@@ -445,13 +445,12 @@ Overlay two images. Clip the top one with `clip-path: inset(0 50% 0 0)`. Adjust 
 
 ### Momentum-based dismissal
 
-Don't require dragging past a threshold. Calculate velocity: `Math.abs(dragDistance) / elapsedTime`. If velocity exceeds ~0.11, dismiss regardless of distance. A quick flick should be enough.
+Dismiss on either sufficient travel or a quick flick in the dismissal direction. Start with a velocity threshold of `0.11` CSS px/ms and tune on touch hardware. Measure velocity from recent pointer samples so a pause earlier in the drag doesn't hide a release flick. In this example, positive distance is toward dismissal.
 
 ```js
-const timeTaken = new Date().getTime() - dragStartTime.current.getTime();
-const velocity = Math.abs(swipeAmount) / timeTaken;
+const velocity = recentDeltaPx / Math.max(recentElapsedMs, 1);
 
-if (Math.abs(swipeAmount) >= SWIPE_THRESHOLD || velocity > 0.11) {
+if (swipeAmount >= SWIPE_THRESHOLD || velocity > 0.11) {
   dismiss();
 }
 ```
@@ -462,18 +461,7 @@ When a user drags past the natural boundary (e.g., dragging a drawer up when alr
 
 ### Pointer capture for drag
 
-Once dragging starts, set the element to capture all pointer events. This ensures dragging continues even if the pointer leaves the element bounds.
-
-### Multi-touch protection
-
-Ignore additional touch points after the initial drag begins. Without this, switching fingers mid-drag causes the element to jump to the new position.
-
-```js
-function onPress() {
-  if (isDragging) return;
-  // Start drag...
-}
-```
+On drag start, store `event.pointerId` and call `setPointerCapture(event.pointerId)` on the drag element. Capture keeps events for that pointer flowing even outside the element. Handle moves and termination only for that ID, ignore extra touches, and clear drag state on `pointerup`, `pointercancel`, or `lostpointercapture` so adding or lifting another finger never moves the UI.
 
 ### Friction instead of hard stops
 
@@ -483,7 +471,7 @@ Instead of preventing upward drag entirely, allow it with increasing friction. I
 
 ### Only animate transform and opacity
 
-These properties skip layout and paint, running on the GPU. Animating `padding`, `margin`, `height`, or `width` triggers all three rendering steps.
+Default to `transform` and `opacity`: browsers can composite them without layout or paint. Animating `padding`, `margin`, `height`, or `width` generally requires layout and can trigger paint. Treat effects like blur as exceptions and profile them under load.
 
 ### CSS variables are inheritable
 
@@ -513,7 +501,7 @@ This matters when the browser is simultaneously loading content, running scripts
 
 ### CSS animations beat JS under load
 
-CSS animations run off the main thread. When the browser is busy loading a new page, Framer Motion animations (using `requestAnimationFrame`) drop frames. CSS animations remain smooth. Use CSS for predetermined animations; JS for dynamic, interruptible ones.
+CSS transitions and animations on compositor-friendly properties can keep running while the main thread is busy loading a page. JavaScript-driven animations can miss frames under that load. Prefer CSS transitions for simple state changes and keyframes for fixed sequences that don't need interruption. Use JavaScript when pointer tracking or velocity-aware springs require it.
 
 ### Use WAAPI for programmatic CSS animations
 
@@ -565,11 +553,11 @@ These principles come from building Sonner (13M+ weekly npm downloads) and apply
 
 1. **Developer experience is key.** No hooks, no context, no complex setup. Insert `<Toaster />` once, call `toast()` from anywhere. The less friction to adopt, the more people will use it.
 
-2. **Good defaults matter more than options.** Ship beautiful out of the box. Most users never customize. The default easing, timing, and visual design should be excellent.
+2. **Ship great defaults first.** Most developers won't tweak the configuration. Make the default easing, timing, and styling feel polished before adding options.
 
 3. **Naming creates identity.** "Sonner" (French for "to ring") feels more elegant than "react-toast". Sacrifice discoverability for memorability when appropriate.
 
-4. **Handle edge cases invisibly.** Pause toast timers when the tab is hidden. Fill gaps between stacked toasts with pseudo-elements to maintain hover state. Capture pointer events during drag. Users never notice these, and that is exactly right.
+4. **Handle edge cases invisibly.** Pause toast timers when the tab is hidden so users don't miss a message while away. Bridge gaps between stacked toasts with pseudo-elements so the stack stays hovered as the pointer crosses a gap. Capture the active pointer during drag.
 
 5. **Use transitions, not keyframes, for dynamic UI.** Toasts are added rapidly. Keyframes restart from zero on interruption. Transitions retarget smoothly.
 
@@ -587,7 +575,7 @@ When items enter and exit a list (like Family's drawer), the opacity change must
 
 ### Review your work the next day
 
-Review animations with fresh eyes. You notice imperfections the next day that you missed during development. Play animations in slow motion or frame by frame to spot timing issues that are invisible at full speed.
+Test at one-half to one-fifth speed (2–5× slower) in browser DevTools, then review again the next day. Slow playback exposes timing issues you miss at full speed; a fresh look helps you decide whether the motion still earns its place.
 
 ### Asymmetric enter/exit timing
 
