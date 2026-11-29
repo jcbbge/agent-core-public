@@ -1,10 +1,6 @@
 # Rex configuration
 
-Josh’s Rex and teerex configuration lives in [rexconfig](https://github.com/jcbbge/rexconfig).
-Clone it at `~/rexconfig` and follow its README and `./install [--check]`.
-
-The agent commands (`rex <agent>`, `start-work`, `agent-send`, `agent-read`, ...) and the
-rex-context hook live in rexconfig too (`~/rexconfig/bin`, `~/rexconfig/hooks`), linked on PATH by its install.
-The role files live here in `primitives/directives/<role>/`, the brief template in `primitives/tools/agent-messaging/`;
+Hive's Rex config is the plain file `~/.config/rex/config.lua` (2026-11-29); M5's is `~/.config/rex/init.lua`.
+They are no longer installed from rexconfig. rexconfig's agent commands (`agent-send`, `start-work`, `inbox`, ...)
+and its Python were retired. Work runs as Rivet work units (`~/.config/agent-policy/WORK-UNITS.md`).
 `rex/tests` holds only the engine-host guard test. This repository does not install Rex config.
-
