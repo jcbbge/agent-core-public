@@ -1,0 +1,8 @@
+{
+  "openapi":"3.1.0",
+  "info":{"title":"Made Well synthetic continuity pilot","version":"0.1.0"},
+  "paths":{
+    "/pilot":{"post":{"operationId":"startSyntheticBrainstorm","summary":"Start the one disposable fictional Made Well brainstorm and return its durable work handle","responses":{"200":{"description":"Work handle","content":{"application/json":{"schema":{"type":"object","additionalProperties":true}}}}}}},
+    "/pilot/{itemId}":{"get":{"operationId":"resumeSyntheticBrainstorm","summary":"Recover a synthetic Made Well brainstorm's original intent, live alternatives and next move by work handle","parameters":[{"in":"path","name":"itemId","required":true,"schema":{"type":"integer","minimum":1}}],"responses":{"200":{"description":"Scoped saved brainstorm context","content":{"application/json":{"schema":{"type":"object","additionalProperties":true}}}}}}}
+  }
+}

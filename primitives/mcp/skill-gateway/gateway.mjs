@@ -1,0 +1,61 @@
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { createHash, timingSafeEqual } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+const packs = [
+  { id: 'frame', title: 'Find the real problem', when: 'The request is fuzzy or assumes a fix. Separate the desired outcome from the proposed solution.', skills: [
+    ['brainstorm', 'Enter the thread'], ['reframing-problems', 'Find the real outcome'], ['exploring-possibilities', 'Open distinct routes'],
+  ] },
+  { id: 'redesign', title: 'Design the 10× version', when: 'The current solution is competent but limited. Change the mechanism, not just the feature count.', skills: [
+    ['creative-systems-thinking', 'Change the representation or boundary'], ['find-the-unlock', 'Find the high-leverage change'], ['madewell-applying-lenses', 'Compare developer, user, and agent impact'],
+  ] },
+  { id: 'stress', title: 'Stress-test a plan', when: 'There is a concrete proposal. Find the assumptions and failure paths that would change the decision.', skills: [
+    ['challenging-assumptions', 'Identify load-bearing assumptions'], ['detecting-blind-spots', 'Find unowned risks'], ['think-critically', 'Compare evidence and choose'],
+  ] },
+];
+
+// Read the curated snapshot at startup. Requests never supply a path, URL or Git ref.
+export async function start({ snapshot, revision, port = 8781, host = '127.0.0.1', token }) {
+  if (host !== '127.0.0.1' && !token) throw Error('A gateway token is required for non-loopback binding');
+  const bearer = token && Buffer.from(`Bearer ${token}`);
+  if (!/^[a-f0-9]{40}$/.test(revision ?? '')) throw Error('A full Agent Core commit is required');
+  const pin = (await readFile(new URL('REVISION', snapshot), 'utf8')).trim();
+  if (pin !== revision) throw Error('Snapshot revision mismatch');
+  const skills = new Map();
+  for (const pack of packs) for (const [id] of pack.skills) {
+    const path = `primitives/skills/${id}/SKILL.md`;
+    const bytes = await readFile(new URL(path, snapshot));
+    if (bytes.length > 48 * 1024) throw Error(`Oversize skill: ${id}`);
+    skills.set(id, { id, path, revision, sha256: createHash('sha256').update(bytes).digest('hex'), instructions: bytes.toString('utf8') });
+  }
+  const catalog = { revision, selectionRule: 'Choose by the current obstacle; return no pack for direct lookups, routine execution, or no clear fit. Order is guidance, not automatic activation.', packs: packs.map(({skills: members, ...card}) => ({...card, skills: members.map(([id, role]) => ({id, role}))})) };
+  const server = createServer((req, res) => {
+    const json = (status, value) => res.writeHead(status, {'content-type':'application/json; charset=utf-8', 'cache-control':'no-store'}).end(JSON.stringify(value));
+    const supplied = Buffer.from(req.headers.authorization ?? '');
+    if (bearer && (supplied.length !== bearer.length || !timingSafeEqual(supplied, bearer))) return json(401, {error:'unauthorized'});
+    if (req.method !== 'GET') return json(405, {error:'read only'});
+    if (!req.url?.startsWith('/') || req.url.startsWith('//') || req.url.includes('\\')) return json(400, {error:'invalid target'});
+    const url = new URL(`http://service.invalid${req.url}`);
+    if (url.pathname !== req.url.split('?')[0]) return json(400, {error:'invalid path'});
+    if (url.pathname === '/packs' && !url.search) return json(200, catalog);
+    const matched = /^\/packs\/([a-z]+)$/.exec(url.pathname);
+    const pack = packs.find(x => x.id === matched?.[1]);
+    if (!pack) return json(404, {error:'unknown pack'});
+    const refs = url.searchParams.getAll('revision');
+    const selected = url.searchParams.getAll('skill');
+    if ([...url.searchParams.keys()].some(k => !['revision','skill'].includes(k)) || refs.length !== 1 || selected.length > 1) return json(400, {error:'one revision and at most one skill required'});
+    if (refs[0] !== revision) return json(409, {error:'revision changed; refresh discovery'});
+    const ids = pack.skills.map(([id]) => id);
+    if (selected.length && !ids.includes(selected[0])) return json(404, {error:'unknown skill in pack'});
+    return json(200, { pack:pack.id, revision, activation:false, skills:(selected.length ? selected : ids).map(id => skills.get(id)) });
+  });
+  return await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(port, host, () => resolve(server));
+  });
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  await start({snapshot:new URL('./snapshot/', import.meta.url), revision:process.env.AGENT_CORE_REVISION, port:Number(process.env.PORT ?? 8781), host:process.env.HOST ?? '127.0.0.1', token:process.env.GATEWAY_TOKEN});
+}
