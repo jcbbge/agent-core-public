@@ -28,6 +28,14 @@ To rebuild, stage `gateway.mjs` and `openapi.json` into a scoped release directo
 
 Observed: ephemeral Pi created item 1 through Executor and received revision `4dab5b9ea1398ed8a0ef208a6b21cfc46b7a3fb1931d639f99de48def13f5aba`. Ephemeral Codex received only handle 1 and recovered the same revision, the original intent, two live alternatives and the next question through Executor. No live Made Well data or transcript moved. The proof registration, container, state volume and directory were removed and checked absent. A permanent private-work connection would need explicit identity and workspace authorization, not this synthetic harness.
 
+## Awareness and point-of-need pilot
+
+`agent-cue.md` is the canonical cross-harness cue. `install-cue.mjs` places a marked, idempotent copy in the installed global instructions without replacing other policy; use the actual symlink paths so shared targets are updated once. Rivet's agent-guide reads the same canonical cue from the Hive Agent Core checkout. OpenCode's launcher reads the existing Executor member auth helper at launch (not persisted in the config); the OpenCode remote server config uses `{env:AGENT_CORE_EXECUTOR_AUTH}`. Claude's normal MCP permissions still apply. Do not grant broad unattended permissions merely to make a proof pass.
+
+Made Well's canonical planning handoff can suggest the `stress` pack, in its existing framing field. It grants no authority and never injects skill instructions. `handoff-smoke.mjs` runs from the installed Made Well checkout against a disposable local store. It records a real planning handoff, checks no recommendation is shown at Landing, then compares fresh Pi sessions with and without just the cue. Routine control: arithmetic with no Executor calls. Run on macOS with `TMPDIR=/private/tmp` and the installed Node 24.22.1 (or later compatible version).
+
+Quick comparison: on a lost-response/retry proposal, both agents independently caught duplicate POSTs and proposed the same idempotency check. Neither called Executor; routine arithmetic also did not. This validates the delivery seam and abstention, not an answer-quality improvement. Leave the recommendation confined to planning pending stronger evidence.
+
 ## Local replay
 
 `node primitives/mcp/skill-gateway/replay.mjs` uses the operator's local archives and Qwen models, with requests fixed to loopback. It takes 12 short screened excerpts, three each from Pi, Codex, Claude Code, and OpenCode. It prints anonymous rows and aggregates only. Heuristic screening is not a guarantee of redaction; never point it at a remote model or shared logs. The sample is purposive, not representative. Separate blind Qwen 30B labels are not human ground truth.

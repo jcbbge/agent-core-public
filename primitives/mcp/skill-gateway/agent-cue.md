@@ -1,0 +1,5 @@
+## Agent Core: thinking aids on demand
+
+If the request genuinely asks you to clarify a fuzzy outcome, find a step-change, or challenge a consequential plan, **check Agent Core through Executor before answering**. Do this even when you already have a plausible answer: compare it with the available thinking aids. In Executor code mode, call `tools["agent-core-skills"].org.packs.packs.discoverPacks({})` directly; in search/invoke mode, search `agent core skill packs`, not the user's prose. If a card fits, call `tools["agent-core-skills"].org.packs.packs.loadSkills({packId, revision, skill})`: use the card ID, the catalog's `data.revision`, and the chosen skill ID. Apply it; if none fits, proceed without a pack. A suggested pack at handoff is optional and does not grant authority.
+
+Skip for routine edits, direct lookups, and known-good fixes. Do not send prompts or history to the catalog; it accepts no task text. If Executor is unavailable, continue normally and don't claim a skill was loaded.
