@@ -7,8 +7,8 @@ description: Pointer to the current Rex skill. Rex is the terminal control plane
 
 The maintained Rex skill is `~/rexconfig/skills/rex/SKILL.md`, linked into Claude Code as `~/.claude/skills/rex`. Use that one.
 
-Current state (2026-11-29):
-- Rex is a view and execution surface only. Work is Rivet work units (`rivet-unit`, see `~/.config/agent-policy/WORK-UNITS.md`); task lists are Rivet `taskList` actors (`rivet-tasks`).
+On the M5/hive installation, `~/.config/agent-policy/WORKFLOW.md` is the current operating guide.
+- Rex is a view and execution surface. Use M5 **Work: Open Work…** or `rivet-unit status KEY --evidence` first; the WorkUnit owns the verdict. DONE, LANDED and LIVE are separate, unknown is not NO, and a missing pane is not missing work. The old task lists are historical.
 - Retired with the old rexconfig agent tooling, and not to be used or rebuilt: `agent-send`, `agent-ask`, `agent-open/run/close/role`, `inbox`, `deck`, `note`, `scratch`, `start-work`, `task-view`, seats, Python applets, `rex-orphans` (a reaper).
-- Hive's Rex config (`~/.config/rex/config.lua`) keeps the leaf plugin, the agents palette, the pane close, documents and the launcher. The work-unit Rex view (one tab per depth-1 task) is foundation item 7, not built yet.
+- Hive projects can have an owned WorkUnit overview and depth-1 tabs. A read does not need to create any tab. Preserve operator panes and verify cleanup for resources you create.
 - Everything new is Effect + TypeScript. No Python.
