@@ -13,6 +13,9 @@ const packs = [
   { id: 'stress', title: 'Stress-test a plan', when: 'There is a concrete proposal. Find the assumptions and failure paths that would change the decision.', skills: [
     ['challenging-assumptions', 'Identify load-bearing assumptions'], ['detecting-blind-spots', 'Find unowned risks'], ['think-critically', 'Compare evidence and choose'],
   ] },
+  { id: 'vps', title: 'Run a server as its oracle', when: 'You manage, maintain, tune or health-check a VPS, decide whether host load means work should wait, or write the vps - report. A role pack: load it for the whole job.', skills: [
+    ['vps-oracle', 'Own the host without spending operator attention'], ['self-hosting-vps-ubuntu', 'Hardening and setup reference'],
+  ] },
 ];
 
 // Read the curated snapshot at startup. Requests never supply a path, URL or Git ref.
@@ -29,7 +32,7 @@ export async function start({ snapshot, revision, port = 8781, host = '127.0.0.1
     if (bytes.length > 48 * 1024) throw Error(`Oversize skill: ${id}`);
     skills.set(id, { id, path, revision, sha256: createHash('sha256').update(bytes).digest('hex'), instructions: bytes.toString('utf8') });
   }
-  const catalog = { revision, selectionRule: 'Choose by the current obstacle; return no pack for direct lookups, routine execution, or no clear fit. Order is guidance, not automatic activation.', packs: packs.map(({skills: members, ...card}) => ({...card, skills: members.map(([id, role]) => ({id, role}))})) };
+  const catalog = { revision, selectionRule: 'Thinking packs: choose by the current obstacle; return no pack for direct lookups, routine execution, or no clear fit. Role packs (vps): load when you take on that role. Order is guidance, not automatic activation.', packs: packs.map(({skills: members, ...card}) => ({...card, skills: members.map(([id, role]) => ({id, role}))})) };
   const server = createServer((req, res) => {
     const json = (status, value) => res.writeHead(status, {'content-type':'application/json; charset=utf-8', 'cache-control':'no-store'}).end(JSON.stringify(value));
     const supplied = Buffer.from(req.headers.authorization ?? '');

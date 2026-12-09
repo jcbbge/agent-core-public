@@ -4,7 +4,7 @@
 
 ## Interfaces
 
-- `GET /packs` returns three compact cards and one full Git revision. The agent chooses a card or no pack; there is no mandatory classifier or inference call.
+- `GET /packs` returns compact cards (three thinking packs and the `vps` role pack) and one full Git revision. The agent chooses a card or no pack; there is no mandatory classifier or inference call.
 - `GET /packs/{packId}?revision=<pin>&skill=<optional-id>` returns one curated member, or the ordered pack if `skill` is omitted. Every body includes its source path, revision and SHA-256. Wrong pins and out-of-scope IDs fail. No arbitrary paths, file listing, scripts, or external fetch.
 - The pilot serves `SKILL.md` only. Supporting references and assets are not exposed; do not claim a fully provisioned native skill if a selected specialist requires them.
 

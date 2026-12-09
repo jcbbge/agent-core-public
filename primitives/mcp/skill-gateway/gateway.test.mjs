@@ -22,7 +22,7 @@ test('discover without bodies, read exact pinned instructions, reject out-of-sco
     assert.equal((await fetch(`${base}/packs`)).status,401);
     const call = (path, init) => fetch(`${base}${path}`, {...init,headers:{authorization:'Bearer test-token'}});
     const result = await (await call('/packs')).json();
-    assert.deepEqual(result.packs.map(p=>p.id), ['frame','redesign','stress']);
+    assert.deepEqual(result.packs.map(p=>p.id), ['frame','redesign','stress','vps']);
     assert.equal(JSON.stringify(result).includes('instructions'), false);
     assert.match(result.selectionRule, /no pack/);
     const loaded = await (await call(`/packs/frame?revision=${revision}&skill=reframing-problems`)).json();

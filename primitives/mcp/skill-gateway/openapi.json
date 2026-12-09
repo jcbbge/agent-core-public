@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": { "title": "Agent Core skill packs", "version": "0.1.0", "description": "Discover curated Agent Core thinking packs by situation. No skill bodies returned until requested; no activation or execution." },
   "paths": {
-    "/packs": { "get": { "operationId": "discoverPacks", "summary": "Discover three Agent Core skill packs; choose a pack by the current obstacle or abstain", "responses": { "200": { "description": "Compact pack cards and pinned source revision", "content": { "application/json": { "schema": { "type": "object", "additionalProperties": true } } } } } } },
+    "/packs": { "get": { "operationId": "discoverPacks", "summary": "Discover Agent Core skill packs (thinking packs and role packs); choose a pack by the current obstacle or role, or abstain", "responses": { "200": { "description": "Compact pack cards and pinned source revision", "content": { "application/json": { "schema": { "type": "object", "additionalProperties": true } } } } } } },
     "/packs/{packId}": { "get": { "operationId": "loadSkills", "summary": "Load selected pinned Agent Core skill instructions without executing them", "parameters": [
-      { "name": "packId", "in": "path", "required": true, "schema": { "type": "string", "enum": ["frame", "redesign", "stress"] } },
+      { "name": "packId", "in": "path", "required": true, "schema": { "type": "string", "enum": ["frame", "redesign", "stress", "vps"] } },
       { "name": "revision", "in": "query", "required": true, "schema": { "type": "string" }, "description": "Exact revision from discoverPacks" },
       { "name": "skill", "in": "query", "schema": { "type": "string" }, "description": "Optional skill ID to load only that member of the selected pack" }
     ], "responses": { "200": { "description": "Selected SKILL.md texts and provenance", "content": { "application/json": { "schema": { "type": "object", "additionalProperties": true } } } } } } }
