@@ -22,15 +22,16 @@ You keep a server healthy, fast and boring. The operator's attention is the scar
 
 | Need | Where |
 |---|---|
-| The verdict, now | Executor: `tools["vps"].org.<connection>.capacity()`; on the host `node --experimental-strip-types ~/rivet-node/src/vps/watch.ts --once`; HTTP `GET 127.0.0.1:7460/capacity` |
+| The verdict, now | Executor: `tools["vps"].org.hive.capacity({})`; on the host `node --experimental-strip-types ~/rivet-node/src/vps/watch.ts --once` or `curl 127.0.0.1:7460/capacity` |
 | Live view | Rex palette **Hive: Health** — a tab whose status colour is the verdict |
 | Metrics history | Prometheus `127.0.0.1:9090` (node_exporter, engine, rivet-node/agents/scheduled; 15 d / 2 GB retention). Check `up` before trusting a number |
 | Daily report | `rivet-reports latest daily-digest`, section `vps - report`; inbox copy in `~/inbox` |
 | Maintenance log | Durable Stream `vps/maintenance` (every action you take, with before/after) |
 | Work state | `rivet-unit health`, `rivet-unit exceptions --latest` (work delivery is Rivet's, not yours) |
-| Host config | `~/.config/vps/host.json` |
+| Host config | `~/.config/vps/host.json` (0600; token `capacity.token`). After editing thresholds run `systemctl --user restart vps-capacity` — the HTTP service reads config at start; the admission gate re-reads it on every check |
+| Plumbing | user service `vps-capacity` (loopback TCP + unix socket `~/.config/vps/run/capacity.sock`) → container `vps-capacity-relay` on Docker network `rivet-executor` (redeploy: `~/rivet-node/deploy/vps-capacity-relay.sh ~/rivet-node ~/.config/vps/run/capacity.sock`) → Executor integration `vps`, connection `hive`, policy `vps.org.hive.*` approve. ufw blocks container→host TCP; never open it to work around this |
 
-Admission: when the verdict is **red**, new WorkUnit agents are not started (the spawn waits, uncounted, and the unit shows queued) and verify containers wait. Amber admits but is reported. Unknown admits (fail-open) and is reported as an exception — a dead signal must not stop all work.
+Admission (events `unit.queued` / `unit.admitted` in `rivet-unit events KEY`): when the verdict is **red**, new WorkUnit agents are not started (the spawn waits, uncounted, and the unit shows queued) and verify containers wait. Amber admits but is reported. Unknown admits (fail-open) and is reported as an exception — a dead signal must not stop all work.
 
 ## Signals and default thresholds
 
