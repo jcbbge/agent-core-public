@@ -14,7 +14,7 @@ const packs = [
     ['challenging-assumptions', 'Identify load-bearing assumptions'], ['detecting-blind-spots', 'Find unowned risks'], ['think-critically', 'Compare evidence and choose'],
   ] },
   { id: 'vps', title: 'Run a server as its oracle', when: 'You manage, maintain, tune or health-check a VPS, decide whether host load means work should wait, or write the vps - report. A role pack: load it for the whole job.', skills: [
-    ['vps-oracle', 'Own the host without spending operator attention'], ['self-hosting-vps-ubuntu', 'Hardening and setup reference'],
+    ['vps-oracle', 'Own the host without spending operator attention'],
   ] },
 ];
 

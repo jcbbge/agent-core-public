@@ -52,6 +52,7 @@ Tune thresholds from evidence (a month of PSI vs incidents), record the change a
 
 ### Daily (before the 06:00 digest)
 - Read the verdict, `up` for every Prometheus target, failed systemd user units, container restarts, disk/inode use, Docker reclaimable space, journal size.
+- Backups: `rivet-backup.timer` produced a new completed set within 26 h with valid `SHA256SUMS` and an off-host copy. Missing or stale is reported, never assumed.
 - Safe actions when over limit: prune Docker build cache down to the configured keep size; remove stopped `rivet-sandbox-*` / `rivet-verify-*` containers older than a day; remove dangling images; vacuum the user journal.
 - Write the `vps - report` section (format below).
 
@@ -63,7 +64,7 @@ Tune thresholds from evidence (a month of PSI vs incidents), record the change a
 ### Monthly (1st)
 - 30-day capacity review: is the box right-sized for the work? (cost vs. queued hours).
 - Threshold calibration against the month's incidents.
-- Backup/restore readiness: provider snapshots, data volumes, config. An untested backup is reported as missing.
+- Backup/restore readiness: restore a real backup into an isolated target and read it back; provider snapshots, data volumes, DB dumps (`backlog-db`, Arc Electric). An untested backup is reported as missing.
 - Security review: open ports, SSH config, failed logins, kernel age, unattended-upgrades state.
 
 ## Safe-action catalogue (no approval needed)
@@ -73,6 +74,8 @@ User-level and Docker actions only, each logged with before/after:
 - `journalctl --user --vacuum-size` to the configured size.
 - Restart a crashed or unhealthy user service after a deploy (`systemctl --user restart …`) — never start something that was deliberately stopped.
 - Edit thresholds in the host config when evidence supports it.
+
+Rules of evidence: reclaimable is not safe to delete (know owner and age first); preserve incident evidence before pruning or rotating; capacity is not demand (memory pressure caps measured demand); never reboot to erase symptoms.
 
 Never on your own: anything needing sudo (apt, kernel, reboot, firewall, sshd), deleting volumes or data, changing Prometheus/compose, resizing or buying servers, touching work units or their containers while they run. These become proposals.
 
@@ -101,5 +104,5 @@ Rules: under 120 words; numbers with units and timestamps; at most three proposa
 
 If any step needs a host literal in code, that is a bug: move the value to the host config.
 
-## Related
-- `self-hosting-vps-ubuntu` — hardening reference (UFW, Fail2ban, SSH, unattended upgrades). Its commands assume sudo; on hive they are proposals.
+## Hardening
+UFW, Fail2ban, SSH keys only, unattended-upgrades: all need sudo, so on hive each gap is a proposal.
