@@ -1,0 +1,16 @@
+{"seq":14,"atMs":1795883875600,"unit":1,"method":"workflow.awaitReceipts","phase":"start","run":1}
+{"seq":1,"atMs":1795883875800,"unit":2,"method":"agent.release","phase":"start","run":1,"detail":"fixture-only private payload"}
+{"seq":2,"atMs":1795883876120,"unit":2,"method":"agent.release","phase":"end","run":1}
+{"seq":12,"atMs":1795883876300,"unit":2,"method":"workflow.notifyParent","phase":"point"}
+{"seq":3,"atMs":1795883876720,"unit":1,"method":"workflow.reap","phase":"start","run":1}
+{"seq":4,"atMs":1795883877009,"unit":1,"method":"destroy.unit","phase":"start","run":1}
+{"seq":5,"atMs":1795883877710,"unit":3,"method":"destroy.path","phase":"error","run":1}
+{"seq":6,"atMs":1795883877650,"unit":3,"method":"destroy.path","phase":"start","run":1}
+{"seq":7,"atMs":1795883878020,"unit":1,"method":"destroy.unit","phase":"end","run":1}
+{"seq":7,"atMs":1795883878020,"unit":1,"method":"destroy.unit","phase":"end","run":1}
+{"seq":8,"atMs":1795883878360,"unit":3,"method":"destroy.path","phase":"start","run":2}
+{"seq":9,"atMs":1795883878720,"unit":3,"method":"destroy.path","phase":"end","run":2}
+{"seq":13,"atMs":1795883879000,"unit":3,"method":"workflow.notifyParent","phase":"point"}
+{"seq":15,"atMs":1795883879270,"unit":1,"method":"workflow.awaitReceipts","phase":"end","run":1}
+{"seq":10,"atMs":1795883879430,"unit":1,"method":"workflow.reap","phase":"end","run":1}
+{"seq":11,"unit":1,"method":"workflow.reap","phase":"end"}
