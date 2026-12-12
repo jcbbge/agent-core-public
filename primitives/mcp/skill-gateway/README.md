@@ -1,12 +1,33 @@
-# Agent Core skill gateway pilot
+# Agent Core through Executor
 
-**Outcome:** A fresh agent discovers a useful pack by situation, loads only the relevant pinned instructions, and abstains when a pack is not needed. Executor is the shared entry point; Agent Core remains the source of the skill instructions. This is not native skill activation.
+Agent Core owns the source files. Executor provides discovery and retrieval through MCP. The existing `agent-core-skills` integration serves curated packs. Release 0.2 adds all four primitive kinds under the same connection. Scripts, tool guides and MCP setup instructions are returned as data. Running a program or connecting a memory service requires its own authorized interface.
 
 ## Interfaces
 
 - `GET /packs` returns compact cards (three thinking packs and the `vps` role pack) and one full Git revision. The agent chooses a card or no pack; there is no mandatory classifier or inference call.
 - `GET /packs/{packId}?revision=<pin>&skill=<optional-id>` returns one curated member, or the ordered pack if `skill` is omitted. Every body includes its source path, revision and SHA-256. Wrong pins and out-of-scope IDs fail. No arbitrary paths, file listing, scripts, or external fetch.
-- The pilot serves `SKILL.md` only. Supporting references and assets are not exposed; do not claim a fully provisioned native skill if a selected specialist requires them.
+- `GET /primitives` (`discoverPrimitives`) filters by optional `kind` (`skills`, `commands`, `tools`, `mcp`) and `q` (all words, case insensitive). For another page repeat the query with the returned `revision` and `offset: nextOffset`. Stop at null.
+- `GET /primitives/read` (`readPrimitive`) takes the card's `kind`, `id` and the discovery `revision`. The first response includes the entry and a list of available files. Supply an exact `file` from that list to read it. For long text, continue with the same arguments and `offset: nextOffset`. The SHA-256 covers the complete original file. Binary responses carry base64 `data` and byte `size`. A 409 requires fresh discovery and a new read from the beginning.
+
+Use the connected Executor server's `tools.search` to resolve both operation paths. After release, run this in Executor code mode with the ordinary member connection.
+
+```ts
+const find = async (name: string) => {
+  const { items } = await tools.search({ namespace: "agent-core-skills", query: name });
+  const match = items.find(item => item.path.endsWith("." + name));
+  if (!match) throw Error("Operation unavailable: " + name);
+  return tools[match.path];
+};
+const discover = await find("discoverPrimitives");
+const read = await find("readPrimitive");
+const cards = await discover({ kind: "skills", q: "visualizing-system-telemetry" });
+if (!cards.ok) return cards.error;
+const { revision, items } = cards.data;
+const card = items.find(item => item.id === "visualizing-system-telemetry");
+if (!card) throw Error("Telemetry skill missing");
+const ref = await read({ kind: card.kind, id: card.id, revision, file: "references/work-unit-streams.md" });
+return ref.ok ? [revision, ref.data.path, ref.data.sha256] : ref.error;
+```
 
 ## Verify
 
@@ -14,13 +35,26 @@
 node --test primitives/mcp/skill-gateway/gateway.test.mjs
 ```
 
-The check reads actual Git content through the HTTP gateway, verifies exact body and provenance, and exercises authentication, cross-pack reads, stale revisions and read-only behavior. The fixture is re-listed after cleanup.
+Run from the repository root. The catalog check compares every returned file to the pinned Git archive and exercises the native exporter. The HTTP check requires a loopback listener and covers pack compatibility, authentication and read-only behavior.
 
-## Hive operation
+## Stage and release
 
-The initial instance is container `agent-core-gateway` on private Docker network `rivet-executor`, with no published host port. Executor integration `agent-core-skills`, org connection `packs`, stores the upstream gateway bearer. The production skill snapshot for this pilot is selected from Agent Core commit `f39d57e2ecae5689f63b9473c9e449d47f2ad2fa`; no mutable branch is used at request time. The read-only bind mount is `~/agent-core-gateway` on Hive, and its separate protected env file is `~/agent-core-gateway.env`. Do not log this file or pass its contents on a command line.
+1. Select a reviewed commit containing all intended source files. Run `node scripts/stage-executor.mjs FULL_COMMIT NEW_DIRECTORY`. This creates `gateway/` with a complete snapshot, its revision, the server modules and the OpenAPI document. Untracked files stay local. Review additions before release because every file in the four trees is readable by authorized members.
+2. On Hive run `hostguard` before deployment. Proceed on GO. Stage the new directory beside the running release. Use the existing private network, protected env file, runtime limits and release procedure below. Set `AGENT_CORE_REVISION` to the staged pin. Check authentication, both pack routes and both primitive routes from the private network before switching traffic.
+3. With organization edit access, update the existing integration's spec from the staged `openapi.json`, keeping its base URL and connection. The installed OpenAPI plugin supports `tools.executor.openapi.updateSpec({ slug: "agent-core-skills", spec: { kind: "blob", value: specText } })`. Check the result and start a fresh MCP call. Run the member example above, compare its pin and hash to Git, verify all four kinds and a binary read, and repeat the pinned pack check. Install the updated cue after the new operations appear.
+4. If a check fails, restore the previous release and its corresponding spec. Retain the prior release directory for rollback. After acceptance remove the superseded container and verify its absence.
 
-To rebuild, stage `gateway.mjs` and `openapi.json` into a scoped release directory, create `snapshot/` from `git archive <full-commit>`, and write the same full commit to `snapshot/REVISION`. Set `AGENT_CORE_REVISION` to that pin at start. Docker runs Node 24 with a read-only root, no Linux capabilities, bounded memory/PIDs, and no host port. The service requires `GATEWAY_TOKEN` for non-loopback binding. Register `openapi.json` with base URL `http://agent-core-gateway:8781` and an API-key template supplying `Authorization: Bearer <token>`. Preserve the existing Executor instance and any unrelated integration. After changing a release, verify catalog and one pinned load through Executor, then remove the previous container. To retire the pilot, remove its Executor org connection and integration, container, sole release directory and secret file; verify each absence.
+### Native Executor apps
+
+On an app-capable target, obtain the exact framework version with `executor apps framework` against that host. Supply it as the optional third argument to the staging script to generate `app/`. The app uses Executor's automatic skills loader. Skills keep their directory names. Commands and guides use `command-`, `tool-` and `mcp-` prefixes to avoid collisions. Only the exported frontmatter is normalized. Text references remain relative to the entry. For binary files each affected skill includes a `binary-assets.json` manifest pointing to the same gateway revision.
+
+Deploy the private app to the intended organization using [Executor's app procedure](https://executor.sh/docs/build). Verify `skills({ app: "agent-core", name: "debugging" })`, a command, a guide and a reference through the connected client. The [native skill reader](https://executor.sh/docs/build/skills) requires UTF-8 and the app has a 16 MiB source limit. A server whose `skills` only lists built-in help and lacks app management needs the gateway path above.
+
+### Hive runtime
+
+Container `agent-core-gateway` runs on private Docker network `rivet-executor`, with no published host port. Executor integration `agent-core-skills`, org connection `packs`, stores the upstream gateway bearer. The release is mounted read-only. The separate protected env file is `~/agent-core-gateway.env`. Do not log this file or pass its contents on a command line.
+
+Docker runs Node 24 with a read-only root, no Linux capabilities, bounded memory/PIDs, and no host port. The service requires `GATEWAY_TOKEN` for non-loopback binding. The base URL is `http://agent-core-gateway:8781` with an API-key template supplying `Authorization: Bearer <token>`.
 
 ## Made Well continuity proof (not a production migration)
 

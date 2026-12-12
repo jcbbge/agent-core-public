@@ -1,7 +1,8 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { indexPrimitives, servePrimitives } from './catalog.mjs';
 
 const packs = [
   { id: 'frame', title: 'Find the real problem', when: 'The request is fuzzy or assumes a fix. Separate the desired outcome from the proposed solution.', skills: [
@@ -19,21 +20,21 @@ const packs = [
 ];
 
 // Read the curated snapshot at startup. Requests never supply a path, URL or Git ref.
-export async function start({ snapshot, revision, port = 8781, host = '127.0.0.1', token }) {
-  if (host !== '127.0.0.1' && !token) throw Error('A gateway token is required for non-loopback binding');
+export async function createGateway({ snapshot, revision, token }) {
   const bearer = token && Buffer.from(`Bearer ${token}`);
   if (!/^[a-f0-9]{40}$/.test(revision ?? '')) throw Error('A full Agent Core commit is required');
   const pin = (await readFile(new URL('REVISION', snapshot), 'utf8')).trim();
   if (pin !== revision) throw Error('Snapshot revision mismatch');
+  const index = await indexPrimitives(snapshot);
   const skills = new Map();
   for (const pack of packs) for (const [id] of pack.skills) {
     const path = `primitives/skills/${id}/SKILL.md`;
-    const bytes = await readFile(new URL(path, snapshot));
+    const { bytes, sha256 } = index.get(`skills/${id}`).files.get('SKILL.md');
     if (bytes.length > 48 * 1024) throw Error(`Oversize skill: ${id}`);
-    skills.set(id, { id, path, revision, sha256: createHash('sha256').update(bytes).digest('hex'), instructions: bytes.toString('utf8') });
+    skills.set(id, { id, path, revision, sha256, instructions: bytes.toString('utf8') });
   }
   const catalog = { revision, selectionRule: 'Thinking packs: choose by the current obstacle; return no pack for direct lookups, routine execution, or no clear fit. Role packs (vps): load when you take on that role. Order is guidance, not automatic activation.', packs: packs.map(({skills: members, ...card}) => ({...card, skills: members.map(([id, role]) => ({id, role}))})) };
-  const server = createServer((req, res) => {
+  return createServer((req, res) => {
     const json = (status, value) => res.writeHead(status, {'content-type':'application/json; charset=utf-8', 'cache-control':'no-store'}).end(JSON.stringify(value));
     const supplied = Buffer.from(req.headers.authorization ?? '');
     if (bearer && (supplied.length !== bearer.length || !timingSafeEqual(supplied, bearer))) return json(401, {error:'unauthorized'});
@@ -41,6 +42,9 @@ export async function start({ snapshot, revision, port = 8781, host = '127.0.0.1
     if (!req.url?.startsWith('/') || req.url.startsWith('//') || req.url.includes('\\')) return json(400, {error:'invalid target'});
     const url = new URL(`http://service.invalid${req.url}`);
     if (url.pathname !== req.url.split('?')[0]) return json(400, {error:'invalid path'});
+    if (url.pathname === '/primitives' || url.pathname === '/primitives/read') {
+      return servePrimitives(index, revision, url, json);
+    }
     if (url.pathname === '/packs' && !url.search) return json(200, catalog);
     const matched = /^\/packs\/([a-z]+)$/.exec(url.pathname);
     const pack = packs.find(x => x.id === matched?.[1]);
@@ -53,6 +57,11 @@ export async function start({ snapshot, revision, port = 8781, host = '127.0.0.1
     if (selected.length && !ids.includes(selected[0])) return json(404, {error:'unknown skill in pack'});
     return json(200, { pack:pack.id, revision, activation:false, skills:(selected.length ? selected : ids).map(id => skills.get(id)) });
   });
+}
+
+export async function start({ snapshot, revision, port = 8781, host = '127.0.0.1', token }) {
+  if (host !== '127.0.0.1' && !token) throw Error('A gateway token is required for non-loopback binding');
+  const server = await createGateway({ snapshot, revision, token });
   return await new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(port, host, () => resolve(server));
