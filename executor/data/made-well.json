@@ -1,0 +1,1583 @@
+{
+  "revision": "f8b8ad34049d0190c0c0906f5dbe40db552cb88c",
+  "overlay": {
+    "brief": "ROSTER-PROMPTS-BRIEF.md",
+    "briefSha256": "f3ee62046c3484f22777d71f082bab24f0e6c739f292da211197c6d134a7c33e",
+    "name": "SECTION2-DESIGN.md",
+    "sha256": "d10375de76b8385ba37b04f6f2cf376e385abeaa96beb36b5169e7fd6b5be4cf",
+    "status": "Rivet design source, separate from the default grammar and live execution"
+  },
+  "order": {
+    "outer": [
+      "brainstorm",
+      "discovery",
+      "delivery",
+      "landing"
+    ],
+    "discovery": [
+      "Declare()",
+      "lookFirst()",
+      "classify()",
+      "Lenses()",
+      "oneThing()",
+      "route()",
+      "confirm()"
+    ],
+    "delivery": [
+      "ideation",
+      "planning",
+      "implementation",
+      "verification"
+    ],
+    "meaning": "Opinionated selectable defaults, not compulsory cardinalities or execution authority."
+  },
+  "routes": {
+    "/": "madewell-working",
+    "/brainstorm": "brainstorm",
+    "/discovery": "madewell-discovering",
+    "/delivery": "madewell-delivering",
+    "/discovery/declare": "madewell-declaring-intent",
+    "/discovery/look-first": "madewell-looking-first",
+    "/discovery/classify": "madewell-classifying",
+    "/discovery/lenses": "madewell-applying-lenses",
+    "/discovery/one-thing": "madewell-shaping-candidates",
+    "/discovery/route": "madewell-routing",
+    "/discovery/confirm": "madewell-confirming",
+    "/delivery/ideation": "madewell-ideating",
+    "/delivery/planning": "madewell-planning",
+    "/delivery/implementation": "madewell-implementing",
+    "/delivery/verification": "madewell-verifying",
+    "/landing": "madewell-landing"
+  },
+  "roles": [
+    {
+      "id": "bs-answer",
+      "version": "1.0.0",
+      "unit": "brainstorm",
+      "harness": "claude",
+      "method": "none",
+      "output": "bs-answer",
+      "vm": "none",
+      "title": "Answer for the brainstorm",
+      "slots": [
+        "Asking to-do, linked seed ID, question and decision it blocks.",
+        "Seed packet with original anchors, relevant context and recorded clarifications."
+      ],
+      "path": "agents/bs-answer.md",
+      "sha256": "14e1e4e13e4dd307fbd16a5d0ab10d8f08c8f1e46d4497d762d13c19ce546724"
+    },
+    {
+      "id": "bs-explore",
+      "version": "1.0.0",
+      "unit": "brainstorm",
+      "harness": "claude",
+      "method": "brainstorm",
+      "output": "bs-explore",
+      "vm": "codebase-ro",
+      "title": "Explore in the operator's absence",
+      "slots": [
+        "Original context with source anchors, absent-mode brief, earlier decisions and exploration limits.",
+        "Made Well binding notes and the requested effort, if any.",
+        "Read-only project revision, entry points and available observations."
+      ],
+      "path": "agents/bs-explore.md",
+      "sha256": "c7d9a4889b8b1a709eaae268142d10113dd2b515caf2cbde9ddab147d57a68e0"
+    },
+    {
+      "id": "bs-seed",
+      "version": "1.0.0",
+      "unit": "brainstorm",
+      "harness": "claude",
+      "method": "none",
+      "output": "bs-seed",
+      "vm": "none",
+      "title": "Seed the brainstorm",
+      "slots": [
+        "`.mw/in/raw.txt` and its original chunk identifiers in source order.",
+        "Optional exploration leads and their anchors."
+      ],
+      "path": "agents/bs-seed.md",
+      "sha256": "42051bb72412f3fbfdcce6ae3701dbf2bc4bbb64da6818c555eddd3c3aece4c8"
+    },
+    {
+      "id": "ld-return",
+      "version": "1.0.0",
+      "unit": "landing",
+      "harness": "codex",
+      "method": "madewell-landing",
+      "output": "ld-return",
+      "vm": "none",
+      "title": "Return what the landed batch taught",
+      "slots": [
+        "Landed batch and member identities, each unit’s original intent and decisions, engine Delta and Tax, artifact and verification references.",
+        "Actual landing and deployment evidence, affected surfaces, known owners and existing propagation records."
+      ],
+      "path": "agents/ld-return.md",
+      "sha256": "88477ee051635158096e45d2cefda0804252ee25de7559f0f0fbd8c5f49dfc9e"
+    },
+    {
+      "id": "td-answer",
+      "version": "1.0.0",
+      "unit": "todo",
+      "harness": "claude",
+      "method": "none",
+      "output": "td-answer",
+      "vm": "none",
+      "title": "Resolve a task's question",
+      "slots": [
+        "Task and candidate IDs, question, blocked step and current handoff.",
+        "Confirmed scope, conditions, dependency graph, original decisions and amendment history.",
+        "For a fix, Arbiter ruling, baseline evidence and prerequisite ancestry."
+      ],
+      "path": "agents/td-answer.md",
+      "sha256": "0fb88ee41e198741072995ef465425ae9ee383a6ae68cada545acfc2e21ba334"
+    },
+    {
+      "id": "td-classify",
+      "version": "1.0.0",
+      "unit": "todo",
+      "harness": "claude",
+      "method": "madewell-classifying",
+      "output": "td-classify",
+      "vm": "none",
+      "title": "Decide what is still owed",
+      "slots": [
+        "Declaration with exact source references and intent identities.",
+        "Current observations, similar-work findings, decisions, prior classifications and supersession evidence."
+      ],
+      "path": "agents/td-classify.md",
+      "sha256": "0574333facdc6b1558c96ffd773b869e282cb248a686d77eb932d487be525cda"
+    },
+    {
+      "id": "td-confirm",
+      "version": "1.0.0",
+      "unit": "todo",
+      "harness": "claude",
+      "method": "madewell-confirming",
+      "output": "td-confirm",
+      "vm": "none",
+      "title": "Confirm the discovery handoff",
+      "slots": [
+        "Original seed and declaration, observations, classifications, lens decisions and source references.",
+        "Candidate set, condition and artifact ownership, accepted route graph, promises, answers and unresolved bindings."
+      ],
+      "path": "agents/td-confirm.md",
+      "sha256": "bd5d8e9fdef9d23e9e894132d5191001946b5825cfd67fdf9cb49f34c4dec94a"
+    },
+    {
+      "id": "td-declare",
+      "version": "1.0.0",
+      "unit": "todo",
+      "harness": "claude",
+      "method": "madewell-declaring-intent",
+      "output": "td-declare",
+      "vm": "none",
+      "title": "Declare the to-do",
+      "slots": [
+        "Seed ID, exact source spans and relevant uncovered context.",
+        "Boundaries, corrections, optional leads and any earlier intent identities."
+      ],
+      "path": "agents/td-declare.md",
+      "sha256": "a8c346170f4386501633ef130956ce461334dd5eb1ec43d22557ee8e2105ca07"
+    },
+    {
+      "id": "td-lenses",
+      "version": "1.0.0",
+      "unit": "todo",
+      "harness": "claude",
+      "method": "madewell-applying-lenses",
+      "output": "td-lenses",
+      "vm": "none",
+      "title": "Judge the consequential trade-off",
+      "slots": [
+        "Requirements, dispositions, observations, source constraints and available alternatives.",
+        "Project purpose, applicable DX, UX and AX matrices and delegated decisions."
+      ],
+      "path": "agents/td-lenses.md",
+      "sha256": "22b7115263e1899827096deba45b0b5a4bc93a17679d42eb801160450141f8c4"
+    },
+    {
+      "id": "td-lookfirst",
+      "version": "1.0.0",
+      "unit": "todo",
+      "harness": "claude",
+      "method": "madewell-looking-first",
+      "output": "td-lookfirst",
+      "vm": "codebase-ro",
+      "title": "Reconcile similar work",
+      "slots": [
+        "Declaration, source anchors, exclusions and known alternatives.",
+        "Read-only revision, relevant entry points, open-work index snapshot and supplied history."
+      ],
+      "path": "agents/td-lookfirst.md",
+      "sha256": "e2c3f983f3a7039da3ef36dc0e99057bed5c31a2a609b01139f7afabab21d0ca"
+    },
+    {
+      "id": "td-onething",
+      "version": "1.0.0",
+      "unit": "todo",
+      "harness": "claude",
+      "method": "madewell-shaping-candidates",
+      "output": "td-onething",
+      "vm": "none",
+      "title": "Shape one deliverable outcome at a time",
+      "slots": [
+        "Sourced intents, requirements and dispositions, existing-work findings and lens decisions.",
+        "Required artifacts, conditions, candidate history, exclusions, question bindings and known dependencies."
+      ],
+      "path": "agents/td-onething.md",
+      "sha256": "738e38326209917defdb79ac8ace404cbb3696ba3984ed6057933c6c65651930"
+    },
+    {
+      "id": "td-route",
+      "version": "1.0.0",
+      "unit": "todo",
+      "harness": "claude",
+      "method": "madewell-routing",
+      "output": "td-route",
+      "vm": "none",
+      "title": "Decide what must wait",
+      "slots": [
+        "Candidate IDs, deliverables, conditions, requirement ownership and source references.",
+        "Artifact promises, prior graph and accepted dependencies, completion evidence and unresolved questions."
+      ],
+      "path": "agents/td-route.md",
+      "sha256": "98de047b202d18444f1e72c444821aed3c53f43cf3a753dd2b819a41856b7aa9"
+    },
+    {
+      "id": "tk-arbiter",
+      "version": "1.0.0",
+      "unit": "task",
+      "harness": "codex",
+      "method": "none",
+      "output": "tk-arbiter",
+      "vm": "none",
+      "title": "Attribute a task failure",
+      "slots": [
+        "Task, ancestry (`.mw/in/ancestry.json`), base and any existing candidate references, accepted conditions and plan, check manifest if applicable.",
+        "First failure and same-candidate rerun logs, or blocked maker record and failed step.",
+        "Preparation, teardown, main movement, available baseline observations and correction history."
+      ],
+      "path": "agents/tk-arbiter.md",
+      "sha256": "b75231eeb94f6342535bd430dfaa9cfe8ddc908f86e83e27137550c2f48dc0c7"
+    },
+    {
+      "id": "tk-architect",
+      "version": "1.0.0",
+      "unit": "task",
+      "harness": "codex",
+      "method": "none",
+      "output": "tk-architect",
+      "vm": "work-rw",
+      "title": "Design independent acceptance checks",
+      "slots": [
+        "Task ID, check-design brief, condition IDs and ownership, observable interfaces, fixtures and execution constraints.",
+        "For test-only repair, ruling, failure evidence, previous checks and kept candidate reference."
+      ],
+      "path": "agents/tk-architect.md",
+      "sha256": "f1fe27d7995da36c8fd47c1c87771df296a11920e106cd439eb1533e438faee5"
+    },
+    {
+      "id": "tk-ideation",
+      "version": "1.0.0",
+      "unit": "task",
+      "harness": "codex",
+      "method": "madewell-ideating",
+      "output": "tk-ideation",
+      "vm": "codebase-ro",
+      "title": "Choose an approach worth challenging",
+      "slots": [
+        "Confirmed candidate, intent and source references, requirements, lens decisions, exclusions and conditions.",
+        "Read-only revision, entry points, relevant observations, artifacts, dependency state and outstanding questions."
+      ],
+      "path": "agents/tk-ideation.md",
+      "sha256": "c3e590f3b1f46874fcbc8e346e8e7d6b08f8e7061bc1b6e3b48d3250752194dd"
+    },
+    {
+      "id": "tk-implement",
+      "version": "1.0.0",
+      "unit": "task",
+      "harness": "codex",
+      "method": "madewell-implementing",
+      "output": "tk-implement",
+      "vm": "work-rw",
+      "title": "Make the accepted change",
+      "slots": [
+        "Private implementation brief with task and plan version, base revision, product file allowance and explicit exclusions.",
+        "Authorized inputs, actions, required artifacts, conditions, applicable rules, recovery instructions and any scoped prior state."
+      ],
+      "path": "agents/tk-implement.md",
+      "sha256": "8c78a4dee807d062fc6f4666aad24853ab6f182ab16a125c9b581001c0b48d39"
+    },
+    {
+      "id": "tk-peer",
+      "version": "1.0.0",
+      "unit": "task",
+      "harness": "codex",
+      "method": "none",
+      "output": "tk-peer",
+      "vm": "none",
+      "title": "Challenge the approach",
+      "slots": [
+        "Accepted candidate, boundaries, conditions and relevant grounding.",
+        "Ideation approach, success criterion, decisions, rationale and cited evidence."
+      ],
+      "path": "agents/tk-peer.md",
+      "sha256": "a866001b798d656387d7df827c2bf3bdf031ffe1b3dc00c940a2cca1985bf4d6"
+    },
+    {
+      "id": "tk-planning",
+      "version": "1.0.0",
+      "unit": "task",
+      "harness": "codex",
+      "method": "madewell-planning",
+      "output": "tk-planning",
+      "vm": "codebase-ro",
+      "title": "Freeze the maker handoffs",
+      "slots": [
+        "Selected candidate, original conditions, ownership and scope, sharpened approach, peer evidence and settled choices.",
+        "Repository revision, applicable rules, interfaces, available check environment, dependencies and evidence constraints.",
+        "On correction, prior plan and authorized ruling with failure references."
+      ],
+      "path": "agents/tk-planning.md",
+      "sha256": "90009f673c07f01446bb2aa07d7addbcf21e0d07aae78aaf63c8bc147901bc74"
+    }
+  ],
+  "effort": [
+    {
+      "id": "light",
+      "intendedAccess": "free",
+      "work": [
+        "Develop a specific lead using available context",
+        "Explain its mechanism and main uncertainty"
+      ],
+      "outputEvidence": [
+        "lead",
+        "mechanism",
+        "material uncertainty"
+      ]
+    },
+    {
+      "id": "focused",
+      "intendedAccess": "paid",
+      "work": [
+        "Ground the lead in relevant available material",
+        "Examine the load-bearing assumption",
+        "Compare a meaningful alternative or adverse case"
+      ],
+      "outputEvidence": [
+        "material used",
+        "assumption challenged",
+        "comparison and next discriminating observation"
+      ]
+    },
+    {
+      "id": "deep",
+      "intendedAccess": "paid",
+      "work": [
+        "Investigate the critical dependency in accessible primary material",
+        "Compare competing explanations",
+        "Construct or inspect a discriminating example or authorized artifact",
+        "Revisit the lead after challenge"
+      ],
+      "outputEvidence": [
+        "sources or artifacts actually inspected",
+        "alternatives distinguished",
+        "revised candidate or precise evidence gap"
+      ]
+    }
+  ],
+  "posture": "ambitious-collaboration",
+  "dials": [
+    "grounding",
+    "causal depth",
+    "breadth",
+    "challenge",
+    "artifact work"
+  ],
+  "contexts": [
+    "from scratch",
+    "existing project",
+    "fragment",
+    "stuck or resumed thread"
+  ],
+  "snapshots": [
+    {
+      "base": "brainstorm",
+      "revision": "9addbffae9d600f40dd334ad97bb24c6b0a0c7b7",
+      "entries": {
+        "ablation": "5e0abe6f8a8f4aa13f2e272b2989a52c759b832b9729288db77882c66205ba2d",
+        "ambitious-collaboration": "d50fbba68c3fb2dcdea9454b898a9482961608050ff10535ef25a4901b108231",
+        "brainstorm": "a97b15eb85a7ae9bcf6499567077cd002ddd14f28f61b08eb97345342bf051b6",
+        "buoyant": "bbae822303ab05cd3851ac54237cdef453de3a562dbdac670f2c812930064924",
+        "challenging-assumptions": "d23ca617918239d8a518f8983c61eb4005855fd02ad4153614de78833d043fe2",
+        "cognitive-approaches": "09ed1e7e5dcd24e5347594281da791a94f80d34ab93ae38088275723c9748558",
+        "creative-systems-thinking": "840eb357c06527a19553af3fca507c504ea608330d34e8a8a191f35dc777ae60",
+        "criticality": "c5947f356df9cc6baebb56e9a1f73c59c2079c2ca0e7a7afa2ef8a4dfbc87bd2",
+        "detecting-blind-spots": "cc4942de48fc9ae5fdc8d3e84b9ad4450169f22de07e35e5bb4669ca984a55ef",
+        "exploring-possibilities": "8fa14e26df68d90ab926f0bd9b5434efc316c5528655cbd8ab09ce0044548abd",
+        "find-the-unlock": "e07ef6a022a07eb78307b12e5a2d338602712eec4f9e92923fb2dc7e376fe02a",
+        "idea-wizard": "e35696cf60a32202c31f4b682c780c81fe90660309e92e9505420abe6c462a39",
+        "luck": "da542cd49fafd73161a01833107c73e78e55672ad348ba7f61ea136d93388b18",
+        "mapping-adjacent-possibilities": "c2256354e410970833cc4c17e6605038c8adb9c29db784112365a197dbad2932",
+        "nonconvergence": "786824408fe92b019a471227e9b2430d7a96f89928aa6d2057c3743528cea758",
+        "reframing-problems": "efb97f4690ba35ab97f82e9088b12d3bd1f77df11b5eb2ee152da3a3d62ef8ca",
+        "right-side-of-the-curve": "ce0753df32840bf9acaaf153bb8b84d9590a0f225b6c8134c932cd0bfa5cd43d",
+        "synthesizing-insights": "eb12900091e2d169343cedfc98297a6f99c54758116267a17525c3fb168f04ac",
+        "think-critically": "c8271cc96f4e65d0092183c5148c9a402df1a8821a6a040ab5beee4eb83694ad",
+        "thinking-systemically": "e38c146a85f2cd91d3f73b67e36695c59d4ef6966b90e7495dddce2f99225ebd"
+      }
+    },
+    {
+      "base": "skills/method-library",
+      "revision": "5343e335ff8e82ba66e97ea8a0394aa06c50f3a1",
+      "entries": {
+        "brainstorm": "a97b15eb85a7ae9bcf6499567077cd002ddd14f28f61b08eb97345342bf051b6",
+        "madewell-applying-lenses": "33da562266381457b84484f04bf679be4bbebccd4082ab720c14b9aef104ecd6",
+        "madewell-classifying": "cf471596521574c98b587cd26e4097000582a712e880264311619c08cb610d86",
+        "madewell-confirming": "94a13b57be219b994a9893bb4c32972d5ca0183892139562cf0b964cb4ce6b18",
+        "madewell-declaring-intent": "214414496a24218da3d81dc549db27eef145ca16fae66071320625866184711a",
+        "madewell-delivering": "5b85f667c1b83ff091fe82dfdc220cf512fa92b1c50bbbdeb0d73796c190a2e1",
+        "madewell-discovering": "c2ae8fa73eac632ad5d37f8baa2c2881a5a06c87f09c275c41e03b941f88f970",
+        "madewell-ideating": "44f1a7e6feee6ba2a7c1070003de2a948e8af7a075aed7e418b1c6ec0f32337b",
+        "madewell-implementing": "56f8dfea2e33c5932368f57f7401ddb5f7a58ddf2e40a308f01e03dd11bb9a35",
+        "madewell-landing": "2d0372cfdda864bf9a98cd936022d89f9d444b56f16cf26833432a37ac7d31cb",
+        "madewell-looking-first": "1a3b9675912e9313b0f2a9051d11cdcfa2f533130d5218344704a2e076fd0708",
+        "madewell-planning": "d935f2b0522fcebb370775586b5c14390cd6055ab2d449a10bb24957a1c7e48f",
+        "madewell-routing": "24718eb81dab99e0a937e72dcb679f672cdef5130629ab85dce2750aeadc7834",
+        "madewell-shaping-candidates": "118ac9b72a182fb2f5e5ffbf6013237f40e91484249a79c3637d2f0466405cee",
+        "madewell-verifying": "889b1a97de76ecdd879c2b77dd19b0dd2c08e91f869f75922905b5e7d0231d37",
+        "madewell-working": "7ab6563aa37a1b4ce18d4a7b25faf1282b00585faa6a682fd822df3b22199a20"
+      }
+    }
+  ],
+  "jobs": [
+    "discover",
+    "ideate",
+    "challenge",
+    "plan",
+    "test-plan",
+    "implement",
+    "verify",
+    "arbitrate",
+    "ideation",
+    "planning",
+    "implementation",
+    "verification"
+  ],
+  "ontology": {
+    "groups": [
+      {
+        "id": "shape",
+        "label": "Work shape and method selection"
+      },
+      {
+        "id": "material",
+        "label": "Material and meaning"
+      },
+      {
+        "id": "continuity",
+        "label": "Coordination, continuity and evidence"
+      },
+      {
+        "id": "access",
+        "label": "Capabilities, access and presentation"
+      }
+    ],
+    "concepts": [
+      {
+        "id": "work",
+        "label": "Work",
+        "group": "shape",
+        "status": "settled",
+        "sourceRefs": [
+          "S1"
+        ]
+      },
+      {
+        "id": "task",
+        "label": "Task",
+        "group": "shape",
+        "status": "source-present",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "id": "component-definition",
+        "label": "Component definition",
+        "group": "shape",
+        "status": "settled",
+        "sourceRefs": [
+          "S1"
+        ]
+      },
+      {
+        "id": "component-occurrence",
+        "label": "Component occurrence",
+        "group": "shape",
+        "status": "proposed",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "id": "composition",
+        "label": "Composition",
+        "group": "shape",
+        "status": "settled",
+        "sourceRefs": [
+          "S1"
+        ]
+      },
+      {
+        "id": "method",
+        "label": "Method / cartridge",
+        "group": "shape",
+        "status": "settled",
+        "sourceRefs": [
+          "S1"
+        ]
+      },
+      {
+        "id": "skill-package",
+        "label": "Ordinary skill package",
+        "group": "shape",
+        "status": "seed",
+        "sourceRefs": [
+          "S6"
+        ]
+      },
+      {
+        "id": "binding",
+        "label": "Occurrence-to-method binding",
+        "group": "shape",
+        "status": "proposed",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "id": "pack",
+        "label": "Pack / library",
+        "group": "shape",
+        "status": "source-present",
+        "sourceRefs": [
+          "S7"
+        ]
+      },
+      {
+        "id": "domain-contribution",
+        "label": "Domain contribution",
+        "group": "shape",
+        "status": "source-present",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "id": "effort",
+        "label": "Work-effort recipe",
+        "group": "shape",
+        "status": "seed",
+        "sourceRefs": [
+          "S6"
+        ]
+      },
+      {
+        "id": "resolved-selection",
+        "label": "Pinned resolved selection",
+        "group": "shape",
+        "status": "proposed",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "id": "source-material",
+        "label": "Exact source material",
+        "group": "material",
+        "status": "source-present",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "id": "source-reference",
+        "label": "Source identity / locator",
+        "group": "material",
+        "status": "source-present",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "id": "intent",
+        "label": "Intent / outcome",
+        "group": "material",
+        "status": "source-present",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "id": "observation",
+        "label": "Observation",
+        "group": "material",
+        "status": "source-present",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "id": "requirement",
+        "label": "Requirement / constraint",
+        "group": "material",
+        "status": "source-present",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "id": "intent-disposition",
+        "label": "Intent disposition",
+        "group": "material",
+        "status": "source-present",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "id": "uncertainty",
+        "label": "Alternative / assumption / unknown",
+        "group": "material",
+        "status": "settled",
+        "sourceRefs": [
+          "S1"
+        ]
+      },
+      {
+        "id": "decision",
+        "label": "Tradeoff / decision",
+        "group": "material",
+        "status": "source-present",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "id": "candidate",
+        "label": "Candidate / to-do",
+        "group": "material",
+        "status": "source-present",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "id": "artifact",
+        "label": "Artifact",
+        "group": "material",
+        "status": "source-present",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "id": "condition",
+        "label": "Acceptance condition",
+        "group": "material",
+        "status": "source-present",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "id": "participant",
+        "label": "Owner / participant / profile",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "id": "dependency",
+        "label": "Task / artifact dependency",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "id": "handoff",
+        "label": "Handoff / successor preparation",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S4"
+        ]
+      },
+      {
+        "id": "question",
+        "label": "Owned question",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "id": "answer",
+        "label": "Answer / alias / reuse reference",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S10"
+        ]
+      },
+      {
+        "id": "invocation",
+        "label": "Invocation / attempt",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "id": "result",
+        "label": "Actual returned result",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "id": "contract-acceptance",
+        "label": "Contract acceptance",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "id": "check",
+        "label": "Check / evidence producer",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "id": "evidence",
+        "label": "Evidence",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "id": "completion",
+        "label": "Attributed completion",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "id": "blocker",
+        "label": "Blocker / hold / checkpoint",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "id": "revision",
+        "label": "Revision",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S9"
+        ]
+      },
+      {
+        "id": "receipt",
+        "label": "Logical-operation receipt",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S9"
+        ]
+      },
+      {
+        "id": "event",
+        "label": "Recorded event",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "id": "context-fact",
+        "label": "Scoped standing context fact",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S9"
+        ]
+      },
+      {
+        "id": "qa-case",
+        "label": "QA case",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S9"
+        ]
+      },
+      {
+        "id": "qa-run",
+        "label": "QA run",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S9"
+        ]
+      },
+      {
+        "id": "qa-observation",
+        "label": "QA observation / verdict",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S9"
+        ]
+      },
+      {
+        "id": "evaluation",
+        "label": "Evidence-preserving evaluation",
+        "group": "continuity",
+        "status": "settled",
+        "sourceRefs": [
+          "S1"
+        ]
+      },
+      {
+        "id": "tool",
+        "label": "Tool capability",
+        "group": "access",
+        "status": "settled",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "id": "permission",
+        "label": "Work / data permission",
+        "group": "access",
+        "status": "settled",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "id": "entitlement",
+        "label": "Commercial entitlement",
+        "group": "access",
+        "status": "proposed",
+        "sourceRefs": [
+          "S6"
+        ]
+      },
+      {
+        "id": "performer",
+        "label": "Chosen performer / execution adapter",
+        "group": "access",
+        "status": "settled",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "id": "prescription",
+        "label": "Provider prescription",
+        "group": "access",
+        "status": "source-present",
+        "sourceRefs": [
+          "S9"
+        ]
+      },
+      {
+        "id": "view",
+        "label": "Read view / reorientation",
+        "group": "access",
+        "status": "source-present",
+        "sourceRefs": [
+          "S11"
+        ]
+      },
+      {
+        "id": "transport",
+        "label": "Transport / host integration",
+        "group": "access",
+        "status": "source-present",
+        "sourceRefs": [
+          "S9"
+        ]
+      },
+      {
+        "id": "spanning-process",
+        "label": "Spanning process",
+        "group": "shape",
+        "status": "settled",
+        "sourceRefs": [
+          "S1",
+          "S4"
+        ]
+      },
+      {
+        "id": "protocol",
+        "label": "Interaction protocol",
+        "group": "shape",
+        "status": "settled",
+        "sourceRefs": [
+          "S1"
+        ]
+      },
+      {
+        "id": "rumen-rule",
+        "label": "Rumen rule and evidence owner",
+        "group": "material",
+        "status": "source-present",
+        "sourceRefs": [
+          "S4"
+        ]
+      },
+      {
+        "id": "nq-exchange",
+        "label": "NQ exchange",
+        "group": "continuity",
+        "status": "source-present",
+        "sourceRefs": [
+          "S1",
+          "S8"
+        ]
+      }
+    ],
+    "relations": [
+      {
+        "from": "work",
+        "to": "task",
+        "label": "organizes",
+        "sourceRefs": [
+          "S1"
+        ]
+      },
+      {
+        "from": "task",
+        "to": "composition",
+        "label": "uses-selected",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "from": "composition",
+        "to": "component-occurrence",
+        "label": "contains",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "from": "component-occurrence",
+        "to": "component-definition",
+        "label": "instantiates",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "from": "component-occurrence",
+        "to": "binding",
+        "label": "selects-through",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "from": "binding",
+        "to": "method",
+        "label": "binds",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "from": "method",
+        "to": "skill-package",
+        "label": "may-be-supplied-by",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "from": "pack",
+        "to": "method",
+        "label": "collects",
+        "sourceRefs": [
+          "S7"
+        ]
+      },
+      {
+        "from": "domain-contribution",
+        "to": "method",
+        "label": "may-replace-with",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "from": "domain-contribution",
+        "to": "requirement",
+        "label": "may-contribute",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "from": "resolved-selection",
+        "to": "composition",
+        "label": "pins",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "from": "resolved-selection",
+        "to": "method",
+        "label": "pins-origin-and-content-of",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "from": "resolved-selection",
+        "to": "effort",
+        "label": "pins-declared-work-of",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "from": "source-reference",
+        "to": "source-material",
+        "label": "locates",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "from": "intent",
+        "to": "source-reference",
+        "label": "cites",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "from": "observation",
+        "to": "source-reference",
+        "label": "cites",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "from": "requirement",
+        "to": "intent",
+        "label": "accounts-for",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "from": "intent-disposition",
+        "to": "intent",
+        "label": "accounts-for-with-explicit-reason",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "from": "candidate",
+        "to": "requirement",
+        "label": "traces-to",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "from": "candidate",
+        "to": "task",
+        "label": "becomes-only-by-explicit-selection-not-dispatch",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "from": "candidate",
+        "to": "artifact",
+        "label": "may-promise",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "from": "task",
+        "to": "condition",
+        "label": "is-accepted-against",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "from": "task",
+        "to": "dependency",
+        "label": "has",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "from": "dependency",
+        "to": "task",
+        "label": "names-producer-and-consumer",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "from": "dependency",
+        "to": "artifact",
+        "label": "may-name-required-result",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "from": "question",
+        "to": "participant",
+        "label": "has-answer-owner",
+        "sourceRefs": [
+          "S3"
+        ]
+      },
+      {
+        "from": "answer",
+        "to": "question",
+        "label": "answers-or-retains-alias-for",
+        "sourceRefs": [
+          "S10"
+        ]
+      },
+      {
+        "from": "handoff",
+        "to": "source-material",
+        "label": "includes-authorized-material-from",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "from": "handoff",
+        "to": "answer",
+        "label": "reuses-scoped",
+        "sourceRefs": [
+          "S10"
+        ]
+      },
+      {
+        "from": "handoff",
+        "to": "permission",
+        "label": "is-limited-by",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "from": "invocation",
+        "to": "resolved-selection",
+        "label": "uses",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "from": "invocation",
+        "to": "result",
+        "label": "may-return",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "from": "contract-acceptance",
+        "to": "result",
+        "label": "validates-declared-contract-of-not-truth",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "from": "result",
+        "to": "artifact",
+        "label": "may-contain-or-reference",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "from": "check",
+        "to": "evidence",
+        "label": "produces",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "from": "evidence",
+        "to": "condition",
+        "label": "supports-with-attributed-observation",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "from": "completion",
+        "to": "evidence",
+        "label": "cites-with-provenance-kind",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "from": "completion",
+        "to": "participant",
+        "label": "is-attributed-to",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "from": "blocker",
+        "to": "task",
+        "label": "may-prevent-progress-of",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "from": "revision",
+        "to": "task",
+        "label": "identifies-saved-state-of",
+        "sourceRefs": [
+          "S9"
+        ]
+      },
+      {
+        "from": "event",
+        "to": "task",
+        "label": "records-occurrence-for",
+        "sourceRefs": [
+          "S8"
+        ]
+      },
+      {
+        "from": "receipt",
+        "to": "revision",
+        "label": "may-identify-accepted-operation-result-at",
+        "sourceRefs": [
+          "S9"
+        ]
+      },
+      {
+        "from": "context-fact",
+        "to": "handoff",
+        "label": "is-filtered-by-scope-before-inclusion-in",
+        "sourceRefs": [
+          "S9"
+        ]
+      },
+      {
+        "from": "qa-run",
+        "to": "qa-case",
+        "label": "pins-revision-of",
+        "sourceRefs": [
+          "S9"
+        ]
+      },
+      {
+        "from": "qa-observation",
+        "to": "qa-run",
+        "label": "belongs-to",
+        "sourceRefs": [
+          "S9"
+        ]
+      },
+      {
+        "from": "evaluation",
+        "to": "invocation",
+        "label": "compares-retained-baselines-and-authorized-variants",
+        "sourceRefs": [
+          "S1"
+        ]
+      },
+      {
+        "from": "performer",
+        "to": "method",
+        "label": "applies-when-authorized",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "from": "performer",
+        "to": "tool",
+        "label": "may-use-when-authorized",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "from": "prescription",
+        "to": "performer",
+        "label": "configures-agent-adapter-not-work-effort",
+        "sourceRefs": [
+          "S9"
+        ]
+      },
+      {
+        "from": "entitlement",
+        "to": "effort",
+        "label": "governs-protected-managed-operations-not-standalone-cognition",
+        "sourceRefs": [
+          "S6"
+        ]
+      },
+      {
+        "from": "permission",
+        "to": "tool",
+        "label": "limits-allowed-use-of",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "from": "view",
+        "to": "work",
+        "label": "projects-without-advancing",
+        "sourceRefs": [
+          "S11"
+        ]
+      },
+      {
+        "from": "transport",
+        "to": "view",
+        "label": "exposes-scoped",
+        "sourceRefs": [
+          "S2"
+        ]
+      },
+      {
+        "from": "spanning-process",
+        "to": "component-occurrence",
+        "label": "spans-configured-contributions-not-added-serial-stages",
+        "sourceRefs": [
+          "S1",
+          "S4"
+        ]
+      },
+      {
+        "from": "protocol",
+        "to": "nq-exchange",
+        "label": "governs",
+        "sourceRefs": [
+          "S1"
+        ]
+      },
+      {
+        "from": "handoff",
+        "to": "nq-exchange",
+        "label": "is-provisioned-for-understanding-in",
+        "sourceRefs": [
+          "S1"
+        ]
+      },
+      {
+        "from": "nq-exchange",
+        "to": "participant",
+        "label": "binds-sender-and-receiver",
+        "sourceRefs": [
+          "S1",
+          "S8"
+        ]
+      },
+      {
+        "from": "nq-exchange",
+        "to": "question",
+        "label": "retains-owned",
+        "sourceRefs": [
+          "S1",
+          "S8"
+        ]
+      },
+      {
+        "from": "nq-exchange",
+        "to": "answer",
+        "label": "retains-and-reuses",
+        "sourceRefs": [
+          "S1",
+          "S8"
+        ]
+      },
+      {
+        "from": "rumen-rule",
+        "to": "evidence",
+        "label": "requires-applicable-accounting-from-declared-owner",
+        "sourceRefs": [
+          "S4"
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "FOUNDATION.md": "72db2fc78b3c2b522ff6a35c9db0657b24abcff4b90c9e86a4736f09df209b5b",
+    "dossiers/method-library/ontology.json": "04ed900b08a25a6a545fe5858865ecff6317b7ecac78bba695fcb39eb4e48888",
+    "dossiers/method-library/README.md": "b5734772486c063c5eb96f24aae18114d9373dfe2a6f5d9afcffcd5f7ccbe021",
+    "dossiers/method-library/ANALYSIS.md": "8595bd75de8697337df9caaa46861222a3ecfe09f90e66caa74c7e20d3bcf4ae",
+    "dossiers/method-library/HANDOFF.md": "403d60479d33c869de086a55776f0d6a5310c89826c5f29f191448a44cc75e4e",
+    "dossiers/method-library/PROMPT-COLLECTION.md": "1796432c1f427bcd623f65e1aead35d5125b3fc1f2141b56fbcc86be43f2c93a",
+    "agents/FOUNDATION.md": "74564de3b9b64055225d39dd0af4d1e4c7eb11f16a8d6771b5e04f99f53acf47",
+    "agents/protocol.md": "7379b3a0ec3a1396f87d673753c2d9e60a53b65b009f7b90b9f86f425d962091",
+    "src/composition.ts": "5588a1616298efcda4904c1142b88ba006202739331f1399143c83e1aa762b47",
+    "src/grammar.ts": "55fd0d911326dd7eef09e5151f8de9ddb759d651752ab16fe04c7318e524160e",
+    "prescriptions.json": "48fde63bd2a7eb2cbb3a2a2c01ccf328fe72c80c042f93f4a7933c8119ddbc5b",
+    "brainstorm/pack-design.json": "c0c1e1df76c4b01623ccbae24c747b967a9e608df1bce467d58f5b49af59d870",
+    "src/method-library.ts": "d46a51a08716ecefad1c75633039c91686efd569fbf0ad7b6c223096d2def90e",
+    "brainstorm/PROVENANCE.json": "1a3e88ba2eb02e356e99a5c274dd1bd96678fd86c21f40dcbbea153d60e3c0d8",
+    "brainstorm/skills/ablation/SKILL.md": "5e0abe6f8a8f4aa13f2e272b2989a52c759b832b9729288db77882c66205ba2d",
+    "brainstorm/skills/ablation/evals/evals.json": "e0838b179c91b08c664175b5302e7c4bfb9febcd9b4237f3c2d5e1d4b8a7ee09",
+    "brainstorm/skills/ambitious-collaboration/SKILL.md": "d50fbba68c3fb2dcdea9454b898a9482961608050ff10535ef25a4901b108231",
+    "brainstorm/skills/ambitious-collaboration/evals/evals.json": "4e0c5c943cf2cbd7584c08fccfec88f5c7a09f59c1a4899c931d44647d6fe7c3",
+    "brainstorm/skills/brainstorm/SKILL.md": "a97b15eb85a7ae9bcf6499567077cd002ddd14f28f61b08eb97345342bf051b6",
+    "brainstorm/skills/brainstorm/evals/evals.json": "a274a939a6f3ae9f472818a9710e32e112dfd2dfd3bfed7fc8bf38d03e007468",
+    "brainstorm/skills/brainstorm/references/effort.md": "5654f9776c97d9b6a130397c9c756c84ac609706a69ddc091d45b01a306d0d6f",
+    "brainstorm/skills/brainstorm/references/madewell.md": "4cf5bedf1fc4fd006265fbdf8b2698abd316310c295b76791e2c2cee0e8e15a7",
+    "brainstorm/skills/brainstorm/references/methods.md": "ebf9cc53da924edcf30db4eeb85a98d4d0831ed03d299f6bea96047464898701",
+    "brainstorm/skills/buoyant/SKILL.md": "bbae822303ab05cd3851ac54237cdef453de3a562dbdac670f2c812930064924",
+    "brainstorm/skills/buoyant/evals/evals.json": "61c1d25965b5a5644aed756499236ae769cb3b4fc7ebbde00afe71573f18e69b",
+    "brainstorm/skills/challenging-assumptions/SKILL.md": "d23ca617918239d8a518f8983c61eb4005855fd02ad4153614de78833d043fe2",
+    "brainstorm/skills/challenging-assumptions/assets/pre-mortem-template.md": "45ac7ae2445dce0316531bce092d7c37651e9b03389badd2d8d6019fc6edd643",
+    "brainstorm/skills/challenging-assumptions/evals/evals.json": "9ec34dbfb84dd34c66ce51b1f069b4d33171d113f08f9e277b930439c8b5ab08",
+    "brainstorm/skills/challenging-assumptions/references/FRAMEWORKS.md": "cc7774c7b24f062c098026021e437dd7a1462e7b0c71db772e5e2aec1e345ae2",
+    "brainstorm/skills/challenging-assumptions/references/REFERENCE.md": "2b92e79ba7c1df0d8b5284741fe896821ed30c3f57c12e2c2f4b75c394127b25",
+    "brainstorm/skills/cognitive-approaches/SKILL.md": "09ed1e7e5dcd24e5347594281da791a94f80d34ab93ae38088275723c9748558",
+    "brainstorm/skills/cognitive-approaches/evals/evals.json": "61c5f7d3037b1a807c7e15f4f02d206c9d69efa065bc90682ca9a3e586ce1850",
+    "brainstorm/skills/creative-systems-thinking/SKILL.md": "840eb357c06527a19553af3fca507c504ea608330d34e8a8a191f35dc777ae60",
+    "brainstorm/skills/creative-systems-thinking/evals/evals.json": "63437dcdd1413bb74eb151b63691cfa7559aa95a5ab93c9a00708173a755b23f",
+    "brainstorm/skills/criticality/SKILL.md": "c5947f356df9cc6baebb56e9a1f73c59c2079c2ca0e7a7afa2ef8a4dfbc87bd2",
+    "brainstorm/skills/criticality/evals/evals.json": "c85fb8d840ebca006c89658aacd8002699bba0603b55634e124e885cf1063d4c",
+    "brainstorm/skills/detecting-blind-spots/SKILL.md": "cc4942de48fc9ae5fdc8d3e84b9ad4450169f22de07e35e5bb4669ca984a55ef",
+    "brainstorm/skills/detecting-blind-spots/evals/evals.json": "66caf7d102e6e3b0bda3322dc5b854840dc945e48230e4829ed505228cf29f59",
+    "brainstorm/skills/detecting-blind-spots/references/EXAMPLES.md": "8799e3ca0f440ab179a5fdd35b58d1b28804098fb588d5216c97012de6f6e6e6",
+    "brainstorm/skills/detecting-blind-spots/references/FRAMEWORKS.md": "bd754019f7a99ffad46f0674546d5ff06513ace80362457f08e7e67f6248c015",
+    "brainstorm/skills/detecting-blind-spots/references/RESEARCH.md": "162debfc91c56e3ed70f3caf002bbbc9a7b95727373f378e2372fc34a1ec29c5",
+    "brainstorm/skills/exploring-possibilities/SKILL.md": "8fa14e26df68d90ab926f0bd9b5434efc316c5528655cbd8ab09ce0044548abd",
+    "brainstorm/skills/exploring-possibilities/evals/evals.json": "a8b4050d6522b6abfecadd81379e14e23a36718736aefc55407a166d3721048e",
+    "brainstorm/skills/exploring-possibilities/references/FRAMEWORKS.md": "86ed25926511b88e93949b84fb071f34c9440970c9b08000f6a049a4be76ab2e",
+    "brainstorm/skills/exploring-possibilities/references/RESEARCH.md": "2371d1de0f193b3efd6590558467824b7cbf8f6813a1ab23d4ce7090c1a1c6ec",
+    "brainstorm/skills/find-the-unlock/SKILL.md": "e07ef6a022a07eb78307b12e5a2d338602712eec4f9e92923fb2dc7e376fe02a",
+    "brainstorm/skills/find-the-unlock/evals/evals.json": "a935a04f32662aded2e92ac74935be5291b44f04f5ea7aa5ebca35a3b2ccf9e8",
+    "brainstorm/skills/idea-wizard/SKILL.md": "e35696cf60a32202c31f4b682c780c81fe90660309e92e9505420abe6c462a39",
+    "brainstorm/skills/idea-wizard/evals/evals.json": "cda3b429e0d0dcf6ae61cd3d43e9a1bb623c6dc6ea2961327e2a223fae4680e3",
+    "brainstorm/skills/luck/SKILL.md": "da542cd49fafd73161a01833107c73e78e55672ad348ba7f61ea136d93388b18",
+    "brainstorm/skills/luck/evals/evals.json": "6c4c9070058db52a31e6a3955105a21e27458e5582ca94c048a3e1585dee1860",
+    "brainstorm/skills/mapping-adjacent-possibilities/SKILL.md": "c2256354e410970833cc4c17e6605038c8adb9c29db784112365a197dbad2932",
+    "brainstorm/skills/mapping-adjacent-possibilities/evals/evals.json": "e2fda5066ae255beac288bf61b8d28d80cbeea8f8fd28cd5caf8a364b2c21933",
+    "brainstorm/skills/mapping-adjacent-possibilities/references/EXAMPLES.md": "2ced299c08c4af88dad4132c6341a8dda83c7f95458a63b7512e27a12903bb37",
+    "brainstorm/skills/mapping-adjacent-possibilities/references/FRAMEWORKS.md": "b1d731b11c2dbd5c5c5cf1b32e919607adfd64d31542371148470ff97950d165",
+    "brainstorm/skills/nonconvergence/SKILL.md": "786824408fe92b019a471227e9b2430d7a96f89928aa6d2057c3743528cea758",
+    "brainstorm/skills/nonconvergence/evals/evals.json": "7127a9fbbe7ced601cc1ddc58f0862ab3333f3add6462076ea7d6ec8a881c37a",
+    "brainstorm/skills/reframing-problems/SKILL.md": "efb97f4690ba35ab97f82e9088b12d3bd1f77df11b5eb2ee152da3a3d62ef8ca",
+    "brainstorm/skills/reframing-problems/evals/evals.json": "03ff07af2a07acf40bf8c8f508460ffe965e4a07fff55bd26894f0e13d3c7968",
+    "brainstorm/skills/reframing-problems/references/EXAMPLES.md": "0b289f6e7b9e2b7d7e4c2f01ba591351d0a65209ed0c79f969440ea2f4f9bd21",
+    "brainstorm/skills/reframing-problems/references/FRAMEWORKS.md": "86046d9baa00a31e3e48adc535b3d6ce09f7abdec031e25d4675ef0d184b9a0d",
+    "brainstorm/skills/right-side-of-the-curve/SKILL.md": "ce0753df32840bf9acaaf153bb8b84d9590a0f225b6c8134c932cd0bfa5cd43d",
+    "brainstorm/skills/right-side-of-the-curve/evals/evals.json": "7430293c1e4dfc091d7546ac807abbe1acaa5695583f50b0b4725d4aa22d92af",
+    "brainstorm/skills/synthesizing-insights/SKILL.md": "eb12900091e2d169343cedfc98297a6f99c54758116267a17525c3fb168f04ac",
+    "brainstorm/skills/synthesizing-insights/evals/evals.json": "1030d116b9540d6e37a73b8edfd9f5c3c8dc404af397f2061498a7a5c15765ef",
+    "brainstorm/skills/synthesizing-insights/references/FRAMEWORKS.md": "ce9b659193b066318a9d0632466b471fea4eab5abbd201fa638548c50903e833",
+    "brainstorm/skills/synthesizing-insights/references/PATTERNS.md": "e96d05509a9bf6c9dd7bcbf12ad74027f3b80579cc7ecd0d9289311a51a90626",
+    "brainstorm/skills/synthesizing-insights/references/VALIDATION.md": "ec1a479911ee138bb6955ed2802eddab651252831caa04d9a81eba7df182d2c9",
+    "brainstorm/skills/think-critically/SKILL.md": "c8271cc96f4e65d0092183c5148c9a402df1a8821a6a040ab5beee4eb83694ad",
+    "brainstorm/skills/think-critically/evals/evals.json": "9981d966d5d5c72f7c040fa2f5aa8e675a53b56f13cb6e900ba651cd29d039aa",
+    "brainstorm/skills/thinking-systemically/SKILL.md": "e38c146a85f2cd91d3f73b67e36695c59d4ef6966b90e7495dddce2f99225ebd",
+    "brainstorm/skills/thinking-systemically/assets/feedback-loop-template.txt": "129eaac5ce80fc268fcd5085242a5455df084dbdd89fa9f6e6da6fe8ab1a77cc",
+    "brainstorm/skills/thinking-systemically/assets/leverage-points-quick-ref.txt": "7b0c792d537f68f934392c4f75bf593a5ff3cbbca089c3fdac37de4ec286ef10",
+    "brainstorm/skills/thinking-systemically/evals/evals.json": "217a5daee7e6d3d5cc5055dc33f8a6f9e06d7f858006ab278da6efc9bc165076",
+    "brainstorm/skills/thinking-systemically/references/ARCHETYPES.md": "9ca328684655a7a6590c6e69e859aab29c04c6025034021107f7e12fbb07d37e",
+    "brainstorm/skills/thinking-systemically/references/FRAMEWORKS.md": "44196f73f34030d592b72233e5d77f3e471d517604ef0cabf1721113df43737c",
+    "skills/method-library/PROVENANCE.json": "ff85cdca1cc2d2a7966a5d373214756e6a785caa992fd4224112a09e95f46670",
+    "skills/method-library/LICENSE.agent-core": "1f56f5190c80cda501ef199f1fd4f127cad58991d23a895f9c6911c3ea4865bd",
+    "skills/method-library/brainstorm/SKILL.md": "a97b15eb85a7ae9bcf6499567077cd002ddd14f28f61b08eb97345342bf051b6",
+    "skills/method-library/madewell-applying-lenses/SKILL.md": "33da562266381457b84484f04bf679be4bbebccd4082ab720c14b9aef104ecd6",
+    "skills/method-library/madewell-classifying/SKILL.md": "cf471596521574c98b587cd26e4097000582a712e880264311619c08cb610d86",
+    "skills/method-library/madewell-confirming/SKILL.md": "94a13b57be219b994a9893bb4c32972d5ca0183892139562cf0b964cb4ce6b18",
+    "skills/method-library/madewell-declaring-intent/SKILL.md": "214414496a24218da3d81dc549db27eef145ca16fae66071320625866184711a",
+    "skills/method-library/madewell-delivering/SKILL.md": "5b85f667c1b83ff091fe82dfdc220cf512fa92b1c50bbbdeb0d73796c190a2e1",
+    "skills/method-library/madewell-discovering/SKILL.md": "c2ae8fa73eac632ad5d37f8baa2c2881a5a06c87f09c275c41e03b941f88f970",
+    "skills/method-library/madewell-ideating/SKILL.md": "44f1a7e6feee6ba2a7c1070003de2a948e8af7a075aed7e418b1c6ec0f32337b",
+    "skills/method-library/madewell-implementing/SKILL.md": "56f8dfea2e33c5932368f57f7401ddb5f7a58ddf2e40a308f01e03dd11bb9a35",
+    "skills/method-library/madewell-landing/SKILL.md": "2d0372cfdda864bf9a98cd936022d89f9d444b56f16cf26833432a37ac7d31cb",
+    "skills/method-library/madewell-landing/references/historical-contract.md": "995769982e35259dd575f6476eafd0ef7385169b19b2d82d0c7170d63e7ef631",
+    "skills/method-library/madewell-looking-first/SKILL.md": "1a3b9675912e9313b0f2a9051d11cdcfa2f533130d5218344704a2e076fd0708",
+    "skills/method-library/madewell-planning/SKILL.md": "d935f2b0522fcebb370775586b5c14390cd6055ab2d449a10bb24957a1c7e48f",
+    "skills/method-library/madewell-routing/SKILL.md": "24718eb81dab99e0a937e72dcb679f672cdef5130629ab85dce2750aeadc7834",
+    "skills/method-library/madewell-shaping-candidates/SKILL.md": "118ac9b72a182fb2f5e5ffbf6013237f40e91484249a79c3637d2f0466405cee",
+    "skills/method-library/madewell-verifying/SKILL.md": "889b1a97de76ecdd879c2b77dd19b0dd2c08e91f869f75922905b5e7d0231d37",
+    "skills/method-library/madewell-working/SKILL.md": "7ab6563aa37a1b4ce18d4a7b25faf1282b00585faa6a682fd822df3b22199a20",
+    "skills/method-library/madewell-working/references/evidence-recovery.md": "c8ddd756f8af408d73f5e01c12f4e62cc5dfcebfbb001b6cd082b619e2fca30d",
+    "skills/method-library/madewell-working/references/exchanges.md": "747e515d12421c625d492668ddb476d72e96e795f59cb0b5a9b603a0c69a4812",
+    "skills/method-library/madewell-working/references/ground-rumen.md": "f004d290766df7010736ea940196d74a7cd71ae7b3e16a12cef72573f1bcc1c5",
+    "skills/method-library/madewell-working/references/judgment.md": "b2e53e40e1e05b09ec23dc16f6eeb7aecfaf5086f485717c04d41cfd22710a17",
+    "agents/bs-answer.md": "14e1e4e13e4dd307fbd16a5d0ab10d8f08c8f1e46d4497d762d13c19ce546724",
+    "agents/bs-explore.md": "c7d9a4889b8b1a709eaae268142d10113dd2b515caf2cbde9ddab147d57a68e0",
+    "agents/bs-seed.md": "42051bb72412f3fbfdcce6ae3701dbf2bc4bbb64da6818c555eddd3c3aece4c8",
+    "agents/ld-return.md": "88477ee051635158096e45d2cefda0804252ee25de7559f0f0fbd8c5f49dfc9e",
+    "agents/td-answer.md": "0fb88ee41e198741072995ef465425ae9ee383a6ae68cada545acfc2e21ba334",
+    "agents/td-classify.md": "0574333facdc6b1558c96ffd773b869e282cb248a686d77eb932d487be525cda",
+    "agents/td-confirm.md": "bd5d8e9fdef9d23e9e894132d5191001946b5825cfd67fdf9cb49f34c4dec94a",
+    "agents/td-declare.md": "a8c346170f4386501633ef130956ce461334dd5eb1ec43d22557ee8e2105ca07",
+    "agents/td-lenses.md": "22b7115263e1899827096deba45b0b5a4bc93a17679d42eb801160450141f8c4",
+    "agents/td-lookfirst.md": "e2c3f983f3a7039da3ef36dc0e99057bed5c31a2a609b01139f7afabab21d0ca",
+    "agents/td-onething.md": "738e38326209917defdb79ac8ace404cbb3696ba3984ed6057933c6c65651930",
+    "agents/td-route.md": "98de047b202d18444f1e72c444821aed3c53f43cf3a753dd2b819a41856b7aa9",
+    "agents/tk-arbiter.md": "b75231eeb94f6342535bd430dfaa9cfe8ddc908f86e83e27137550c2f48dc0c7",
+    "agents/tk-architect.md": "f1fe27d7995da36c8fd47c1c87771df296a11920e106cd439eb1533e438faee5",
+    "agents/tk-ideation.md": "c3e590f3b1f46874fcbc8e346e8e7d6b08f8e7061bc1b6e3b48d3250752194dd",
+    "agents/tk-implement.md": "8c78a4dee807d062fc6f4666aad24853ab6f182ab16a125c9b581001c0b48d39",
+    "agents/tk-peer.md": "a866001b798d656387d7df827c2bf3bdf031ffe1b3dc00c940a2cca1985bf4d6",
+    "agents/tk-planning.md": "90009f673c07f01446bb2aa07d7addbcf21e0d07aae78aaf63c8bc147901bc74"
+  }
+}

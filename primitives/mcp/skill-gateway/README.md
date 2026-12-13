@@ -1,8 +1,11 @@
 # Agent Core through Executor
 
-Agent Core owns the source files. Executor provides discovery and retrieval through MCP. The existing `agent-core-skills` integration serves curated packs. Release 0.2 adds all four primitive kinds under the same connection. Scripts, tool guides and MCP setup instructions are returned as data. Running a program or connecting a memory service requires its own authorized interface.
+Agent Core owns the source files. Executor provides discovery and retrieval through MCP. The existing `agent-core-skills` integration serves curated packs. The same connection serves all four primitive kinds and the on-demand workshop. Scripts, tool guides and MCP setup instructions are returned as data. Running a program or connecting a memory service requires its own authorized interface.
 
 ## Interfaces
+
+Use discoverPacks with a short q for one job, a Made Well address, session-start or session-end. Use * for paged browsing with revision and nextOffset. For one preview pass its packId, revision and optional effort to loadSkills. A skill argument selects one member at that effort. Oversize guides return a readPrimitive reference. The proposals cannot advance work. discoverPrimitives includes host boundaries and workspace examples.
+
 
 - `GET /packs` returns compact cards (three thinking packs and the `vps` role pack) and one full Git revision. The agent chooses a card or no pack; there is no mandatory classifier or inference call.
 - `GET /packs/{packId}?revision=<pin>&skill=<optional-id>` returns one curated member, or the ordered pack if `skill` is omitted. Every body includes its source path, revision and SHA-256. Wrong pins and out-of-scope IDs fail. No arbitrary paths, file listing, scripts, or external fetch.
@@ -39,10 +42,10 @@ Run from the repository root. The catalog check compares every returned file to 
 
 ## Stage and release
 
-1. Select a reviewed commit containing all intended source files. Run `node scripts/stage-executor.mjs FULL_COMMIT NEW_DIRECTORY`. This creates `gateway/` with a complete snapshot, its revision, the server modules and the OpenAPI document. Untracked files stay local. Review additions before release because every file in the four trees is readable by authorized members.
+1. Run node scripts/stage-executor.mjs FULL_COMMIT NEW_DIRECTORY for the reviewed commit. The resulting gateway directory contains one release tree. Its entry point is primitives/mcp/skill-gateway/gateway.mjs under Node 24.12 or later. Only the primitives tree is a readable file catalog.
 2. On Hive run `hostguard` before deployment. Proceed on GO. Stage the new directory beside the running release. Use the existing private network, protected env file, runtime limits and release procedure below. Set `AGENT_CORE_REVISION` to the staged pin. Check authentication, both pack routes and both primitive routes from the private network before switching traffic.
 3. With organization edit access, update the existing integration's spec from the staged `openapi.json`, keeping its base URL and connection. The installed OpenAPI plugin supports `tools.executor.openapi.updateSpec({ slug: "agent-core-skills", spec: { kind: "blob", value: specText } })`. Check the result and start a fresh MCP call. Run the member example above, compare its pin and hash to Git, verify all four kinds and a binary read, and repeat the pinned pack check. Install the updated cue after the new operations appear.
-4. If a check fails, restore the previous release and its corresponding spec. Retain the prior release directory for rollback. After acceptance remove the superseded container and verify its absence.
+4. Replace the deployment only after scoped checks. Remove staging files and inactive installs. Rebuild from a verified Git revision if recovery is required.
 
 ### Native Executor apps
 

@@ -1,0 +1,170 @@
+[
+  {
+    "path": "agent-core-skills.org.packs.packs.discoverPacks",
+    "description": "Discover Agent Core skill packs (thinking packs and role packs); choose a pack by the current obstacle or role, or abstain"
+  },
+  {
+    "path": "agent-core-skills.org.packs.packs.loadSkills",
+    "description": "Load selected pinned Agent Core skill instructions without executing them"
+  },
+  {
+    "path": "agent-core-skills.org.packs.primitives.discoverPrimitives",
+    "description": "Search Agent Core skills, commands, tool guides and MCP guides by ID or description. Returns 20 cards per page."
+  },
+  {
+    "path": "agent-core-skills.org.packs.primitives.readPrimitive",
+    "description": "Read a pinned Agent Core skill, command, tool or MCP guide and list its files. Read a named reference, script, or binary asset as data."
+  },
+  {
+    "path": "rivet-engine.org.engine.actors.create",
+    "description": "Creates an actor and waits until its record exists. Fails if a live actor with the same name and key exists."
+  },
+  {
+    "path": "rivet-engine.org.engine.actors.get",
+    "description": "Returns one live actor."
+  },
+  {
+    "path": "rivet-engine.org.engine.actors.getOrCreate",
+    "description": "Returns the live actor with the given name and key, or creates it. Waking a sleeping actor is part of the lookup. Without a key, a new actor is always created."
+  },
+  {
+    "path": "rivet-engine.org.engine.actors.list",
+    "description": "Lists actors by IDs, by name and key, or by name. Only a listing by name is paginated."
+  },
+  {
+    "path": "rivet-engine.org.engine.actors.listNames",
+    "description": "Lists the actor names that the namespace's connected nodes accept."
+  },
+  {
+    "path": "rivet-engine.org.engine.gateway.action",
+    "description": "Call an action on an actor through the gateway. The actor is an actor ID, or an actor name with rvt-namespace=default and rvt-method=get|getOrCreate (getOrCreate also needs rvt-pool, e.g. default) and rvt-key."
+  },
+  {
+    "path": "rivet-engine.org.engine.tokens.inspect",
+    "description": "Returns the namespace, subject, grants and lifetime of the JWT that authenticates the request."
+  },
+  {
+    "path": "vps.org.hive.capacity",
+    "description": "GET /capacity"
+  },
+  {
+    "path": "executor.coreTools.connections.create",
+    "description": "Low-level create for a saved connection from provider item references. Fails if a connection with the same owner, integration, and name already exists (remove it first, or pick a different name). For a no-auth…"
+  },
+  {
+    "path": "executor.coreTools.connections.createHandoff",
+    "description": "Return a browser URL that opens the Add account flow for one integration. Use this for API keys/tokens so the user enters secrets directly in the web UI instead of sending them through the agent. Optionally…"
+  },
+  {
+    "path": "executor.coreTools.connections.list",
+    "description": "List saved connections and their last health verdict. Never returns credential values. Optionally filter by integration or owner. OAuth scopes are summarized as `oauthScopeCount` by default; pass `verbose:…"
+  },
+  {
+    "path": "executor.coreTools.connections.refresh",
+    "description": "Re-run an integration's tool production for a saved connection. Returns the tools and the resulting health verdict so an empty catalog is distinguishable from a failed sync."
+  },
+  {
+    "path": "executor.coreTools.connections.remove",
+    "description": "Remove a saved connection and its produced tools by owner, integration, and connection name."
+  },
+  {
+    "path": "executor.coreTools.integrations.detect",
+    "description": "Given a URL, ask every plugin whether it recognizes it, returning best-confidence matches so the UI can pre-fill onboarding for the right plugin."
+  },
+  {
+    "path": "executor.coreTools.integrations.list",
+    "description": "List integrations in the workspace catalog (slug, description, owning plugin kind). Connections authenticate against these."
+  },
+  {
+    "path": "executor.coreTools.integrations.remove",
+    "description": "Remove an integration from the workspace catalog by slug, dropping every connection under it and every tool those produced. `removed: false` means no catalog row matched: the slug was already gone, or it names…"
+  },
+  {
+    "path": "executor.coreTools.oauth.cancel",
+    "description": "Cancel an in-flight OAuth authorization-code session by state after the user abandons the flow."
+  },
+  {
+    "path": "executor.coreTools.oauth.clients.create",
+    "description": "Register or replace an owner-scoped OAuth client WITHOUT a client secret: a PUBLIC client (PKCE / authorization_code) or a discovery-prefill placeholder. To register a CONFIDENTIAL client that has a secret,…"
+  },
+  {
+    "path": "executor.coreTools.oauth.clients.createHandoff",
+    "description": "Return a browser URL that opens the Register-OAuth-app form for one integration, pre-filled with the non-secret fields (client id, endpoints, grant). Use this for any CONFIDENTIAL OAuth app: the user types the…"
+  },
+  {
+    "path": "executor.coreTools.oauth.clients.list",
+    "description": "List registered OAuth clients visible to this executor. Returns metadata only; client secrets are never returned."
+  },
+  {
+    "path": "executor.coreTools.oauth.clients.registerDynamic",
+    "description": "Register an OAuth client through RFC 7591 Dynamic Client Registration and save the minted client for later `oauth.start` calls."
+  },
+  {
+    "path": "executor.coreTools.oauth.clients.remove",
+    "description": "Remove an owner-scoped OAuth client by owner and slug. `removed: false` means no client matched that owner and slug — clients are keyed by BOTH, so the same slug can exist separately under `org` and `user`.…"
+  },
+  {
+    "path": "executor.coreTools.oauth.probe",
+    "description": "Discover OAuth authorization-server metadata from an issuer or protected-resource URL so client registration can be pre-filled."
+  },
+  {
+    "path": "executor.coreTools.oauth.start",
+    "description": "Start OAuth through a registered client to mint a connection for an integration. `client_credentials` clients return `connected`; authorization-code clients return an authorization URL and state."
+  },
+  {
+    "path": "executor.coreTools.policies.create",
+    "description": "Create a tool policy. `pattern` matches a tool address tail (`integration.connection.tool`, `integration.*`, `*`); `action` is approve/require_approval/block. `owner` is org (workspace guardrail) or user…"
+  },
+  {
+    "path": "executor.coreTools.policies.list",
+    "description": "List tool policies (approve / require_approval / block) for org and user owners, in evaluation order."
+  },
+  {
+    "path": "executor.coreTools.policies.remove",
+    "description": "Remove a tool policy by id + owner."
+  },
+  {
+    "path": "executor.coreTools.policies.update",
+    "description": "Update a tool policy's pattern and/or action by id + owner."
+  },
+  {
+    "path": "executor.coreTools.providers.items",
+    "description": "Browse a credential provider's items for discovery (pick a 1Password / keychain entry). Returns opaque ids and labels, never values."
+  },
+  {
+    "path": "executor.coreTools.providers.list",
+    "description": "List registered credential provider keys (the storage backends, not API vendors). Use `providers.items` to browse a backend's entries."
+  },
+  {
+    "path": "executor.graphql.addIntegration",
+    "description": "Add a GraphQL endpoint to the catalog and register its operations. Introspects the endpoint (or uses provided introspection JSON). After adding, create an owner-scoped connection against the integration to…"
+  },
+  {
+    "path": "executor.graphql.getIntegration",
+    "description": "Inspect an existing GraphQL integration, including endpoint, static headers/query params, and auth templates. Use this before repairing an integration with `graphql.configure` or creating a connection."
+  },
+  {
+    "path": "executor.mcp.addServer",
+    "description": "Register an MCP server in the catalog as an integration. Returns its `slug`. Then create a connection against it: for header/API-key auth call `connections.create` with the value; for OAuth-protected servers…"
+  },
+  {
+    "path": "executor.mcp.getServer",
+    "description": "Inspect a registered MCP integration, including transport, endpoint/command, and auth template. Use this before creating a connection (`connections.create` / `oauth.start`)."
+  },
+  {
+    "path": "executor.mcp.probeEndpoint",
+    "description": "Probe a remote MCP endpoint before adding it. If the result requires OAuth, run the core OAuth handoff (`oauth.probe`, `oauth.start`) to mint a connection; otherwise create a connection with…"
+  },
+  {
+    "path": "executor.openapi.addSpec",
+    "description": "Add an OpenAPI integration to the catalog and persist its operations as tools. Recommended flow: call `previewSpec`, choose a `slug`, then create a connection for that integration with the user's API key or…"
+  },
+  {
+    "path": "executor.openapi.previewSpec",
+    "description": "Preview an OpenAPI document before adding it as an integration. Call this first when the user provides a spec URL/blob so you can inspect servers, auth schemes, operation count, and tags before `addSpec`. Do…"
+  },
+  {
+    "path": "executor.openapi.updateSpec",
+    "description": "Update an existing OpenAPI integration in place and rebuild its connected tools. Omit `spec` to re-fetch the integration's stored spec URL. Provide `spec` to replace an inline or URL source. Existing…"
+  }
+]

@@ -1,11 +1,11 @@
 ---
 name: rex
-description: Pointer to the current Rex skill. Rex is the terminal control plane (server on hive and M5, app on the M5).
+description: Find a specific Rex work surface and verify session continuity on M5.
 ---
 
-# Rex (pointer)
+# Rex
 
-The maintained Rex skill is `~/rexconfig/skills/rex/SKILL.md`, linked into Claude Code as `~/.claude/skills/rex`. Use that one.
+Rex multiplexes work. On M5 select session-start or session-end from the Agent Core prompt catalog for continuity. Use the local Rex CLI with an explicit host socket, session and block before acting. When a process may serve multiple panes, never infer a target from its environment. Keep VPS Rex outside M5 operations.
 
 On the M5/hive installation, `~/.config/agent-policy/WORKFLOW.md` is the current operating guide.
 - Rex is a view and execution surface. Use M5 **Work: Open Work…** or `rivet-unit status KEY --evidence` first; the WorkUnit owns the verdict. DONE, LANDED and LIVE are separate, unknown is not NO, and a missing pane is not missing work. The old task lists are historical.

@@ -1,5 +1,4 @@
 import { execFile } from 'node:child_process'
-import { homedir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { randomUUID } from 'node:crypto'
@@ -7,7 +6,7 @@ import { mkdir, rename, rm, writeFile } from 'node:fs/promises'
 import * as Effect from 'effect/Effect'
 
 export const root = dirname(dirname(fileURLToPath(import.meta.url)))
-export const home = resolve(process.env.CSTL_HOME || join(homedir(), '.local/state/constellation-studio'))
+export const home = resolve(process.env.CSTL_HOME || join(root, '.local'))
 
 export function single(value: string, max = 260) {
   return value

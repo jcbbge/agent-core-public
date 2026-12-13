@@ -59,7 +59,7 @@ function pageNumber(value) {
   return /^(0|[1-9][0-9]{0,7})$/.test(value) ? Number(value) : -1;
 }
 
-export function servePrimitives(index, revision, url, json) {
+export function servePrimitives(index, revision, url, json, directory) {
   const params = url.searchParams;
   const discovery = url.pathname === '/primitives';
   const allowed = discovery ? ['kind', 'q', 'offset', 'revision'] : ['kind', 'id', 'revision', 'file', 'offset'];
@@ -75,16 +75,28 @@ export function servePrimitives(index, revision, url, json) {
   }
   if (discovery) {
     const words = (params.get('q') ?? '').toLowerCase().trim().split(/\s+/);
+    const q=(params.get('q')??'').trim();
+    if (q.length>256) return json(400,{error:'use a short category or ID'});
+    const found=directory&&q?directory.list(q):undefined;
+    const priorities = new Map((found?.targets??[]).map((k,i)=>['skills/'+k,i+1]));
+    for(const op of found?.operations??[])if(op.guide)priorities.set(op.guide,0);
     const cards = [];
+    const direct=directory&&q&&index.has(q.toLowerCase());
     for (const item of index.values()) {
       if (kind && item.kind !== kind) continue;
+      if (direct && item.kind+'/'+item.id!==q.toLowerCase()) continue;
       const haystack = `${item.id} ${item.summary}`.toLowerCase();
-      if (!words.every(word => haystack.includes(word))) continue;
+      const key=item.kind+'/'+item.id;
+      const exact=q.toLowerCase()===key||q.toLowerCase()===item.id;
+      if (!exact&&!priorities.has(key)&&!words.every(word => haystack.includes(word))) continue;
       cards.push({ kind: item.kind, id: item.id, description: item.summary.slice(0, 240), files: item.files.size });
     }
+    const score=card=>card.id===q||card.kind+'/'+card.id===q?-1:(priorities.get(card.kind+'/'+card.id)??999);
+    if(q) cards.sort((a,b)=>score(a)-score(b));
     const items = cards.slice(offset, offset + 20);
+    if(directory&&q)for(const item of items) item.route=directory.marker(item.kind+'/'+item.id);
     const next = offset + items.length;
-    return json(200, { revision, items, total: cards.length, nextOffset: next < cards.length ? next : null });
+    return json(200, { revision, items, ...(found&&!offset&&!kind?{packMatches:found.packs.slice(0,3).map(p=>p.id),operations:found.operations.slice(0,3),activation:false}:{}), total: cards.length, nextOffset: next < cards.length ? next : null });
   }
   const id = params.get('id');
   const item = index.get(`${kind}/${id}`);

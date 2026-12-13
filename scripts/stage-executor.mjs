@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { copyFile, mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -57,16 +57,23 @@ export async function stage(revision, destination, framework) {
   await mkdir(destination, { mode: 0o700 });
   try {
     const release = join(destination, 'gateway');
-    const snapshot = join(release, 'snapshot');
+    const snapshot = release;
     await mkdir(snapshot, { recursive: true });
-    const archive = execFileSync('git', ['archive', revision, 'primitives'], { cwd: repo, maxBuffer: 64 * 1024 * 1024 });
+    const archive = execFileSync('git', ['archive', revision, 'primitives','executor/src/catalog','executor/src/workshop.ts','executor/src/skill-search.ts','executor/src/packs.ts','executor/data/made-well.json','executor/data/skill-index.json','executor/data/executor-operations.json'], { cwd: repo, maxBuffer: 64 * 1024 * 1024 });
     execFileSync('tar', ['-xf', '-', '-C', snapshot], { input: archive });
     await writeFile(join(snapshot, 'REVISION'), revision + '\n');
-    for (const file of ['gateway.mjs', 'catalog.mjs', 'openapi.json']) {
-      await copyFile(join(snapshot, gateway, file), join(release, file));
-    }
-    const { indexPrimitives } = await import(pathToFileURL(join(release, 'catalog.mjs')));
+    const { indexPrimitives } = await import(pathToFileURL(join(release, gateway, 'catalog.mjs')));
     const index = await indexPrimitives(pathToFileURL(snapshot + '/'));
+    // Build directly from the selected commit. The deployment is one tree, with
+    // no second gateway source, Git checkout, old catalogs or operator activity.
+    const data = join(release, 'executor/data');
+    const notes = JSON.parse(await readFile(join(data,'skill-index.json'), 'utf8'));
+    const items = Array.from(index.values(), ({ id,kind,summary }) => ({ id,kind,description: summary.slice(0,240) }));
+    const keep = notes.items.map(({id,family,title,when,terms,cues,near,instead})=>({id,family,title,when,terms,cues,near,instead}));
+    if (keep.length !== items.filter(i=>i.kind==='skills').length || keep.some(i=>!index.has('skills/'+i.id))) throw Error('Incomplete skill index');
+    await writeFile(join(data,'skill-index.json'),JSON.stringify({revision,items:keep}));
+    await writeFile(join(data,'catalog.json'),JSON.stringify({revision,items}));
+    await writeFile(join(release,'package.json'),JSON.stringify({private:true,type:'module'}));
     const app = framework && await exportApp(index, revision, join(destination, 'app'), framework);
     return { revision, primitives: index.size, app };
   } catch (error) {

@@ -1,3 +1,12 @@
+import { reviewPacks } from './catalog/operations.ts'
+import { unique, type PromptNote } from './catalog/card.ts'
+import { grammar } from './catalog/grammar.ts'
+import { roles } from './catalog/roles.ts'
+import { processes } from './catalog/processes.ts'
+import { inspections } from './catalog/engine.ts'
+import { companions } from './catalog/companions.ts'
+import { practices } from './catalog/practices.ts'
+import { sessions } from './catalog/sessions.ts'
 import { workshop } from './workshop.ts'
 // A component contributes a method for the requested depth. No level grants access.
 export const levels = ['light', 'focused', 'deep'] as const
@@ -5,6 +14,7 @@ export type Level = (typeof levels)[number]
 type Recipe = readonly [action: string, ...resources: string[]]
 type Discipline = { light: Recipe; focused: Recipe; deep: Recipe }
 export type Pack = {
+  note?: PromptNote
   name: string
   owner: string
   when: string
@@ -12,7 +22,7 @@ export type Pack = {
   evidence: string[]
   parts: Record<string, Discipline>
 }
-export const packs: Record<string, Pack> = {
+const original: Record<string, Pack> = {
   work: {
     name: 'Resume work',
     owner: 'Studio coordinator',
@@ -24,23 +34,23 @@ export const packs: Record<string, Pack> = {
         light: ['Read the current answer with const resume or const work KEY.'],
         focused: [
           'Check the exact release and the next owner. Inspect exceptions only when they affect the work.',
-          'local/rivet-oracle',
+          'const oracle rivet',
           'const work KEY',
         ],
         deep: [
           'Trace the verified candidate, landing tree and actual running revision. Preserve gaps for the responsible owner.',
-          'local/rivet-oracle',
+          'const oracle rivet',
           'const work KEY --namespace NS --occurrence ID',
           'rivet-unit status KEY --evidence',
         ],
       },
       surface: {
         light: ['Stay in this conversation.'],
-        focused: ['Check that M5 Rex responds before relying on its view.', 'local/rex-oracle'],
+        focused: ['Check that M5 Rex responds before relying on its view.', 'const oracle rex'],
         deep: [
           'Recover the same occurrence from another session. Keep terminal state separate from work evidence.',
-          'local/rex-oracle',
-          'local/rex',
+          'const oracle rex',
+          'skills/rex',
         ],
       },
     },
@@ -59,15 +69,14 @@ export const packs: Record<string, Pack> = {
       rex: {
         light: ['Read const oracle rex for M5 reachability. Keep VPS Rex outside this check.'],
         focused: [
-          'Compare the active servers and Mac build with their own channels. Verify that the right host can display the relevant work.',
-          'local/rex-oracle',
+          'Compare the M5 server and Mac build with their own channels. Verify that the right host can display the relevant work.',
+          'const oracle rex',
           'const releases rex',
         ],
         deep: [
           'Trace one occurrence across a closed and reopened view. Account for focus, stale records and cleanup. Preserve the running installation.',
-          'local/rex-oracle',
-          'local/rex',
           'const oracle rex',
+          'skills/rex',
           'const releases rex',
         ],
       },
@@ -75,16 +84,14 @@ export const packs: Record<string, Pack> = {
         light: ['Read const oracle rivet and check whether the scheduled report is current.'],
         focused: [
           'Compare the exact WorkUnit with fleet exceptions. Separate the active engine from clients and worker processes.',
-          'local/rivet-oracle',
-          'const work KEY',
           'const oracle rivet',
+          'const work KEY',
           'const releases rivet',
         ],
         deep: [
           'Compare the candidate, landed tree, running revision and cleanup. Identify evidence gaps and their owner. Do not restart an intentionally paused service.',
-          'local/rivet-oracle',
-          'const work KEY --namespace NS --occurrence ID',
           'const oracle rivet',
+          'const work KEY --namespace NS --occurrence ID',
           'const releases rivet',
         ],
       },
@@ -117,21 +124,24 @@ export const packs: Record<string, Pack> = {
     parts: {
       navigation: {
         light: [
-          'Use a supplied excerpt if sufficient. For a known line, ask tools.source.bigfile({file, op: "context", line}) once. Read a small slice only if needed.',
+          'Use a supplied excerpt if sufficient. Choose files for a filename, text for a literal or tools.source.bigfile({file, op: "context", line}) for a known line.',
           'const code --json',
           'skills/navigating-big-files',
         ],
         focused: [
-          'Find the file if necessary. Use tools.source.bigfile with literal grep or symbols to locate the smallest excerpt. Use pattern for syntax or outline for a map.',
-          'skills/navigating-big-files',
+          'Find the file if necessary. Use text for a literal, pattern for a syntax shape or outline for declarations. Return the smallest confirming excerpt.',
+          'tools/fd',
+          'tools/rg',
+          'tools/ast-grep',
+          'tools/composto',
           'const code --json',
-          'docs/CODE-SEARCH.md',
         ],
         deep: [
           'Identify the smallest source set first. Within it use graph for references, php for PHP members or meaning for concepts. Verify in source before reporting.',
-          'skills/navigating-big-files',
+          'tools/coraline',
+          'tools/colgrep',
+          'tools/phpactor',
           'const code --json',
-          'docs/CODE-SEARCH.md',
         ],
       },
     },
@@ -297,3 +307,15 @@ export const packs: Record<string, Pack> = {
     },
   },
 }
+
+export const packs = unique(
+  original,
+  reviewPacks,
+  sessions,
+  practices,
+  grammar,
+  roles,
+  processes,
+  inspections,
+  companions,
+)

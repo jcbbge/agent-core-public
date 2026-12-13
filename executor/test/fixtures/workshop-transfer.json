@@ -1,0 +1,72 @@
+[
+  [
+    "If we replaced our morning check-ins, who would silently end up coordinating everyone's open dependencies?",
+    ["ablation"]
+  ],
+  [
+    "Debate keeps circling around the widget. We still can't agree what people need it to accomplish.",
+    ["reframing-problems"]
+  ],
+  [
+    "Trace how the dispatch chain works in this unfamiliar repository and pull out what our team can borrow.",
+    ["repo-deep-dive-analysis", "learning-opportunities"]
+  ],
+  [
+    "The handler works, but its nested branches make every change risky. Simplify it without changing how callers use it.",
+    ["refactor", "tenex", "tenex-review", "simplicity-reviewer"]
+  ],
+  [
+    "Make an annotated sequence of pictures for students to understand the stages of a lunar eclipse.",
+    ["illustrated-explainer"]
+  ],
+  [
+    "The animation stutters when switching panels. I want the interaction to feel polished, including keyboard navigation.",
+    ["make-interfaces-feel-better", "micro-animation-director", "emil-design-eng"]
+  ],
+  [
+    "Is there a stakeholder missing from our plan to move the billing workflow to a new screen?",
+    ["detecting-blind-spots"]
+  ],
+  [
+    "After we solved offline sync, what other things are unlocked without any additional infrastructure?",
+    ["mapping-adjacent-possibilities"]
+  ],
+  [
+    "Graph the traces of a rollout so we can replay when each worker became idle and what caused it.",
+    ["visualizing-system-telemetry"]
+  ],
+  [
+    "Can you turn this town hall recording into a transcript with timecodes for each speaker?",
+    ["video-transcribe"]
+  ],
+  [
+    "Our existing terminal client is awkward to script. Design a machine readable output mode.",
+    ["robot-mode-maker"]
+  ],
+  [
+    "Write a concise product requirements document for the feature we decided to ship, including exclusions.",
+    ["prd"]
+  ],
+  [
+    "A test flickers in CI and passes on the second try; where do we look first?",
+    ["fix-flaky-tests", "debugging"]
+  ],
+  [
+    "Find the tradeoff in publishing immutable frontend assets behind a CDN and refreshing old clients.",
+    ["shipping-web-apps"]
+  ],
+  [
+    "What would count as sufficient verification for each condition in this accepted work item?",
+    ["madewell-verifying"]
+  ],
+  [
+    "How do we hand off the release and tell people which changes are actually live and what we learned?",
+    ["madewell-landing"]
+  ],
+  ["What is the plural of mouse?", []],
+  ["Sum 9, 41 and 2.", []],
+  ["Rename the variable from url to endpoint in the open snippet.", []],
+  ["Alphabetize this list of three libraries.", []],
+  ["Give me a plain sentence thanking the editor.", []],
+  ["Remove the repeated line in this text.", []]
+]
