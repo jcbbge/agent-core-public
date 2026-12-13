@@ -1,4 +1,3 @@
-import {browse,preview} from './prompts.mjs';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { timingSafeEqual } from 'node:crypto';
@@ -21,7 +20,7 @@ const packs = [
 ];
 
 // Read the curated snapshot at startup. Requests never supply a path, URL or Git ref.
-export async function createGateway({ snapshot, revision, token, directory }) {
+export async function createGateway({ snapshot, revision, token }) {
   const bearer = token && Buffer.from(`Bearer ${token}`);
   if (!/^[a-f0-9]{40}$/.test(revision ?? '')) throw Error('A full Agent Core commit is required');
   const pin = (await readFile(new URL('REVISION', snapshot), 'utf8')).trim();
@@ -34,7 +33,7 @@ export async function createGateway({ snapshot, revision, token, directory }) {
     if (bytes.length > 48 * 1024) throw Error(`Oversize skill: ${id}`);
     skills.set(id, { id, path, revision, sha256, instructions: bytes.toString('utf8') });
   }
-  const catalog = { revision, ...(directory?{directory:{count:directory.cards.length,query:'Use discoverPrimitives with q for a job, tool or pack ID. A pack ID plus light, focused or deep returns its preview. Use packs for the directory.',activation:false}}:{}), selectionRule: 'Thinking packs: choose by the current obstacle; return no pack for direct lookups, routine execution, or no clear fit. Role packs (vps): load when you take on that role. Order is guidance, not automatic activation.', packs: packs.map(({skills: members, ...card}) => ({...card, skills: members.map(([id, role]) => ({id, role}))})) };
+  const catalog = { revision, selectionRule: 'Thinking packs: choose by the current obstacle; return no pack for direct lookups, routine execution, or no clear fit. Role packs (vps): load when you take on that role. Order is guidance, not automatic activation.', packs: packs.map(({skills: members, ...card}) => ({...card, skills: members.map(([id, role]) => ({id, role}))})) };
   return createServer((req, res) => {
     const json = (status, value) => res.writeHead(status, {'content-type':'application/json; charset=utf-8', 'cache-control':'no-store'}).end(JSON.stringify(value));
     const supplied = Buffer.from(req.headers.authorization ?? '');
@@ -44,27 +43,25 @@ export async function createGateway({ snapshot, revision, token, directory }) {
     const url = new URL(`http://service.invalid${req.url}`);
     if (url.pathname !== req.url.split('?')[0]) return json(400, {error:'invalid path'});
     if (url.pathname === '/primitives' || url.pathname === '/primitives/read') {
-      return servePrimitives(index, revision, url, json, directory);
+      return servePrimitives(index, revision, url, json);
     }
     if (url.pathname === '/packs' && !url.search) return json(200, catalog);
-    if(url.pathname==='/packs'&&directory)return browse(directory,revision,url,json);
-    const matched = /^\/packs\/([a-z][a-z0-9-]{0,95})$/.exec(url.pathname);
+    const matched = /^\/packs\/([a-z]+)$/.exec(url.pathname);
     const pack = packs.find(x => x.id === matched?.[1]);
-    if (!pack && !(directory && matched && directory.cards.some(c=>c.id===matched[1]))) return json(404, {error:'unknown pack'});
+    if (!pack) return json(404, {error:'unknown pack'});
     const refs = url.searchParams.getAll('revision');
     const selected = url.searchParams.getAll('skill');
-    if ([...url.searchParams.keys()].some(k => !['revision','skill',...(!pack?['effort']:[])].includes(k)||url.searchParams.getAll(k).length>1) || refs.length !== 1 || selected.length > 1) return json(400, {error:'one revision and at most one skill required'});
+    if ([...url.searchParams.keys()].some(k => !['revision','skill'].includes(k)) || refs.length !== 1 || selected.length > 1) return json(400, {error:'one revision and at most one skill required'});
     if (refs[0] !== revision) return json(409, {error:'revision changed; refresh discovery'});
-    if(!pack)return preview(directory,index,revision,matched[1],url.searchParams,json);
     const ids = pack.skills.map(([id]) => id);
     if (selected.length && !ids.includes(selected[0])) return json(404, {error:'unknown skill in pack'});
     return json(200, { pack:pack.id, revision, activation:false, skills:(selected.length ? selected : ids).map(id => skills.get(id)) });
   });
 }
 
-export async function start({ snapshot, revision, port = 8781, host = '127.0.0.1', token, directory }) {
+export async function start({ snapshot, revision, port = 8781, host = '127.0.0.1', token }) {
   if (host !== '127.0.0.1' && !token) throw Error('A gateway token is required for non-loopback binding');
-  const server = await createGateway({ snapshot, revision, token, directory });
+  const server = await createGateway({ snapshot, revision, token });
   return await new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(port, host, () => resolve(server));
@@ -72,7 +69,5 @@ export async function start({ snapshot, revision, port = 8781, host = '127.0.0.1
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const snapshot = new URL('../../../', import.meta.url);
-  const {index: directory}=await import(new URL('executor/src/catalog/directory.ts',snapshot));
-  await start({snapshot,directory, revision:process.env.AGENT_CORE_REVISION, port:Number(process.env.PORT ?? 8781), host:process.env.HOST ?? '127.0.0.1', token:process.env.GATEWAY_TOKEN});
+  await start({snapshot:new URL('./snapshot/', import.meta.url), revision:process.env.AGENT_CORE_REVISION, port:Number(process.env.PORT ?? 8781), host:process.env.HOST ?? '127.0.0.1', token:process.env.GATEWAY_TOKEN});
 }

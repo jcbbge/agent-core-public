@@ -1,245 +1,35 @@
 {
   "openapi": "3.1.0",
-  "info": {
-    "title": "Agent Core",
-    "version": "0.3.0",
-    "description": "Discover and read pinned Agent Core primitives, supporting files and curated skill packs."
-  },
+  "info": { "title": "Agent Core", "version": "0.2.0", "description": "Discover and read pinned Agent Core primitives, supporting files and curated skill packs." },
   "paths": {
-    "/primitives": {
-      "get": {
-        "operationId": "discoverPrimitives",
-        "summary": "Find Agent Core skills, commands, tool routes and MCP guides including source.files, text, pattern, outline, graph, meaning, php and bigfile. Workspace tools stay local.",
-        "parameters": [
-          {
-            "name": "kind",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "skills",
-                "commands",
-                "tools",
-                "mcp"
-              ]
-            }
-          },
-          {
-            "name": "q",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Keywords or primitive ID"
-          },
-          {
-            "name": "revision",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Required for subsequent pages"
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "minimum": 0
-            },
-            "description": "nextOffset from the preceding page"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "revision, items, total and nextOffset (null at end)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/primitives/read": {
-      "get": {
-        "operationId": "readPrimitive",
-        "summary": "Read a pinned Agent Core skill, command, tool or MCP guide and list its files. Read a named reference, script, or binary asset as data.",
-        "parameters": [
-          {
-            "name": "kind",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "enum": [
-                "skills",
-                "commands",
-                "tools",
-                "mcp"
-              ]
-            }
-          },
-          {
-            "name": "id",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "revision",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Exact revision from discoverPrimitives"
-          },
-          {
-            "name": "file",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Exact name from files, defaults to entry document"
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "minimum": 0
-            },
-            "description": "Continue text at nextOffset"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Path, revision, SHA-256, size and encoding. UTF-8 text with nextOffset or complete base64 data.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/packs": {
-      "get": {
-        "operationId": "discoverPacks",
-        "summary": "Discover Agent Core skill packs, Made Well prompts, session start and end or workspace tools by short job, ID or category. Omit q for four quick picks.",
-        "responses": {
-          "200": {
-            "description": "Compact pack cards and pinned source revision",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "q",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "maxLength": 160
-            },
-            "description": "Short job, pack ID, Made Well address, tool ID or * for all. Never send conversation history."
-          },
-          {
-            "name": "revision",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Required for subsequent pages"
-          },
-          {
-            "name": "offset",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "minimum": 0
-            },
-            "description": "nextOffset from the preceding page"
-          }
-        ]
-      }
-    },
-    "/packs/{packId}": {
-      "get": {
-        "operationId": "loadSkills",
-        "summary": "Preview a pinned Agent Core pack or load one selected skill without invoking it",
-        "parameters": [
-          {
-            "name": "packId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "pattern": "^[a-z][a-z0-9-]{0,95}$"
-            }
-          },
-          {
-            "name": "revision",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "Exact revision from discoverPacks"
-          },
-          {
-            "name": "skill",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Optional skill ID to load only that member of the selected pack"
-          },
-          {
-            "name": "effort",
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "light",
-                "focused",
-                "deep"
-              ]
-            },
-            "description": "For prompt previews only. Defaults to light."
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Selected SKILL.md texts and provenance",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          }
-        }
-      }
-    }
+    "/primitives": { "get": {
+      "operationId": "discoverPrimitives",
+      "summary": "Search Agent Core skills, commands, tool guides and MCP guides by ID or description. Returns 20 cards per page.",
+      "parameters": [
+        { "name": "kind", "in": "query", "schema": { "type": "string", "enum": ["skills", "commands", "tools", "mcp"] } },
+        { "name": "q", "in": "query", "schema": { "type": "string" }, "description": "Keywords or primitive ID" },
+        { "name": "revision", "in": "query", "schema": { "type": "string" }, "description": "Required for subsequent pages" },
+        { "name": "offset", "in": "query", "schema": { "type": "integer", "minimum": 0 }, "description": "nextOffset from the preceding page" }
+      ],
+      "responses": { "200": { "description": "revision, items, total and nextOffset (null at end)", "content": { "application/json": { "schema": { "type": "object", "additionalProperties": true } } } } }
+    } },
+    "/primitives/read": { "get": {
+      "operationId": "readPrimitive",
+      "summary": "Read a pinned Agent Core skill, command, tool or MCP guide and list its files. Read a named reference, script, or binary asset as data.",
+      "parameters": [
+        { "name": "kind", "in": "query", "required": true, "schema": { "type": "string", "enum": ["skills", "commands", "tools", "mcp"] } },
+        { "name": "id", "in": "query", "required": true, "schema": { "type": "string" } },
+        { "name": "revision", "in": "query", "required": true, "schema": { "type": "string" }, "description": "Exact revision from discoverPrimitives" },
+        { "name": "file", "in": "query", "schema": { "type": "string" }, "description": "Exact name from files, defaults to entry document" },
+        { "name": "offset", "in": "query", "schema": { "type": "integer", "minimum": 0 }, "description": "Continue text at nextOffset" }
+      ],
+      "responses": { "200": { "description": "Path, revision, SHA-256, size and encoding. UTF-8 text with nextOffset or complete base64 data.", "content": { "application/json": { "schema": { "type": "object", "additionalProperties": true } } } } }
+    } },
+    "/packs": { "get": { "operationId": "discoverPacks", "summary": "Discover Agent Core skill packs (thinking packs and role packs); choose a pack by the current obstacle or role, or abstain", "responses": { "200": { "description": "Compact pack cards and pinned source revision", "content": { "application/json": { "schema": { "type": "object", "additionalProperties": true } } } } } } },
+    "/packs/{packId}": { "get": { "operationId": "loadSkills", "summary": "Load selected pinned Agent Core skill instructions without executing them", "parameters": [
+      { "name": "packId", "in": "path", "required": true, "schema": { "type": "string", "enum": ["frame", "redesign", "stress", "vps"] } },
+      { "name": "revision", "in": "query", "required": true, "schema": { "type": "string" }, "description": "Exact revision from discoverPacks" },
+      { "name": "skill", "in": "query", "schema": { "type": "string" }, "description": "Optional skill ID to load only that member of the selected pack" }
+    ], "responses": { "200": { "description": "Selected SKILL.md texts and provenance", "content": { "application/json": { "schema": { "type": "object", "additionalProperties": true } } } } } } }
   }
 }

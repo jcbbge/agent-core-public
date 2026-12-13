@@ -59,7 +59,7 @@ function pageNumber(value) {
   return /^(0|[1-9][0-9]{0,7})$/.test(value) ? Number(value) : -1;
 }
 
-export function servePrimitives(index, revision, url, json, directory) {
+export function servePrimitives(index, revision, url, json) {
   const params = url.searchParams;
   const discovery = url.pathname === '/primitives';
   const allowed = discovery ? ['kind', 'q', 'offset', 'revision'] : ['kind', 'id', 'revision', 'file', 'offset'];
@@ -75,45 +75,16 @@ export function servePrimitives(index, revision, url, json, directory) {
   }
   if (discovery) {
     const words = (params.get('q') ?? '').toLowerCase().trim().split(/\s+/);
-    const q=(params.get('q')??'').trim();
-    if (q.length>256) return json(400,{error:'use a short category or ID'});
-    // One lookup works across pinned Executor clients. A pack identity optionally
-    // followed by one effort has a single inert response. No prompt text is needed.
-    if(directory&&!kind&&q) {
-      const requested=q.match(/^(.{1,130}?)\s+(light|focused|deep)$/i);
-      const subject=requested?requested[1]:q;
-      const match=directory.list(subject);
-      const label=subject.toLowerCase();
-      if (['packs','made well','madewell','mw','actions','operations'].includes(label)) {
-        const key=['actions','operations'].includes(label)?'operations':'packs';
-        const all=match[key], part=all.slice(offset,offset+12);
-        return json(200,{revision,items:[],[key]:part,total:all.length,nextOffset:offset+part.length<all.length?offset+part.length:null,activation:false});
-      }
-      if (!offset&&match.exact&&match.packs[0]&&(requested||subject===match.packs[0].id&&!index.has('skills/'+subject)||subject.startsWith('/')||label.startsWith('made well ')||match.packs[0].layer==='session')) {
-        const preview=directory.inspect(match.packs[0].id,requested?requested[2].toLowerCase():'light');
-        return json(200,{revision,activation:false,items:[],total:0,nextOffset:null,packMatches:[preview.id],preview});
-      }
-    }
-    const found=directory&&q?directory.list(q):undefined;
-    const priorities = new Map((found?.targets??[]).map((k,i)=>['skills/'+k,i+1]));
-    for(const op of found?.operations??[])if(op.guide)priorities.set(op.guide,0);
     const cards = [];
-    const direct=directory&&q&&index.has(q.toLowerCase());
     for (const item of index.values()) {
       if (kind && item.kind !== kind) continue;
-      if (direct && item.kind+'/'+item.id!==q.toLowerCase()) continue;
       const haystack = `${item.id} ${item.summary}`.toLowerCase();
-      const key=item.kind+'/'+item.id;
-      const exact=q.toLowerCase()===key||q.toLowerCase()===item.id;
-      if (!exact&&!priorities.has(key)&&!words.every(word => haystack.includes(word))) continue;
+      if (!words.every(word => haystack.includes(word))) continue;
       cards.push({ kind: item.kind, id: item.id, description: item.summary.slice(0, 240), files: item.files.size });
     }
-    const score=card=>card.id===q||card.kind+'/'+card.id===q?-1:(priorities.get(card.kind+'/'+card.id)??999);
-    if(q) cards.sort((a,b)=>score(a)-score(b));
     const items = cards.slice(offset, offset + 20);
-    if(directory&&q)for(const item of items) item.route=directory.marker(item.kind+'/'+item.id);
     const next = offset + items.length;
-    return json(200, { revision, items, ...(found&&!offset&&!kind?{packMatches:found.packs.slice(0,3).map(p=>p.id),operations:found.operations.slice(0,3),activation:false}:{}), total: cards.length, nextOffset: next < cards.length ? next : null });
+    return json(200, { revision, items, total: cards.length, nextOffset: next < cards.length ? next : null });
   }
   const id = params.get('id');
   const item = index.get(`${kind}/${id}`);

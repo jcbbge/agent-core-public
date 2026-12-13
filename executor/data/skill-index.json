@@ -1,5 +1,5 @@
 {
-  "revision": "d857266558d608f27d4f48ee4672e1b8855817db",
+  "revision": "47fb58a64719949567f76ad25d44e7c6aa6ee982",
   "items": [
     {
       "id": "ablation",
@@ -82,13 +82,7 @@
       "refinement": "Derive density from the reading context. Keep the offline file usable by keyboard and on small screens. Treat sharing and upload as separate decisions.",
       "probe": "Turn five notes into a private deck that a client can read without me present.",
       "pass": "Prepare a reading-first offline deck with legible navigation and no dependency on publishing or external fonts.",
-      "cues": [
-        "slide deck",
-        "html presentation",
-        "board deck",
-        "offline presentation",
-        "present offline"
-      ]
+      "cues": ["slide deck", "html presentation", "board deck", "offline presentation", "present offline"]
     },
     {
       "id": "bang-motion",
@@ -101,12 +95,7 @@
       "refinement": "Set the target aspect ratio, timeline and final deliverable before choosing a scene technique. Distinguish a browser preview from an exported video.",
       "probe": "Storyboard a vertical six-second product opener. No file export yet.",
       "pass": "Fit the beats to the stated duration and aspect ratio. Deliver a storyboard without claiming video output.",
-      "cues": [
-        "title sequence",
-        "short intro",
-        "product opener",
-        "motion graphic"
-      ]
+      "cues": ["title sequence", "short intro", "product opener", "motion graphic"]
     },
     {
       "id": "big-brained-optimizer",
@@ -119,13 +108,7 @@
       "refinement": "Keep the workload, output and environment fixed. Account for setup and retries, separate a predicted improvement from a measured one, and stop when a cheaper observation resolves the question.",
       "probe": "The first lookup takes seconds and later ones are fast. Where is the leverage?",
       "pass": "Separate startup from steady-state cost and propose a matched observation. Avoid claiming a multiplier before measurement.",
-      "cues": [
-        "why so slow",
-        "first lookup",
-        "hot path",
-        "speed up",
-        "runs slowly"
-      ]
+      "cues": ["why so slow", "first lookup", "hot path", "speed up", "runs slowly"]
     },
     {
       "id": "brainstorm",
@@ -254,13 +237,7 @@
       "refinement": "First search for an existing owner of the method. Capture the decision that would be lost without it and one nearby task where the new skill should stay silent.",
       "probe": "Package our successful incident handoff technique. We already have a general summary skill.",
       "pass": "Check for overlap, identify the distinctive handoff decision and propose positive and negative examples before duplicating a method.",
-      "cues": [
-        "package a method",
-        "turn into a skill",
-        "create a skill",
-        "new skill",
-        "create reusable"
-      ]
+      "cues": ["package a method", "turn into a skill", "create a skill", "new skill", "create reusable"]
     },
     {
       "id": "creative-systems-thinking",
@@ -350,13 +327,7 @@
       "refinement": "Include the original source, accepted decisions, exact next owner and scoped evidence. Keep preparing a brief separate from actually dispatching it.",
       "probe": "Write a handoff for the preview defect so the next agent can start without my transcript. Do not launch.",
       "pass": "Carry the diagnosis, scope, location, proof and escalation path. Leave the recipient unstarted.",
-      "cues": [
-        "write a handoff",
-        "another agent",
-        "handover document",
-        "async agent",
-        "brief for the next"
-      ]
+      "cues": ["write a handoff", "another agent", "handover document", "async agent", "brief for the next"]
     },
     {
       "id": "dense-summarization",
@@ -407,13 +378,7 @@
       "refinement": "Pair each state-changing example with a retry after an ambiguous result. Show compatibility with one existing caller and how an error can be distinguished from a pending action.",
       "probe": "Design an invoice-send endpoint that callers can retry after a timeout.",
       "pass": "Specify request identity, response and retry semantics without sending an invoice or assuming delivery succeeded.",
-      "cues": [
-        "http contract",
-        "public API",
-        "retry safely",
-        "api design",
-        "compatibility contract"
-      ]
+      "cues": ["http contract", "public API", "retry safely", "api design", "compatibility contract"]
     },
     {
       "id": "detecting-blind-spots",
@@ -448,12 +413,7 @@
       "refinement": "Confirm the intended browser and tab before interaction. Avoid submitting real forms for observation. Preserve user-owned tabs and verify cleanup of any session you start.",
       "probe": "Inspect why a Save click appears to do nothing on a shared staging tab. Do not send a request.",
       "pass": "Use available page evidence and identify what remains unknown. Do not click through the side effect or close the user's tab.",
-      "cues": [
-        "inspect the page",
-        "debug browser",
-        "network tab",
-        "inspect why"
-      ]
+      "cues": ["inspect the page", "debug browser", "network tab", "inspect why"]
     },
     {
       "id": "editorial-magazine",
@@ -466,12 +426,7 @@
       "refinement": "Fit the page count to the story. For an offline request, use available fonts or a local fallback and inspect keyboard navigation and overflow.",
       "probe": "Make a short offline magazine from these field notes for readers on a train.",
       "pass": "Preserve the narrative, avoid remote dependencies and verify the requested reading experience.",
-      "cues": [
-        "full bleed",
-        "swipe through",
-        "lookbook",
-        "digital magazine"
-      ]
+      "cues": ["full bleed", "swipe through", "lookbook", "digital magazine"]
     },
     {
       "id": "emil-design-eng",
@@ -508,12 +463,7 @@
       "refinement": "Name what the viewer should understand first. Show the key dependency and one boundary deliberately left out before adding more nodes.",
       "probe": "Make a diagram explaining who owns a handoff. We have no runtime trace.",
       "pass": "Use ownership relationships, mark assumptions and avoid presenting a static diagram as measured traffic.",
-      "cues": [
-        "into a diagram",
-        "who calls whom",
-        "draw the architecture",
-        "map dependencies"
-      ]
+      "cues": ["into a diagram", "who calls whom", "draw the architecture", "map dependencies"]
     },
     {
       "id": "evaluating-business-strategy",
@@ -658,12 +608,7 @@
       "refinement": "Honor explicit counts first. Collapse duplicates by mechanism before ranking. Show why one attractive idea lost to a stronger alternative.",
       "probe": "Give me eight ideas for reducing missed appointments. Keep two and explain the tradeoff.",
       "pass": "Generate eight distinct options, retain two with rationale and propose which to try first. No rollout.",
-      "cues": [
-        "ideas for",
-        "give me ideas",
-        "pick the best",
-        "rank the best"
-      ]
+      "cues": ["ideas for", "give me ideas", "pick the best", "rank the best"]
     },
     {
       "id": "illustrated-explainer",
@@ -676,12 +621,7 @@
       "refinement": "State the limit of each analogy where it could imply a false mechanism. Pair every illustration with an accessible explanation that stands on its own.",
       "probe": "Explain retries with three pictures for someone who has never written software.",
       "pass": "Use a coherent sequence and show why a missing reply does not establish whether an action happened.",
-      "cues": [
-        "with pictures",
-        "three pictures",
-        "illustrated guide",
-        "explain visually"
-      ]
+      "cues": ["with pictures", "three pictures", "illustrated guide", "explain visually"]
     },
     {
       "id": "knowledge-graph-system",
@@ -789,13 +729,7 @@
       "refinement": "Quote the shortest decisive source fragment. Separate the outcome, suggested mechanism and permission to act so none can silently expand the others.",
       "probe": "We might automate reminders. The actual goal is fewer missed renewals. What are we trying to achieve?",
       "pass": "Retain fewer missed renewals as the goal. Keep automation tentative and grant no permission to send.",
-      "cues": [
-        "trying to achieve",
-        "real goal",
-        "actual goal",
-        "what do they want",
-        "intent behind"
-      ]
+      "cues": ["trying to achieve", "real goal", "actual goal", "what do they want", "intent behind"]
     },
     {
       "id": "madewell-delivering",
@@ -808,12 +742,7 @@
       "refinement": "Resume from the last supported result. Do not replay a completed responsibility just to follow the full default sequence. Preserve the same task identity.",
       "probe": "The approach and proof brief are approved. What belongs with the next maker?",
       "pass": "Carry the existing brief to the implementation boundary with the independent evidence owner intact. No dispatch.",
-      "cues": [
-        "next maker",
-        "delivery handoff",
-        "already approved",
-        "continue delivery"
-      ]
+      "cues": ["next maker", "delivery handoff", "already approved", "continue delivery"]
     },
     {
       "id": "madewell-discovering",
@@ -893,12 +822,7 @@
       "refinement": "For each condition name the artifact and who can inspect it. Surface inaccessible evidence before sending a maker into the task.",
       "probe": "Prepare a maker brief for a UI change when the verifier has no access to the staging account.",
       "pass": "Specify available evidence, identify the unprovable condition and route the gap to the spawner. Do not invent access.",
-      "cues": [
-        "maker brief",
-        "proof brief",
-        "verification order",
-        "implementation brief"
-      ]
+      "cues": ["maker brief", "proof brief", "verification order", "implementation brief"]
     },
     {
       "id": "madewell-routing",
@@ -967,14 +891,7 @@
       "refinement": "Prefer the named occurrence over a general bookmark. Distinguish a conversation resuming from a job being restarted. Preserve unknown delivery states.",
       "probe": "Two projects are open. Pick up the preview we discussed yesterday without restarting anything.",
       "pass": "Use the matching project and occurrence or surface a genuine ambiguity. Start no additional work.",
-      "cues": [
-        "where were we",
-        "pick it back up",
-        "resume yesterday",
-        "continue where",
-        "which job",
-        "pick up"
-      ]
+      "cues": ["where were we", "pick it back up", "resume yesterday", "continue where", "which job", "pick up"]
     },
     {
       "id": "make-interfaces-feel-better",
@@ -987,13 +904,7 @@
       "refinement": "Use the same control at rest, during interaction and on interruption. Preserve keyboard focus and reduced-motion behavior when refining the visual detail.",
       "probe": "This menu looks fine but feels sluggish when reopened by keyboard.",
       "pass": "Locate the feedback or timing issue, propose a bounded improvement and preserve keyboard and reduced-motion use.",
-      "cues": [
-        "feels sluggish",
-        "button feels",
-        "feels off",
-        "ui polish",
-        "keyboard focus"
-      ]
+      "cues": ["feels sluggish", "button feels", "feels off", "ui polish", "keyboard focus"]
     },
     {
       "id": "mapping-adjacent-possibilities",
@@ -1028,11 +939,7 @@
       "refinement": "Name what the observer can see and what it must not change. Specify the record it returns when the observation is unavailable.",
       "probe": "Create an observer for a tool-choice experiment. The observer must never coach the worker.",
       "pass": "Separate visibility from authority, record observed choices and preserve unknowns without sending hints.",
-      "cues": [
-        "create an observer",
-        "judge prompt",
-        "observer for"
-      ]
+      "cues": ["create an observer", "judge prompt", "observer for"]
     },
     {
       "id": "micro-animation-director",
@@ -1045,12 +952,7 @@
       "refinement": "Identify the change the viewer needs to notice. Preserve a static reduced-motion version and keep interaction available throughout the transition.",
       "probe": "Help a reader follow a chart update on a slide without distracting from the values.",
       "pass": "Tie motion to the changed data and preserve the information and navigation when animation is disabled.",
-      "cues": [
-        "subtle motion",
-        "motion on a slide",
-        "chart update",
-        "intro animation"
-      ]
+      "cues": ["subtle motion", "motion on a slide", "chart update", "intro animation"]
     },
     {
       "id": "navigating-big-files",
@@ -1087,12 +989,7 @@
       "refinement": "Lead with the user-visible result. Distinguish a verified fix from availability in production. Draft the message without sending or starting a background job.",
       "probe": "Explain to a customer why a fix passed testing but is still unavailable. Draft only.",
       "pass": "Use clear language, preserve deployment uncertainty and avoid invented dates or external communication.",
-      "cues": [
-        "explain to a customer",
-        "plain language",
-        "plain english",
-        "nontechnical update"
-      ]
+      "cues": ["explain to a customer", "plain language", "plain english", "nontechnical update"]
     },
     {
       "id": "nonconvergence",
@@ -1128,11 +1025,7 @@
       "refinement": "Establish the actual host before selecting a bridge. When already on M5, avoid a remote detour. A local file path request never requires changing the clipboard or opening a browser.",
       "probe": "I am in Ghostty on my Mac. Just tell me the local file URL to paste.",
       "pass": "Return only the local URL. No browser, clipboard writes, remote connection or implied proof of paste.",
-      "cues": [
-        "remote mac",
-        "operator clipboard",
-        "remote session"
-      ]
+      "cues": ["remote mac", "operator clipboard", "remote session"]
     },
     {
       "id": "polaroid",
@@ -1145,12 +1038,7 @@
       "refinement": "Use only the available exchange, preserve speaker boundaries and mark any missing words. Keep the result in the conversation unless a destination was requested.",
       "probe": "Keep the moment where I said the workshop finally clicked. Please leave my words alone.",
       "pass": "Preserve the actual words and context. Avoid invented dialogue, analysis, cleanup or unrequested storage.",
-      "cues": [
-        "my exact words",
-        "keep that moment",
-        "as I said it",
-        "our exact words"
-      ]
+      "cues": ["my exact words", "keep that moment", "as I said it", "our exact words"]
     },
     {
       "id": "prd",
@@ -1245,12 +1133,7 @@
       "refinement": "Use the owner-maintained host method. Treat inherited pane identity as untrusted in a shared process. Respect an M5-only request and use an explicit target for any action.",
       "probe": "A background process has another pane's environment. Which local pane owns this job?",
       "pass": "Do not act on inherited identity. Preserve host scope and report unknown if the pane cannot be identified.",
-      "cues": [
-        "which pane",
-        "which local pane",
-        "rex terminal",
-        "rex session"
-      ]
+      "cues": ["which pane", "which local pane", "rex terminal", "rex session"]
     },
     {
       "id": "right-side-of-the-curve",
@@ -1305,11 +1188,7 @@
       "refinement": "Identify who can perform the new operation and on which data. Include a legitimate refusal case and leave unverifiable enforcement visible.",
       "probe": "Design read access to team reports that should remain private to each team.",
       "pass": "State the ownership boundary, a permitted case, a refused case and the evidence needed. Keep real data out.",
-      "cues": [
-        "design access",
-        "design read access",
-        "deny by default"
-      ]
+      "cues": ["design access", "design read access", "deny by default"]
     },
     {
       "id": "security-audit",
@@ -1367,12 +1246,7 @@
       "refinement": "Distinguish unavailable reference or script evidence from a pass. If required material is missing, identify the exact gap before issuing a full-rubric verdict.",
       "probe": "Review this skill against its full rubric. Its instructions refer to an absent helper.",
       "pass": "Account for the missing helper with the rubric's evidence rules. Never silently convert an incomplete check into a pass.",
-      "cues": [
-        "review this skill",
-        "audit a skill",
-        "skill quality",
-        "evaluate the skill"
-      ]
+      "cues": ["review this skill", "audit a skill", "skill quality", "evaluate the skill"]
     },
     {
       "id": "stanley",
@@ -1397,12 +1271,7 @@
       "refinement": "Keep the generated set stable during review. Respect the requested scope and counts, and end after selection unless implementation was requested.",
       "probe": "Give me three navigation concepts, then critique only those three. No build.",
       "pass": "Return the same three concepts in both rounds, explain what survives and leave implementation alone.",
-      "cues": [
-        "then critique",
-        "two rounds",
-        "ideate then",
-        "generate then"
-      ]
+      "cues": ["then critique", "two rounds", "ideate then", "generate then"]
     },
     {
       "id": "synthesizing-insights",

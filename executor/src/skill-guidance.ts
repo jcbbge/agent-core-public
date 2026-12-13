@@ -1,7 +1,7 @@
 // Host guidance stays separate from the text whose hash was verified by Executor.
 const advice: Record<string, string> = {
   'navigating-big-files':
-    'On M5 use the code-search pack. In const code --json, call tools.source.bigfile({file, op: "context", line}) for a known line. grep is literal. Keep source local.',
+    'On M5 use the code-search pack. In const code --json, call tools.source.bigfile({file, op: "context", line}) for a known line. grep is literal. The pinned seven-tool examples describe the old interface. Keep source local.',
   'claude-drawing':
     'The full manual exceeds 700 KiB. Start with const guide skills/claude-drawing --file docs/STYLES.md or the relevant example. Code and examples require separate runtime support.',
   'building-with-solidjs':

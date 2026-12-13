@@ -5,12 +5,12 @@ const usage = `Constellation · Studio
   const work KEY                      Read current delivery evidence
   const remember KEY                  Save just the work reference
   const resume                        Re-read that exact occurrence
-  const packs [QUERY]                 Browse prompt packs by job or function
+  const packs                         Browse studio jobs
   const pack ID --effort LEVEL        Choose light, focused or deep
        [--discipline NAME=LEVEL]     Override one discipline
   const code --json|--mcp             Run local Executor source tools on stdin or stdio
   const primitives                    See all nine host contracts
-  const find WORDS                    Find one method, prompt or action
+  const find WORDS                    Search the local catalog
   const guide KIND/ID [--file FILE]   Read one verified text through Executor
 
   const oracle rex|rivet|executor     Read current observations and limits

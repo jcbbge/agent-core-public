@@ -1,5 +1,5 @@
 {
-  "revision": "d857266558d608f27d4f48ee4672e1b8855817db",
+  "revision": "47fb58a64719949567f76ad25d44e7c6aa6ee982",
   "records": [
     {
       "id": "ablation",
@@ -213,10 +213,10 @@
     },
     {
       "id": "claude-drawing",
-      "declared": "claude-drawing",
-      "bytes": 740754,
+      "declared": "claude绘图",
+      "bytes": 740752,
       "lines": 3098,
-      "totalBytes": 9525409,
+      "totalBytes": 9525407,
       "files": 270,
       "references": 0,
       "scripts": 0,
@@ -224,6 +224,7 @@
       "unresolved": [],
       "siblings": [],
       "signals": [
+        "name",
         "pack-size",
         "paged",
         "no-test-file"
@@ -973,9 +974,9 @@
     {
       "id": "navigating-big-files",
       "declared": "navigating-big-files",
-      "bytes": 2340,
-      "lines": 38,
-      "totalBytes": 2340,
+      "bytes": 7791,
+      "lines": 154,
+      "totalBytes": 7791,
       "files": 1,
       "references": 0,
       "scripts": 0,
@@ -1150,9 +1151,9 @@
     {
       "id": "rex",
       "declared": "rex",
-      "bytes": 1281,
+      "bytes": 1137,
       "lines": 14,
-      "totalBytes": 1281,
+      "totalBytes": 1137,
       "files": 1,
       "references": 0,
       "scripts": 0,

@@ -1,5 +1,5 @@
 /** Maintainer preview. Use the pinned gateway implementation without listening on a socket.
- * No hooks, account reads, publishing or dispatch. No candidate tree, rewritten gateway or second installation is retained. */
+ * No hooks, account reads, publishing or dispatch. The sole retained artifact is private JSON. */
 import assert from 'node:assert/strict'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
@@ -7,9 +7,10 @@ import { dirname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { spawnSync } from 'node:child_process'
 import type { Server } from 'node:http'
-import { index as directory } from '../src/catalog/directory.ts'
+import ts from 'typescript'
+import { atomic, root } from '../src/io.ts'
 import { library } from '../src/skills.ts'
-import { candidates, stagedPacks, sha, read, cardPath } from './upgrade-source.ts'
+import { candidates, gatewayPreview, stagedPacks, sha, read, cardPath } from './upgrade-source.ts'
 import baseline from '../data/executor-packs.json' with { type: 'json' }
 
 const mode = process.argv[2]
@@ -17,6 +18,7 @@ assert.ok(process.argv.length === 3 && ['--check', '--write'].includes(mode), 'U
 const work = mkdtempSync(join(realpathSync(tmpdir()), 'studio-skills-'))
 console.log('Private preview', work)
 const core = join(homedir(), 'agent-core')
+const file = join(root, '.local', 'skill-upgrade.json')
 const pin = baseline.revision
 assert.match(pin, /^[0-9a-f]{40}$/)
 function run(cmd: string, args: string[], input?: Buffer) {
@@ -64,7 +66,11 @@ async function prepare() {
   const entries = candidates(work)
   const contentById = new Map(entries.map((r) => [r.id, r]))
   assert.equal(contentById.size, entries.length)
-  for (const edit of entries) {
+  const compiled = ts.transpileModule(read(join(root, 'src/skill-search.ts')), {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+  }).outputText
+  const delivery = gatewayPreview(work, compiled)
+  for (const edit of [...entries, ...delivery]) {
     assert.ok(edit.path.startsWith('primitives/') && !edit.path.split('/').includes('..'))
     const target = join(work, edit.path)
     if (edit.sourceSha256) assert.equal(sha(readFileSync(target)), edit.sourceSha256)
@@ -80,11 +86,11 @@ async function prepare() {
     assert.equal(sha(readFileSync(target)), edit.sha256)
   }
   // A synthetic fixture key can never stand in for approval or the live source pin.
-  const fixture = sha(JSON.stringify(entries.map((r) => [r.path, r.sha256]))).slice(0, 40)
+  const fixture = sha(JSON.stringify([...entries, ...delivery].map((r) => [r.path, r.sha256]))).slice(0, 40)
   assert.notEqual(fixture, pin)
   writeFileSync(join(work, 'REVISION'), fixture + '\n', { flag: 'wx' })
   const { createGateway } = await importSource(cardPath + 'gateway.mjs')
-  const service: Server = await createGateway({ snapshot: base, revision: fixture, directory })
+  const service: Server = await createGateway({ snapshot: base, revision: fixture })
   const cards = request(service, '/packs')
   assert.deepEqual(cards.packs, stagedPacks)
   assert.equal(cards.revision, fixture)
@@ -199,15 +205,14 @@ async function prepare() {
     order,
     result,
     entries,
-    availablePrompts: directory.cards.length,
+    delivery,
   }
 }
 try {
-  const prepared = await prepare()
-  // Print references and hashes only. Skill bodies stay with their one authoring source.
-  const report = { ...prepared, entries: prepared.entries.map(({ content, keep, ...metadata }) => metadata) }
-  if (mode === '--write') console.log(JSON.stringify(report))
-  console.log('Verified in memory', prepared.entries.length, 'candidates. No retained export.')
+  const packet = JSON.stringify(await prepare(), null, 2) + '\n'
+  if (mode === '--write') await atomic(file, packet)
+  else assert.equal(sha(read(file)), sha(packet), 'Private candidate is stale')
+  console.log('Verified candidate', sha(packet), file)
 } finally {
   rmSync(work, { recursive: true, force: true })
   assert.ok(!existsSync(work))

@@ -1,4 +1,3 @@
-import { index } from './catalog/directory.ts'
 import { findSkills, families } from './skills.ts'
 import { packs, levels, type Level } from './packs.ts'
 import { requireThat, exactArgs, type Answer } from './io.ts'
@@ -21,7 +20,12 @@ export const primitives = [
   ['plugins', 'Installed bundles', 'Prove every required part works together.'],
 ].map(([id, name, proof]) => ({ id, name, proof, indexed: items.filter((x) => x.kind === id).length }))
 
-export const recipes = index.cards
+export const recipes = Object.entries(packs).map(([id, p]) => ({
+  id,
+  name: p.name,
+  when: p.when,
+  disciplines: Object.keys(p.parts),
+}))
 function level(x: string | undefined): Level {
   const v = levels.find((l) => l === x)
   requireThat(v, 'Effort must be light, focused or deep.')
@@ -50,34 +54,42 @@ function resolvePack(args: string[]): Answer {
     overrides.set(key, level(pair[1]))
   }
   const effort = chosen ?? 'light'
-  const preview = index.inspect(id, effort, overrides)!
-  const data = { ...preview, revision }
-  const lines = [preview.prompt]
-  if (preview.resources.some((r) => r.startsWith('skills/')))
-    lines.push('Read one applicable method with const guide skills/ID.')
-  if (preview.operations.length) lines.push('Mapped operations · ' + preview.operations.join(', '))
+  const steps = Object.entries(pack.parts).map(([name, part]) => {
+    const effective = overrides.get(name) ?? effort
+    const [action, ...resources] = part[effective]
+    return { name, effort: effective, override: overrides.has(name), action, resources }
+  })
+  const disciplines = Object.fromEntries(steps.map((s) => [s.name, s.effort]))
+  const resources = Array.from(new Set(steps.flatMap((s) => s.resources)))
+  const { owner, name, boundaries, evidence } = pack
+  const data = {
+    id,
+    name,
+    owner,
+    effort,
+    disciplines,
+    steps,
+    resources,
+    boundaries,
+    evidence,
+    activation: false,
+    revision,
+  }
+  const lines = [
+    name + ' · ' + effort + ' · ' + owner,
+    ...steps.map((s) => s.name + ' / ' + s.effort + ' · ' + s.action),
+    ...boundaries,
+    'Proof · ' + evidence.join(' '),
+  ]
+  if (resources.length) lines.push('References · ' + resources.join(', '))
+  if (resources.some((r) => r.startsWith('skills/')))
+    lines.push('Use const guide skills/ID to read one method.')
   lines.push('Preview only. No action was invoked.')
   return { data, text: lines.join('\n') }
 }
 export function select(cmd: string, args: string[]): Answer {
   if (cmd === 'pack') return resolvePack(args)
   if (cmd === 'find') return find(args.join(' ').trim())
-  if (cmd === 'packs') {
-    const view = index.list(args.join(' ')).packs
-    const groups = [...new Set(view.map((p) => p.layer))].map(
-      (k) => k + ' · ' + view.filter((p) => p.layer === k).length,
-    )
-    const rows = args.length ? view.slice(0, 12).map((p) => p.id + ' · ' + p.when) : groups
-    return {
-      data: { packs: view, activation: false },
-      text: [
-        view.length + ' prompt packs · preview only',
-        ...rows,
-        ...(args.length && view.length > 12 ? ['Use --json for all matches.'] : []),
-        'Use const find with the decision or const pack ID for one prompt.',
-      ].join('\n'),
-    }
-  }
   exactArgs(args, 0, 'const ' + cmd)
   if (cmd === 'primitives')
     return {
@@ -92,9 +104,6 @@ export function select(cmd: string, args: string[]): Answer {
 
 function find(query: string): Answer {
   const normalized = query.toLowerCase()
-  const result = index.list(query)
-  const proposals = result.packs.slice(0, 3)
-  const actions = result.operations.slice(0, /^(actions|operations)$/.test(normalized) ? 50 : 3)
   const words = normalized.split(/\s+/)
   const literal = items.filter((i) =>
     words.every((word) => (i.kind + '/' + i.id + ' ' + i.description).toLowerCase().includes(word)),
@@ -115,40 +124,13 @@ function find(query: string): Answer {
       return true
     })
     .map((i) => (i.kind === 'skills' ? (direct.get(i.id) ?? i) : i))
-  const summary = found.length + ' entries · Agent Core ' + revision.slice(0, 10)
+  const summary = found.length + ' matches · Agent Core ' + revision.slice(0, 10)
   const data = {
     revision,
-    items: found.map((item) => ({ ...item, route: index.marker(item.kind + '/' + item.id) })),
-    packs: proposals,
-    operations: actions,
+    items: found,
     activation: false,
     ...(directory || !found.length ? { families } : {}),
   }
-  const helpers = () => [
-    ...actions.map(
-      (a) => a.id + ' · ' + a.title + '\n' + a.route + (a.example ? '\n' + a.example : '') + '\n' + a.access,
-    ),
-  ]
-  if (
-    result.exact &&
-    proposals.length &&
-    (!exact.length || normalized.startsWith('mw-') || normalized.startsWith('pack/'))
-  ) {
-    const best = proposals[0]
-    return {
-      data,
-      text: [
-        'const pack ' + best.id + ' · ' + best.when,
-        ...(best.address ? ['Made Well · ' + best.address + ' · ' + best.layer] : []),
-        'Preview only.',
-      ].join('\n'),
-    }
-  }
-  if ((result.directOperation && actions.length) || ['actions', 'operations'].includes(normalized))
-    return {
-      data,
-      text: actions.length > 3 ? actions.map((a) => a.id + ' · ' + a.access).join('\n') : helpers().join('\n'),
-    }
   if (directory)
     return {
       data,
@@ -160,7 +142,7 @@ function find(query: string): Answer {
   const lines = found.slice(0, count).map((i) => {
     const row = i.kind === 'skills' ? direct.get(i.id) : undefined
     if (!row) return i.kind + '/' + i.id + ' · ' + i.description.slice(0, 110)
-    const route = row.packs.length ? ' · ' + row.packs.slice(0, 2).join(' / ') : ''
+    const route = row.packs.length ? ' · ' + row.packs.join(' / ') : ''
     return 'skills/' + i.id + ' · ' + (family ? row.title : row.when) + route
   })
   const best = matches.length && found[0]?.kind === 'skills' ? matches[0] : undefined
@@ -178,14 +160,7 @@ function find(query: string): Answer {
         'Read one method with const guide skills/' + best.id + '. Skip it if the task is already clear.',
       )
   }
-  if (exact[0] && exact[0].kind !== 'skills') {
-    const card = index.marker(exact[0].kind + '/' + exact[0].id)
-    if (card) lines.push(card.route, card.access)
-  }
-  if (proposals.length && !family)
-    lines.push('Prompt · const pack ' + proposals[0].id + ' · ' + proposals[0].name)
-  if (actions.length && !family) lines.push(...helpers().slice(0, 1))
-  if (!found.length && !actions.length && !proposals.length)
+  if (!found.length)
     lines.push('No clear match. Stay native or browse const find skills for a specialist decision.')
   else if (found.length > count && !matches.length)
     lines.push('Refine your query or use --json for all matches.')

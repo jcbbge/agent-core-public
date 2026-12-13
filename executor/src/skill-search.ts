@@ -1,4 +1,3 @@
-import { signals } from './catalog/signals.ts'
 /** Shared by the offline map, Studio and the prepared Executor release.
  * Only positive discovery text is searchable. A counterexample must not attract its own query. */
 export type Searchable = {
@@ -9,14 +8,6 @@ export type Searchable = {
   description: string
   cues?: string[]
 }
-// A direct mechanical edit needs no specialist. Exact IDs still win.
-const routine = (s: string) =>
-  /^ (?:alphabetize|sort alphabetically|spell|capitalize|lowercase|uppercase|rename (?:the |this )?(?:variable|parameter)|remove (?:the )?(?:duplicate|repeated) (?:line|word)|what (?:s|is) the plural|(?:give|make|write) (?:me )?(?:a )?(?:short|plain|simple) sentence)\b/.test(
-    s,
-  ) ||
-  (/\b(?:comma separated|tab separated|alphabetical order|one per line)\b/.test(s) &&
-    /\b(?:list|names|words|strings|values)\b/.test(s)) ||
-  (/^ (?:what s |what is |sum |add |compute )?[0-9 ]+(?:of [0-9 ]+)?$/.test(s) && !/^[a-z]/i.test(s.trim()))
 const phrase = (s: string) =>
   ' ' +
   s
@@ -71,7 +62,6 @@ export function skillSearch(rows: Searchable[]) {
     if (!q) return []
     const query = [...new Set(words(q))]
     const sentence = phrase(q)
-    if (routine(sentence) && !entries.some((e) => e.row.id === q || e.row.title.toLowerCase() === q)) return []
     const matches = entries
       .map(({ row, vocab, phrases }) => {
         if (q === row.id || q === row.title.toLowerCase())
@@ -79,21 +69,14 @@ export function skillSearch(rows: Searchable[]) {
         const hits = query.filter((t) => vocab.has(t))
         const sum = hits.reduce((s, t) => s + vocab.get(t)! * Math.log(1 + rows.length / counts.get(t)!), 0)
         const cue = phrases.find((part) => sentence.includes(part))
-        const match = signals[row.id]?.find((group) => group.every((pattern) => pattern.test(sentence)))
-        const intent = match?.map((pattern) => pattern.exec(sentence)![0]) ?? []
-        const score = sum * Math.sqrt(hits.length) + (cue ? 27 : 0) + (match ? 31 + intent.length * 5 : 0)
+        const score = sum * Math.sqrt(hits.length) + (cue ? 24 : 0)
         const useful =
           hits.length >= 2 ||
           (hits.length === 1 &&
             (query.length === 1 ||
               (query.length <= 4 && vocab.get(hits[0])! >= 1.5 && counts.get(hits[0]) === 1)))
-        return useful || cue || match
-          ? {
-              id: row.id,
-              exact: false,
-              score,
-              hits: [...new Set([...intent, ...(cue ? [cue.trim()] : []), ...hits])],
-            }
+        return useful || cue
+          ? { id: row.id, exact: false, score, hits: cue ? [cue.trim(), ...hits] : hits }
           : undefined
       })
       .filter((x) => x !== undefined)

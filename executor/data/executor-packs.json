@@ -1,10 +1,10 @@
 {
-  "revision": "d857266558d608f27d4f48ee4672e1b8855817db",
-  "observedAt": "2026-12-13T02:53:07.051Z",
+  "revision": "47fb58a64719949567f76ad25d44e7c6aa6ee982",
+  "observedAt": "2026-12-13T00:46:13.164Z",
   "entries": 95,
-  "bytes": 1393823,
+  "bytes": 1399128,
   "files": 632,
-  "manifestSha256": "48fe3a828b5a5d8c8bbd20b01cf5e82dd074fc75d13abaae9f417a9a6408dfbb",
+  "manifestSha256": "115967e5f660f2cff8d0f6459a63d7305685ad0074bc306145f6b40136bf8484",
   "packs": [
     {
       "id": "frame",

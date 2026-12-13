@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import { readGuide } from '../src/guide.ts'
 
 // Embedded bytes from the pinned Agent Core tree. No checkout, MCP client or member credential at runtime.
-const revision = 'd857266558d608f27d4f48ee4672e1b8855817db'
+const revision = '47fb58a64719949567f76ad25d44e7c6aa6ee982'
 const ref = 'mcp/circadian'
 const text =
   '---\nname: circadian\ndescription: "Cross-session memory: recall at session start, store what a future session could not re-derive."\n---\n\n# MCP — circadian\n\nCross-session memory. Recall at session start, store what a future session could not re-derive\n(the directive\'s "Memory" section). Tools: `memory_view`, `memory_recall`, `memory_search`,\n`memory_read`, `memory_expand`, `memory_history`, `memory_status`, `memory_request_change`.\n\n| | |\n|---|---|\n| Transport | stdio |\n| Command | `bun <circadian>/src/serve.ts` |\n| Env | `CIRCADIAN_HOME` — the circadian checkout |\n'
@@ -88,7 +88,6 @@ test('an entry must match its local pin even if the service supplies a digest fo
     { kind: 'skills' },
     { id: 'other' },
     { revision: 'f'.repeat(40) },
-    { revision: '47fb58a64719949567f76ad25d44e7c6aa6ee982' },
     { path: 'primitives/mcp/circadian/other.md' },
     { encoding: 'base64' },
     { size: meta.size + 1 },
