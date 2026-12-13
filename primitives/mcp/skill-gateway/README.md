@@ -4,10 +4,16 @@ Agent Core owns the source files. Executor provides discovery and retrieval thro
 
 ## Interfaces
 
-- `GET /packs` returns compact cards (three thinking packs and the `vps` role pack) and one full Git revision. The agent chooses a card or no pack; there is no mandatory classifier or inference call.
+- `GET /packs` returns compact cards (three thinking packs and the `vps` role pack) and one full Git revision. The agent can choose a card for a curiosity, a decision, an obstacle or a role, or answer directly without a pack.
 - `GET /packs/{packId}?revision=<pin>&skill=<optional-id>` returns one curated member, or the ordered pack if `skill` is omitted. Every body includes its source path, revision and SHA-256. Wrong pins and out-of-scope IDs fail. No arbitrary paths, file listing, scripts, or external fetch.
 - `GET /primitives` (`discoverPrimitives`) filters by optional `kind` (`skills`, `commands`, `tools`, `mcp`) and `q` (all words, case insensitive). For another page repeat the query with the returned `revision` and `offset: nextOffset`. Stop at null.
 - `GET /primitives/read` (`readPrimitive`) takes the card's `kind`, `id` and the discovery `revision`. The first response includes the entry and a list of available files. Supply an exact `file` from that list to read it. For long text, continue with the same arguments and `offset: nextOffset`. The SHA-256 covers the complete original file. Binary responses carry base64 `data` and byte `size`. A 409 requires fresh discovery and a new read from the beginning.
+
+### Explore and compatibility
+
+Explore can follow a curiosity, fragment, reference, observation or unresolved question. Choose `explore` from the existing `frame` card, or use `discoverPrimitives({ kind: "skills", q: "explore" })` and read that ID at the returned revision. Reframing and opening distinct routes remain available in `frame`. An explicit `loadSkills` request with `packId: "frame"` and `skill: "brainstorm"` still returns the `brainstorm` entry, as does a primitive lookup for that ID. In the current source that entry points to Explore. A previous release keeps its own paths, hashes, instructions and revision checks.
+
+Use `brainstorm(thread)` as one optional conversational move in Explore. A direct answer or an unresolved idea can stay in the current conversation. Only an actual authorized request can go to Discovery. Pack and primitive reads return instructions and grant no authority to act. Keep prompts, history and project paths out of discovery requests.
 
 Use the connected Executor server's `tools.search` to resolve both operation paths. After release, run this in Executor code mode with the ordinary member connection.
 

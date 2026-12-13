@@ -5,7 +5,7 @@ description: Establishes success and selects a grounded approach within one sele
 
 # Ideation
 
-Shape how to fulfill this task, not a new task you would rather do. Reuse settled decisions and answers; open-ended Brainstorm and task-specific Ideation have different boundaries.
+Shape how to fulfill the selected task. Reuse settled decisions and answers and keep open questions from Explore available as context where they matter.
 
 ## Apply
 

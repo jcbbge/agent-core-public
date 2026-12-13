@@ -7,7 +7,7 @@
       "summary": "Search Agent Core skills, commands, tool guides and MCP guides by ID or description. Returns 20 cards per page.",
       "parameters": [
         { "name": "kind", "in": "query", "schema": { "type": "string", "enum": ["skills", "commands", "tools", "mcp"] } },
-        { "name": "q", "in": "query", "schema": { "type": "string" }, "description": "Keywords or primitive ID" },
+        { "name": "q", "in": "query", "schema": { "type": "string" }, "description": "Non-sensitive keywords or primitive ID, such as explore. Keep prompts and private material out of search." },
         { "name": "revision", "in": "query", "schema": { "type": "string" }, "description": "Required for subsequent pages" },
         { "name": "offset", "in": "query", "schema": { "type": "integer", "minimum": 0 }, "description": "nextOffset from the preceding page" }
       ],
@@ -25,11 +25,11 @@
       ],
       "responses": { "200": { "description": "Path, revision, SHA-256, size and encoding. UTF-8 text with nextOffset or complete base64 data.", "content": { "application/json": { "schema": { "type": "object", "additionalProperties": true } } } } }
     } },
-    "/packs": { "get": { "operationId": "discoverPacks", "summary": "Discover Agent Core skill packs (thinking packs and role packs); choose a pack by the current obstacle or role, or abstain", "responses": { "200": { "description": "Compact pack cards and pinned source revision", "content": { "application/json": { "schema": { "type": "object", "additionalProperties": true } } } } } } },
+    "/packs": { "get": { "operationId": "discoverPacks", "summary": "Discover Agent Core skill packs for curiosity, a decision, a consequential obstacle or a role. Answer direct lookups directly and skip packs without a clear fit.", "responses": { "200": { "description": "Compact pack cards and pinned source revision", "content": { "application/json": { "schema": { "type": "object", "additionalProperties": true } } } } } } },
     "/packs/{packId}": { "get": { "operationId": "loadSkills", "summary": "Load selected pinned Agent Core skill instructions without executing them", "parameters": [
       { "name": "packId", "in": "path", "required": true, "schema": { "type": "string", "enum": ["frame", "redesign", "stress", "vps"] } },
       { "name": "revision", "in": "query", "required": true, "schema": { "type": "string" }, "description": "Exact revision from discoverPacks" },
-      { "name": "skill", "in": "query", "schema": { "type": "string" }, "description": "Optional skill ID to load only that member of the selected pack" }
+      { "name": "skill", "in": "query", "schema": { "type": "string" }, "description": "Optional skill ID to read one member. In frame, use explore for the workflow, or brainstorm for the legacy entry." }
     ], "responses": { "200": { "description": "Selected SKILL.md texts and provenance", "content": { "application/json": { "schema": { "type": "object", "additionalProperties": true } } } } } } }
   }
 }

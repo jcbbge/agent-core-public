@@ -9,7 +9,7 @@ State what outcome is sought and from whose words, without demanding a finished 
 
 ## Apply
 
-Receive the exact available notes, transcript, request or prior work, with relevant decisions, answers and explicit boundaries. Recover supplied material before asking for it again. This method works alone; do not require preceding Brainstorm or load sibling methods.
+Receive the exact available notes, transcript, request or prior work, with relevant decisions, answers and explicit boundaries. Recover supplied material before asking for it again. This method can stand alone or use authorized prior material from Explore. Do not require a preceding conversation or load sibling methods.
 
 1. Identify the person served, desired result/capability, scope and deliberate exclusions. Keep the person's actual phrasing available beside any useful synthesis.
 2. Give each intent a stable identity, text, source identity and authority label: **explicit** when stated; **interpretation** when inferred. Keep source identity distinct from the actual locator/version, and from the intent's identity. Preserve earlier identities; new or clarified outcomes retain the original anchors and explain the change.

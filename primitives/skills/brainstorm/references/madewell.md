@@ -1,5 +1,7 @@
 # Made Well brainstorm binding
 
+This reference describes the previous workflow for saved sessions. For a new conversation use the [Explore binding](../../explore/references/madewell.md). The current workflow offers brainstorming as one optional move.
+
 This skill library can supply methods for `brainstorm()`, independently of any runtime, provider, model, or harness. The established defaults remain:
 
 ```text

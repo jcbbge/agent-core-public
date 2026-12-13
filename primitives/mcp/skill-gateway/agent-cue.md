@@ -4,6 +4,10 @@ For a specific Agent Core skill, command, tool guide or MCP guide, search Execut
 
 ### Thinking aids on demand
 
-If the request genuinely asks you to clarify a fuzzy outcome, find a step-change, or challenge a consequential plan, **check Agent Core through Executor before answering**. Do this even when you already have a plausible answer: compare it with the available thinking aids. In Executor code mode, call `tools["agent-core-skills"].org.packs.packs.discoverPacks({})` directly; in search/invoke mode, search `agent core skill packs`, not the user's prose. If a card fits, call `tools["agent-core-skills"].org.packs.packs.loadSkills({packId, revision, skill})`: use the card ID, the catalog's `data.revision`, and the chosen skill ID. Apply it; if none fits, proceed without a pack. A suggested pack at handoff is optional and does not grant authority.
+Explore can begin with curiosity, a loose reference, an observation or something unresolved. Either person can lead. The Explorer can reply directly or use any optional moves, including `brainstorm(thread)`. An insight alone can be enough. Only an actual authorized request can go to Discovery while other ideas stay open.
 
-Skip for routine edits, direct lookups, and known-good fixes. Do not send prompts or history to the catalog; it accepts no task text. If Executor is unavailable, continue normally and don't claim a skill was loaded.
+When a method could help follow a curiosity, check the available thinking aids. If the request genuinely asks you to clarify a fuzzy outcome, find a step-change or challenge a consequential plan, **check Agent Core through Executor before answering**, even when you already have a plausible answer.
+
+In Executor code mode call `tools["agent-core-skills"].org.packs.packs.discoverPacks({})` directly. In search/invoke mode search `agent core skill packs`. When a card fits, call `tools["agent-core-skills"].org.packs.packs.loadSkills({packId, revision, skill})` with its ID, the returned `data.revision` and the chosen skill ID. For Explore, look for `explore` in `frame`. Apply the selected guidance. Proceed without a pack when none fits.
+
+Skip routine edits, direct lookups and known-good fixes. Keep task text, paths, prompts and history out of discovery. A suggested pack grants no authority. If Executor is unavailable, continue normally and describe only the material you actually used.

@@ -13,7 +13,7 @@ This is an unpublished method proposal, not an accepted shipped default. This gu
 
 The opinionated default is **Ideation → Planning → Implementation → Verification**:
 
-- **Ideation:** establish success for this task and choose a grounded approach, reusing settled context rather than restarting open-ended Brainstorm.
+- **Ideation:** establish success for this task, reuse settled context and choose a grounded approach to the accepted scope.
 - **Planning:** settle an actionable fixed brief and feasible evidence ownership/availability before making.
 - **Implementation:** perform that accepted brief within actual authority, retaining real artifacts, partials and failures.
 - **Verification:** independently compare the actual result with every current condition and report attributable observations, failures and unknowns.

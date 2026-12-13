@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { indexPrimitives, servePrimitives } from './catalog.mjs';
 
 const packs = [
-  { id: 'frame', title: 'Find the real problem', when: 'The request is fuzzy or assumes a fix. Separate the desired outcome from the proposed solution.', skills: [
-    ['brainstorm', 'Enter the thread'], ['reframing-problems', 'Find the real outcome'], ['exploring-possibilities', 'Open distinct routes'],
+  { id: 'frame', title: 'Explore a curiosity, idea or question', when: 'A fragment, reference, observation or unresolved question is worth following. Start with curiosity. Reframe a request when it already assumes a fix.', skills: [
+    ['explore', 'Follow the thread'], ['reframing-problems', 'Separate the desired outcome from the proposed route'], ['exploring-possibilities', 'Open distinct routes'],
   ] },
   { id: 'redesign', title: 'Design the 10× version', when: 'The current solution is competent but limited. Change the mechanism, not just the feature count.', skills: [
     ['creative-systems-thinking', 'Change the representation or boundary'], ['find-the-unlock', 'Find the high-leverage change'], ['madewell-applying-lenses', 'Compare developer, user, and agent impact'],
@@ -18,6 +18,7 @@ const packs = [
     ['vps-oracle', 'Own the host without spending operator attention'],
   ] },
 ];
+const legacySkills = new Map([['frame', ['brainstorm']]]);
 
 // Read the curated snapshot at startup. Requests never supply a path, URL or Git ref.
 export async function createGateway({ snapshot, revision, token }) {
@@ -27,13 +28,18 @@ export async function createGateway({ snapshot, revision, token }) {
   if (pin !== revision) throw Error('Snapshot revision mismatch');
   const index = await indexPrimitives(snapshot);
   const skills = new Map();
-  for (const pack of packs) for (const [id] of pack.skills) {
-    const path = `primitives/skills/${id}/SKILL.md`;
-    const { bytes, sha256 } = index.get(`skills/${id}`).files.get('SKILL.md');
-    if (bytes.length > 48 * 1024) throw Error(`Oversize skill: ${id}`);
-    skills.set(id, { id, path, revision, sha256, instructions: bytes.toString('utf8') });
+  for (const pack of packs) {
+    const ids = [...pack.skills.map(([id]) => id), ...(legacySkills.get(pack.id) ?? [])];
+    for (const id of ids) {
+      const path = `primitives/skills/${id}/SKILL.md`;
+      const source = index.get(`skills/${id}`)?.files.get('SKILL.md');
+      if (!source) throw Error(`Missing skill: ${id}`);
+      const { bytes, sha256 } = source;
+      if (bytes.length > 48 * 1024) throw Error(`Oversize skill: ${id}`);
+      skills.set(id, { id, path, revision, sha256, instructions: bytes.toString('utf8') });
+    }
   }
-  const catalog = { revision, selectionRule: 'Thinking packs: choose by the current obstacle; return no pack for direct lookups, routine execution, or no clear fit. Role packs (vps): load when you take on that role. Order is guidance, not automatic activation.', packs: packs.map(({skills: members, ...card}) => ({...card, skills: members.map(([id, role]) => ({id, role}))})) };
+  const catalog = { revision, selectionRule: 'Choose a thinking pack by an invitation to explore, a specific decision or a consequential obstacle. A curiosity can be the whole reason to Explore. Choose relevant skills or no pack. Answer direct lookups directly and skip packs for routine execution or when none fits. Load a role pack (vps) when you take on that role. Suggestions leave activation to the caller.', packs: packs.map(({skills: members, ...card}) => ({...card, skills: members.map(([id, role]) => ({id, role}))})) };
   return createServer((req, res) => {
     const json = (status, value) => res.writeHead(status, {'content-type':'application/json; charset=utf-8', 'cache-control':'no-store'}).end(JSON.stringify(value));
     const supplied = Buffer.from(req.headers.authorization ?? '');
@@ -54,7 +60,7 @@ export async function createGateway({ snapshot, revision, token }) {
     if ([...url.searchParams.keys()].some(k => !['revision','skill'].includes(k)) || refs.length !== 1 || selected.length > 1) return json(400, {error:'one revision and at most one skill required'});
     if (refs[0] !== revision) return json(409, {error:'revision changed; refresh discovery'});
     const ids = pack.skills.map(([id]) => id);
-    if (selected.length && !ids.includes(selected[0])) return json(404, {error:'unknown skill in pack'});
+    if (selected.length && !ids.includes(selected[0]) && !legacySkills.get(pack.id)?.includes(selected[0])) return json(404, {error:'unknown skill in pack'});
     return json(200, { pack:pack.id, revision, activation:false, skills:(selected.length ? selected : ids).map(id => skills.get(id)) });
   });
 }
