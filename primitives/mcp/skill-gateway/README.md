@@ -4,7 +4,7 @@ Agent Core owns the source files. Executor provides discovery and retrieval thro
 
 ## Interfaces
 
-Use discoverPacks with a short q for one job, a Made Well address, session-start or session-end. Use * for paged browsing with revision and nextOffset. For one preview pass its packId, revision and optional effort to loadSkills. A skill argument selects one member at that effort. Oversize guides return a readPrimitive reference. The proposals cannot advance work. discoverPrimitives includes host boundaries and workspace examples.
+Use discoverPrimitives with a short q for a job, action or exact pack ID. A pack ID optionally followed by light, focused or deep returns its preview. Use q of packs, made well or operations for paged browsing with revision and nextOffset. The default discoverPacks keeps the four quick picks. Use loadSkills with packId, revision and an optional skill for a selected member. Oversize guides return a readPrimitive reference. Proposals cannot advance work. This path uses only parameters already present on the member connection.
 
 
 - `GET /packs` returns compact cards (three thinking packs and the `vps` role pack) and one full Git revision. The agent chooses a card or no pack; there is no mandatory classifier or inference call.

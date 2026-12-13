@@ -77,6 +77,23 @@ export function servePrimitives(index, revision, url, json, directory) {
     const words = (params.get('q') ?? '').toLowerCase().trim().split(/\s+/);
     const q=(params.get('q')??'').trim();
     if (q.length>256) return json(400,{error:'use a short category or ID'});
+    // One lookup works across pinned Executor clients. A pack identity optionally
+    // followed by one effort has a single inert response. No prompt text is needed.
+    if(directory&&!kind&&q) {
+      const requested=q.match(/^(.{1,130}?)\s+(light|focused|deep)$/i);
+      const subject=requested?requested[1]:q;
+      const match=directory.list(subject);
+      const label=subject.toLowerCase();
+      if (['packs','made well','madewell','mw','actions','operations'].includes(label)) {
+        const key=['actions','operations'].includes(label)?'operations':'packs';
+        const all=match[key], part=all.slice(offset,offset+12);
+        return json(200,{revision,items:[],[key]:part,total:all.length,nextOffset:offset+part.length<all.length?offset+part.length:null,activation:false});
+      }
+      if (!offset&&match.exact&&match.packs[0]&&(requested||subject===match.packs[0].id&&!index.has('skills/'+subject)||subject.startsWith('/')||label.startsWith('made well ')||match.packs[0].layer==='session')) {
+        const preview=directory.inspect(match.packs[0].id,requested?requested[2].toLowerCase():'light');
+        return json(200,{revision,activation:false,items:[],total:0,nextOffset:null,packMatches:[preview.id],preview});
+      }
+    }
     const found=directory&&q?directory.list(q):undefined;
     const priorities = new Map((found?.targets??[]).map((k,i)=>['skills/'+k,i+1]));
     for(const op of found?.operations??[])if(op.guide)priorities.set(op.guide,0);

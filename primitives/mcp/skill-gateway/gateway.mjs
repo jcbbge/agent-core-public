@@ -34,7 +34,7 @@ export async function createGateway({ snapshot, revision, token, directory }) {
     if (bytes.length > 48 * 1024) throw Error(`Oversize skill: ${id}`);
     skills.set(id, { id, path, revision, sha256, instructions: bytes.toString('utf8') });
   }
-  const catalog = { revision, ...(directory?{directory:{count:directory.cards.length,query:'Use q for a job, Made Well address or tool ID. Use * to page the directory.',activation:false}}:{}), selectionRule: 'Thinking packs: choose by the current obstacle; return no pack for direct lookups, routine execution, or no clear fit. Role packs (vps): load when you take on that role. Order is guidance, not automatic activation.', packs: packs.map(({skills: members, ...card}) => ({...card, skills: members.map(([id, role]) => ({id, role}))})) };
+  const catalog = { revision, ...(directory?{directory:{count:directory.cards.length,query:'Use discoverPrimitives with q for a job, tool or pack ID. A pack ID plus light, focused or deep returns its preview. Use packs for the directory.',activation:false}}:{}), selectionRule: 'Thinking packs: choose by the current obstacle; return no pack for direct lookups, routine execution, or no clear fit. Role packs (vps): load when you take on that role. Order is guidance, not automatic activation.', packs: packs.map(({skills: members, ...card}) => ({...card, skills: members.map(([id, role]) => ({id, role}))})) };
   return createServer((req, res) => {
     const json = (status, value) => res.writeHead(status, {'content-type':'application/json; charset=utf-8', 'cache-control':'no-store'}).end(JSON.stringify(value));
     const supplied = Buffer.from(req.headers.authorization ?? '');
