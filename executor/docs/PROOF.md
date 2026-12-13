@@ -11,7 +11,7 @@
 | Delivery evidence    | `rivet-unit status constellation-s0-studio --namespace default --occurrence hssx3xom9r03bwv66k8nr6eudrcl00 --evidence`                                             |
 | Functional candidate | `e642a993832e369078432105e6aa6e0a0c7c087b` · tree `6c64edbeb7377b56c01b1a431568ee687532d762`                                                                       |
 | Source definition    | [Pinned charter](briefs/constellation/00-scope.md) · `3492c5c`                                                                                                     |
-| Installation         | `~/.local/bin/cstl` and four links to one skill in this private checkout                                                                                           |
+| Installation | One M5 source repository and an existing Executor connection. Individual harness links have been retired. |
 | Reversibility        | Real user-level removal left all five paths empty. Reinstall restored all five. A second install changed zero. Foreign files and symlinks survived isolated tests. |
 
 The operator owns the outcome. Codex on M5 coordinated the manually worked unit, authored the implementation and checked the result. Its separate test author owned the scoped tests. This workflow has no production landing or deployment. The unit verdict, observed install and field use stay separate.
@@ -23,7 +23,7 @@ The first real reference was established before the pack or map work. The existi
 | Read                             | Evidence                                                                                                                                                                                                                                                                          |
 | -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Fresh CLI from another directory | The mode-0600 reference contained only namespace, key and occurrence. A clean launch from `/` with `PATH=/usr/bin:/bin` recovered this exact occurrence.                                                                                                                          |
-| Fresh Pi harness                 | Pi 1.7.0, offline RPC startup, no saved session. `get_commands` found `skill:constellation-studio`. Its Bash operation ran the installed resume command at 16:59:24 UTC. It returned this occurrence, one open item and N/A for landing and runtime. No prompt or inference call. |
+| Earlier Pi harness | Historical offline startup verified the old installation before consolidation. |
 | Fresh Rex terminal               | Direct M5 launch at 17:05:39 UTC returned the same occurrence and next step. Removed the session. The release check below uses a different process with that session absent.                                                                                                      |
 | Inapplicable deployment          | `madewell-agent-seeds` · occurrence `d9jye0a11j6hgxdtdqsh60ew20dl00` returned DONE yes and LANDED/LIVE N/A.                                                                                                                                                                       |
 | Missing deployment evidence      | `rivet-candidate-origin` returned DONE and LANDED yes with LIVE unknown. Runtime evidence moved from partial to unknown between reads. Neither became a positive claim.                                                                                                           |
@@ -33,18 +33,16 @@ The Pi and Rex reads prove explicit resumption across contexts. The roadmap reta
 
 ## Skill discovery and catalog
 
-| Runtime     | Version on M5 | Evidence                                                                                                           |
-| ----------- | ------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Codex       | 0.177.1       | App-server `skills/list` returned one enabled match from `~/.agents/skills`.                                       |
-| Claude Code | 2.1.346       | The initialization response listed the shared command with normal skill discovery. Bare mode did not enumerate it. |
-| OpenCode    | 1.19.0        | `debug skill` listed the exact path under `~/.config/opencode/skills`.                                             |
-| Pi          | 1.7.0         | The default loader and the live RPC command list both resolved it under `~/.pi/agent/skills`.                      |
+The [workshop index](WORKSHOP.md) records the current release. The agent member connection returned all 133 entry hashes and all 486 prompt previews. Those checks cover retrieval and metadata. Agent behavior under a fresh launch remains untested.
 
-The Claude path is `~/.claude/skills/constellation-studio`. All four resolved to `skills/constellation-studio/SKILL.md`, SHA-256 `018c30a554dbd2b85d84ca9dcd9b6f386152457877cfa8705e6e8f05ebc8a3d7`. No claims about hook enforcement, model choice or other accounts.
+| Scope | Result | Boundary |
+| --- | --- | --- |
+| M5 distribution | 15 custom roots clear, nine client configurations | Native provider features stay separate |
+| Shared instructions | Eight paths resolve to one policy | Idempotent update, unrelated policy intact |
+| Discovery | 95 skill probes and 75 recorded requests | Offline regression evidence |
+| Actions | Eight workspace examples executed, 42 connected paths enumerated | No administrative operation needed for retrieval |
 
-The local index and Executor member catalog agreed on `47fb58a64719949567f76ad25d44e7c6aa6ee982`. All 685 files matched the Git tree. The 133 primary entries cover 95 skills, 10 commands, 25 tool guides and three MCP guides. Another 399 text files can be requested by exact relative name. The nine primitive contracts include the five host responsibilities outside this catalog.
-
-The member client read `skills/simplicity-reviewer` with SHA-256 `2fb24c7a8f04be6c55836c8836ea43a49bf3ed325b8ca03366c77a81cbd2fb2b`, the 25-byte `skills/claude-drawing` reference `requirements.txt` and the 740,752-byte main entry. A fresh read followed the byte offsets through the last page and verified the entire digest. See [adoption decisions](ADOPTION.md) for the negotiated protocol, image evidence, current limits and unreleased work.
+A live Rivet read matched the namespace, key and occurrence after isolated save and resume. The original bookmark remained unchanged.
 
 ## Scoped proof
 

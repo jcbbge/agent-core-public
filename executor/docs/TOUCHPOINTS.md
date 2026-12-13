@@ -57,7 +57,7 @@ rivet-unit status constellation-s0-studio --namespace default --occurrence hssx3
 
 Both routes reached `WorkUnit.GetView` for that occurrence. On 12 December the answer was **DONE YES · LANDED N/A · LIVE N/A**. It was a local installation with no production release. Ask “What would justify LIVE yes?” The answer would require applicable runtime evidence for the intended delivery. A green check, a successful SSH connection or a closed tab supplies none.
 
-- **Resume** reads one private bookmark at `~/.local/state/constellation-studio/work.json`, then asks Rivet for a fresh answer. It does not restart a job, switch directories, reconnect a pane or restore chat history.
+- **Resume** reads one private bookmark at `~/agent-core/executor/.local/work.json`, then asks Rivet for a fresh answer. It does not restart a job, switch directories, reconnect a pane or restore chat history.
 - **Work** inspects another job without moving that bookmark. In parallel conversations use explicit references. If a key has been reused, require the namespace **and** occurrence. Stop on a mismatch. A failed read is unknown.
 - **Remember** is the deliberate write. Only when you want to change the bookmark, use `const remember KEY --namespace NS --occurrence ID` with the verified values. It stores those three identifiers only. One default is shared across M5 panes for this user. It never follows SSH. A separate `CSTL_HOME` isolates another workspace. A worker always uses its own identity.
 - **DONE** is the unit’s verdict. **LANDED** describes integration into the target branch. **LIVE** describes the runtime observation. Preserve **NO**, **UNKNOWN** and **N/A** separately. For repository work compare the verified candidate, landed tree and observed runtime. Rebase can change the tree.
@@ -72,7 +72,7 @@ The M5 operator policy stays in ~/.config/agent-policy/EXECUTION.md. Native appl
 
 **Other launchers matter.** In the M5 shell, `cc PROJECT` and `pi PROJECT` select ORCH only for a recognized project. Otherwise they fall through to the original commands, including the C compiler for `cc`. `orch cc PROJECT` and `orch pi PROJECT` are explicit. The Rex CORD action launches `~/.local/bin/claude`. A plain M5 shell here resolves `claude` under Homebrew. Check the actual executable, launch flags, account and cwd for each proof. A role brief, IDE, Cursor (`agent` / `cursor-agent`), custom profile, subagent or bare mode gets no coverage by association. For a local build, design, research or review subagent, the spawner must specify the assignment, available method and evidence. Preserve read-only roles.
 
-**Hive has a separate home.** Before the M5-only clarification, all four model CLIs and `rivet-unit` resolved there. We found no original `cstl` command, checkout or Studio skill in the checked locations. The new `const` name was installed only on M5. Codex, Claude and Pi instruction links there target `~/.config/agent-policy/RESOURCES.md`. OpenCode has its own file. Preserve that resource agreement. Do not point the Linux account at Mac paths or copy a member credential, private bookmark or whole home. A future Linux install needs a compatible launcher, its own authorized connection and discovery checks. The M5 installer alone proves none of that.
+**Hive runs the private gateway.** One M5 repository supplies the distribution. Hive has the deployed release only. Its member endpoint exposes instructions, previews and workspace routing metadata. Project paths stay on M5.
 
 ## 3 · Choose how much help the job needs
 
@@ -86,7 +86,7 @@ A person asks for an outcome. The agent chooses the smallest adequate method. Ma
 | Deep · “Make retries safe after a timeout.” | `const pack invoice --effort focused --discipline ux=light --discipline backend=deep` | Overall Focused, UX Light, UI and API Focused, backend Deep. The owner still has to authorize the work, settle ambiguity and prove duplicate prevention. No invoice is sent. |
 | Stewardship · “What changed under us?” | `const oracle rex`, `const oracle rivet`, `const oracle executor` or `const releases executor` | Each is an on-demand observation. Inspect source times, partial answers and unknowns. No background subscription or upgrade starts. |
 
-`const packs` lists seven Studio recipes in [packs.ts](../src/packs.ts). The four curated Agent Core gateway packs (`frame`, `redesign`, `stress`, `vps`) group skills separately. Agent Core defines nine primitives. At the reviewed pin, the gateway indexes skills, commands, tool guides and MCP guides. Directives, rules, hooks, subagents and plugins still need host support. Even an accessible tool guide does not prove a working tool.
+The [workshop directory](WORKSHOP.md) maps the shared skills, prompt packs and operations. The four quick picks use the same connection. Use the member discovery query with a pack ID and optional effort to read one preview.
 
 ## 4 · Where Rivet needs the default
 
@@ -155,7 +155,7 @@ For a release comparison use `const releases` and check each source time. The [r
 
 Creating a new work unit is different from reading one. [The installed Rivet source](../../../rivet-node/src/work.ts), lines 13–14 and 603–604, requests a Hive Rex session by default. [CORD](../../../rexconfig/bin/cord) passes a session label at lines 181 and 316. For a separately authorized Studio root that must leave VPS Rex alone, the creator uses `--no-rex`. That suppresses attachment. It does **not** move the Rivet engine to M5 or create an M5 Rex view. Existing units and shared defaults remain unchanged.
 
-The shared [start](../../../rexconfig/skills/starting-m5-session/SKILL.md) and [end](../../../rexconfig/skills/ending-m5-session/SKILL.md) procedures still describe two-host cleanup. Follow the operator’s narrower M5 boundary here. Never infer a fleet all-clear from an M5-only check.
+The shared M5 policy selects [session-start and session-end](WORKSHOP.md#job-packs) for explicit session boundaries. Inspect only M5 Rex. Leave other hosts outside any reported all-clear.
 
 ### What happened during this review
 

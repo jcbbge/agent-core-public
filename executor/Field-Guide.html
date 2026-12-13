@@ -1414,7 +1414,7 @@ textarea{resize:vertical;display:block;width:100%;min-height:158px;padding:15px;
 <p>If a task takes 500 context tokens where a competent native approach takes 50,000, that would demonstrate 100× context efficiency for that task. Speed, throughput and quality each need their own evidence. Protect accuracy, privacy and the maker’s judgment throughout.</p>
 <p><strong>The workshop succeeds when the agent can give its full attention to the work.</strong></p>
 </template>
-<template data-file="docs/SESSION.md" data-sha256="6b18154d20b824ea1c869033022a150e7ecb2363067773fa6341f4236143c9c5">
+<template data-file="docs/SESSION.md" data-sha256="a654cd1d5a07c2d74333eb7b723d8e41ba2d5fe727b776f73c422208266768f0">
 <h1>One conversation from start to finish</h1>
 <p><strong>Start work by saying what you want. End by saying you’re stepping away.</strong> Choose Ghostty when you want to work directly with Codex or Claude Code. Choose Rex on the M5 when you want to coordinate other work. You can do focused work in either. The difference is how many moving pieces you want to manage.</p>
 <p>This is the recommended experience. The examples show how replies should sound. They are illustrative, with no claims about an actual invoice or an automatic handoff.</p>
@@ -1432,12 +1432,9 @@ textarea{resize:vertical;display:block;width:100%;min-height:158px;padding:15px;
 <p>Next time, “Pick up the invoice work” should bring a fresh answer. The agent should say what changed while you were away. It should never make you reconstruct the prior conversation from memory.</p>
 <h2>What is in place</h2>
 <p><strong>Your Mac can read work on Hive while Rex stays on M5.</strong> Ghostty hosts the conversation. The agent reads a work record directly from Rivet. Studio checks Rex through the Mac’s local connection. No one needs to open a tab, paste a command or relay a transcript. <a href="Field-Guide.html#bridge">See the three paths</a>.</p>
-<p>There is one important exception when assigning work. Creating a new Rivet unit normally requests a Hive Rex session. The agent must opt out for M5-only work. The older shared start, end and coordination procedures still cover both machines. This local change leaves those procedures in place.</p>
-<p>The <a href="../rexconfig/skills/starting-m5-session/SKILL.md">starting procedure</a> and <a href="../rexconfig/skills/ending-m5-session/SKILL.md">ending procedure</a> are already linked for Codex and Claude Code on M5. They describe project continuity, exception checks, the owner of the next step and cleanup. Your project can span many visits to the computer. An empty terminal, a new tab or a worker waking up is not a new operator session.</p>
-<p>The Studio method is available on demand. The present bookmark holds one work reference for the local user. It cannot identify the right project across every open pane. No automatic cross-harness handoff, global startup instruction, laptop event or universal guard was installed in this documentation pass.</p>
-<p><strong>The design choice.</strong> Keep one shared start and end procedure with small host-specific bindings. The agent chooses the effort behind the scenes. A direct question stays inexpensive, a focused request gets just the relevant method, and a coordinated job uses its durable orders. The developer maintains one behavior, the person has one conversation pattern and each agent gets only the context and tools that apply to it.</p>
-<p><strong>The first meaningful proof</strong> is a real job started in Ghostty and recovered through a different harness in Rex with no skill name, copied command, repeated brief or duplicate work. Then try the reverse. Compare the work identity, accepted decisions, new evidence and next owner. Test a second project open at the same time before trusting the default. These are proposed field checks.</p>
-<p><a href="Field-Guide.html#session">Walk through the example</a> · <a href="docs/TOUCHPOINTS.md">Agent reference</a> · <a href="docs/TOOL-INVENTORY.md">Recovered search tools</a></p>
+<p>On M5, saying you are starting or finishing a session calls for one of two <a href="docs/WORKSHOP.md#job-packs">continuity prompts</a>. The agent checks the current work and the next owner. It handles any owned cleanup at the same level it was created. A new work unit for an authorized M5-only assignment needs the no-Rex option to avoid a remote session.</p>
+<p>The saved work reference contains only namespace, key and occurrence. A fresh read verifies that occurrence before reporting progress. Choose a different reference only by explicit intent. No laptop hook, background watcher or cross-harness dispatcher runs at startup.</p>
+<p>The prompts and exact-occurrence recovery have been checked. Fresh harness behavior remains unmeasured.</p>
 </template>
 <template data-file="docs/TOOL-INVENTORY.md" data-sha256="8fadd404756ba4867a29296f82d595a7e813d68469eb83dc3b4c72d9707edd29">
 <h1>The search and mapping tools on M5</h1>
@@ -1490,7 +1487,7 @@ textarea{resize:vertical;display:block;width:100%;min-height:158px;padding:15px;
 <h3>Scope and reproducibility</h3>
 <p>This was a targeted Mac inventory, not a disk image. It covered project and tool names under the home directory to depth nine with dependencies, caches and private areas excluded, selected source and package metadata, installed command paths, selected registration keys, local Git history and the current Executor member’s tool and connection catalog. The saved-research launcher pointed at an absent local module, <code>~/rivet-agents/src/m5-research-cli.ts</code>. Direct source inspection supplied the evidence instead. Other accounts, deleted history, all possible project overrides, and general service health remain outside this result. See <a href="docs/GUIDE-PROOF.md">guide verification</a> for cleanup.</p>
 </template>
-<template data-file="docs/TOUCHPOINTS.md" data-sha256="90bd1b86ca98cadd0ebad7985a2b595898a1d3dd12ac5efc9703b3d213747e19">
+<template data-file="docs/TOUCHPOINTS.md" data-sha256="9f6fc36291f3c1c19656eac8f7ce9c72302c0be5db4ff75b5ad317ebb3fcc208">
 <h1>Agent reference for M5, Hive and Rivet</h1>
 <p><a href="docs/SESSION.md">Start with the operator experience</a> · <a href="docs/TOOL-INVENTORY.md">Search and mapping inventory</a></p>
 <p>The operator is using Codex in Ghostty on M5. Rex is a separate coordination surface. The examples below are diagnostics for agents and maintainers. Never require the operator to learn a command, select a pack, or repeat a brief just to use the system.</p>
@@ -1535,7 +1532,7 @@ const work constellation-s0-studio --namespace default --occurrence hssx3xom9r03
 </code></pre>
 <p>Both routes reached <code>WorkUnit.GetView</code> for that occurrence. On 12 December the answer was <strong>DONE YES · LANDED N/A · LIVE N/A</strong>. It was a local installation with no production release. Ask “What would justify LIVE yes?” The answer would require applicable runtime evidence for the intended delivery. A green check, a successful SSH connection or a closed tab supplies none.</p>
 <ul>
-<li><strong>Resume</strong> reads one private bookmark at <code>~/.local/state/constellation-studio/work.json</code>, then asks Rivet for a fresh answer. It does not restart a job, switch directories, reconnect a pane or restore chat history.</li>
+<li><strong>Resume</strong> reads one private bookmark at <code>~/agent-core/executor/.local/work.json</code>, then asks Rivet for a fresh answer. It does not restart a job, switch directories, reconnect a pane or restore chat history.</li>
 <li><strong>Work</strong> inspects another job without moving that bookmark. In parallel conversations use explicit references. If a key has been reused, require the namespace <strong>and</strong> occurrence. Stop on a mismatch. A failed read is unknown.</li>
 <li><strong>Remember</strong> is the deliberate write. Only when you want to change the bookmark, use <code>const remember KEY --namespace NS --occurrence ID</code> with the verified values. It stores those three identifiers only. One default is shared across M5 panes for this user. It never follows SSH. A separate <code>CSTL_HOME</code> isolates another workspace. A worker always uses its own identity.</li>
 <li><strong>DONE</strong> is the unit’s verdict. <strong>LANDED</strong> describes integration into the target branch. <strong>LIVE</strong> describes the runtime observation. Preserve <strong>NO</strong>, <strong>UNKNOWN</strong> and <strong>N/A</strong> separately. For repository work compare the verified candidate, landed tree and observed runtime. Rebase can change the tree.</li>
@@ -1545,7 +1542,7 @@ const work constellation-s0-studio --namespace default --occurrence hssx3xom9r03
 <p>Codex, Claude Code and Pi use the same HTTP endpoint. OpenCode, Droid, Cursor, Slate, Amp and Claude Desktop use the official Executor client through one shared helper. No separate custom distribution was found in the inspected T3 and Intent settings. Verify the selected provider before claiming a live connection.</p>
 <p>The M5 operator policy stays in ~/.config/agent-policy/EXECUTION.md. Native application skills and customer integrations keep their owners. See <a href="docs/AGENT-USE.md">agent guidance</a>.</p>
 <p><strong>Other launchers matter.</strong> In the M5 shell, <code>cc PROJECT</code> and <code>pi PROJECT</code> select ORCH only for a recognized project. Otherwise they fall through to the original commands, including the C compiler for <code>cc</code>. <code>orch cc PROJECT</code> and <code>orch pi PROJECT</code> are explicit. The Rex CORD action launches <code>~/.local/bin/claude</code>. A plain M5 shell here resolves <code>claude</code> under Homebrew. Check the actual executable, launch flags, account and cwd for each proof. A role brief, IDE, Cursor (<code>agent</code> / <code>cursor-agent</code>), custom profile, subagent or bare mode gets no coverage by association. For a local build, design, research or review subagent, the spawner must specify the assignment, available method and evidence. Preserve read-only roles.</p>
-<p><strong>Hive has a separate home.</strong> Before the M5-only clarification, all four model CLIs and <code>rivet-unit</code> resolved there. We found no original <code>cstl</code> command, checkout or Studio skill in the checked locations. The new <code>const</code> name was installed only on M5. Codex, Claude and Pi instruction links there target <code>~/.config/agent-policy/RESOURCES.md</code>. OpenCode has its own file. Preserve that resource agreement. Do not point the Linux account at Mac paths or copy a member credential, private bookmark or whole home. A future Linux install needs a compatible launcher, its own authorized connection and discovery checks. The M5 installer alone proves none of that.</p>
+<p><strong>Hive runs the private gateway.</strong> One M5 repository supplies the distribution. Hive has the deployed release only. Its member endpoint exposes instructions, previews and workspace routing metadata. Project paths stay on M5.</p>
 <h2>3 · Choose how much help the job needs</h2>
 <p>A person asks for an outcome. The agent chooses the smallest adequate method. Made Well supplies a grammar across domains. A cartridge contributes a method. A pack selects relevant pieces for this situation. The host must be able and authorized to run each required piece.</p>
 <div class="paper-scroll" role="region" tabindex="0" aria-label="Scrollable reference table"><table>
@@ -1560,7 +1557,7 @@ const work constellation-s0-studio --namespace default --occurrence hssx3xom9r03
 <tr><td>Stewardship · “What changed under us?”</td><td><code>const oracle rex</code>, <code>const oracle rivet</code>, <code>const oracle executor</code> or <code>const releases executor</code></td><td>Each is an on-demand observation. Inspect source times, partial answers and unknowns. No background subscription or upgrade starts.</td></tr>
 </tbody>
 </table></div>
-<p><code>const packs</code> lists seven Studio recipes in <a href="src/packs.ts">packs.ts</a>. The four curated Agent Core gateway packs (<code>frame</code>, <code>redesign</code>, <code>stress</code>, <code>vps</code>) group skills separately. Agent Core defines nine primitives. At the reviewed pin, the gateway indexes skills, commands, tool guides and MCP guides. Directives, rules, hooks, subagents and plugins still need host support. Even an accessible tool guide does not prove a working tool.</p>
+<p>The <a href="docs/WORKSHOP.md">workshop directory</a> maps the shared skills, prompt packs and operations. The four quick picks use the same connection. Use the member discovery query with a pack ID and optional effort to read one preview.</p>
 <h2>4 · Where Rivet needs the default</h2>
 <p><strong>Current path, traced in source.</strong> ORCH defines the outcome. CORD can turn a dossier into three orders. Rivet stores the work and verification requirements. An agent receives a composed prompt and scoped tools. When it believes it is done, <code>unit_done</code> asks the unit to verify it. For repository work the checks run against the pinned candidate. Landing and runtime have separate evidence. A manually worked record such as this guide starts no worker.</p>
 <div class="paper-scroll" role="region" tabindex="0" aria-label="Scrollable reference table"><table>
@@ -1625,17 +1622,17 @@ const work constellation-s0-studio --namespace default --occurrence hssx3xom9r03
 <h3>Why there were two servers</h3>
 <p><strong>Hive Rex has been used for Made Well and other work.</strong> The local <a href="../handoffs/madewell-rivet-build/LOG.md">build log</a>, lines 180–191, records the Hive actions <code>mw_resume</code>, <code>mw_approve</code> and <code>mw_answer</code>, plus a successful development drill. Lines 282–285 describe other fleet watchers and recorders. That history cannot identify who owns any current session. No current Made Well workload is inferred.</p>
 <p>Creating a new work unit is different from reading one. <a href="../rivet-node/src/work.ts">The installed Rivet source</a>, lines 13–14 and 603–604, requests a Hive Rex session by default. <a href="../rexconfig/bin/cord">CORD</a> passes a session label at lines 181 and 316. For a separately authorized Studio root that must leave VPS Rex alone, the creator uses <code>--no-rex</code>. That suppresses attachment. It does <strong>not</strong> move the Rivet engine to M5 or create an M5 Rex view. Existing units and shared defaults remain unchanged.</p>
-<p>The shared <a href="../rexconfig/skills/starting-m5-session/SKILL.md">start</a> and <a href="../rexconfig/skills/ending-m5-session/SKILL.md">end</a> procedures still describe two-host cleanup. Follow the operator’s narrower M5 boundary here. Never infer a fleet all-clear from an M5-only check.</p>
+<p>The shared M5 policy selects <a href="docs/WORKSHOP.md#job-packs">session-start and session-end</a> for explicit session boundaries. Inspect only M5 Rex. Leave other hosts outside any reported all-clear.</p>
 <h3>What happened during this review</h3>
 <p>Before the M5-only clarification, the guide’s Rivet unit provisioned a managed Hive Rex session. The inspection used four temporary windows there, launched commands with explicit arguments, read only their own output and verified each window and block gone. No input was sent to an existing pane. At 20:12 UTC the earlier two-host diagnostic returned six M5 sessions and eight Hive sessions, including the guide. Those numbers are historical. See the <a href="docs/GUIDE-PROOF.md">dated evidence</a> for the exact boundary and cleanup.</p>
 <h3>What should cross on a future handoff</h3>
 <p>Carry the project, exact work reference, scope, accepted decisions, proof and next owner. Let the receiving harness re-read the record. Require the same occurrence on both sides before continuing. A private single bookmark is insufficient to choose between two active projects. An automatic conversational handoff remains a field goal.</p>
 <p><strong>The shorthand.</strong> The single M5 client command for agents is <code>const</code>.</p>
 </template>
-<template data-file="README.md" data-sha256="0e6ef9313dae87b7c63d332a4552084a8bd042bc72aca84722ee666c494cff35">
+<template data-file="README.md" data-sha256="f900d22099d69e7e546b6f9189e9c743f0e8b8abff13104c6cfb0cf6ddf23836">
 <h1>Constellation · Studio</h1>
 <p><strong>Constellation is the agent’s workshop.</strong> <a href="FOUNDATION.md">The 100× agentic experience</a> is our design standard. Give the agent precise tools, room for judgment and the freedom to stay in flow.</p>
-<p><a href="Field-Guide.html">Walk through a session</a> · <a href="docs/SESSION.md">Read the short version</a> · <a href="Constellation.html">Open the build plan</a></p>
+<p><a href="docs/WORKSHOP.md">Browse all skills, tools and Made Well prompts</a> · <a href="Field-Guide.html">Walk through a session</a> · <a href="docs/SESSION.md">Read the short version</a> · <a href="Constellation.html">Open the build plan</a></p>
 <p><strong>Tell the agent what you want.</strong> In Ghostty, work directly with Codex or Claude Code on M5. In Rex, coordinate the job through your existing roles. Either can be the starting point. The agent should carry the work between them and give you the same answer in both places.</p>
 <ul>
 <li>“Find out why the invoice preview is blank.”</li>
@@ -1666,12 +1663,12 @@ const work constellation-s0-studio --namespace default --occurrence hssx3xom9r03
 <tr><td>Check published releases and adoption gaps</td><td><code>const releases</code> or <code>const releases executor</code></td></tr>
 </tbody>
 </table></div>
-<p>Use <code>--json</code> on any command. For an exact work reference, pass both <code>--namespace NS</code> and <code>--occurrence ID</code> with the key. The saved pointer initially identifies this installation. It stores only three identifiers in a mode-0600 file under <code>~/.local/state/constellation-studio/</code>. A failed or mismatched read leaves it alone. Each resume asks the WorkUnit for the current answer.</p>
+<p>Use <code>--json</code> on any command. For an exact work reference, pass both <code>--namespace NS</code> and <code>--occurrence ID</code> with the key. It stores only three identifiers in a mode-0600 file under <code>~/agent-core/executor/.local/</code>. A failed or mismatched read leaves it alone. Each resume asks the WorkUnit for the current answer.</p>
 <p><strong>DONE</strong> is the unit’s verdict. <strong>LANDED</strong> refers to the target branch. <strong>LIVE</strong> requires the applicable deployment or runtime evidence. N/A is an explicit absence of a deployment path. Unknown means the source could not establish the answer. A source failure returns no positive assurance. Inspect each observation in mixed reports, even on a successful command exit.</p>
 <h2>How the pieces fit</h2>
 <ul>
 <li>The <a href="docs/ORIGIN.md">original design</a> and <code>const primitives</code> preserve Agent Core’s nine installation contracts. A hook must demonstrate the required behavior on the host.</li>
-<li>A <strong>cartridge</strong> supplies a replaceable method within Made Well. A <strong>pack</strong> selects useful contributions for a situation. The local recipes are in <a href="src/packs.ts">packs.ts</a>. The <a href="../agent-core/primitives/mcp/skill-gateway/gateway.mjs">Executor gateway packs</a> group Agent Core methods. Selecting either kind of pack grants no authority.</li>
+<li>A <strong>cartridge</strong> supplies a replaceable method within Made Well. A <strong>pack</strong> brings the right methods to one decision. The <a href="src/packs.ts">one registry</a> supplies the M5 client and the existing Executor connection. Four quick picks remain available for the most common situations. No pack activates itself.</li>
 <li>Light can stay entirely native. Focused can retrieve specific guidance. Deep can use the authorized durable workflow. None of these choices removes mandatory evidence, checks or permissions.</li>
 <li>An <strong>Oracle</strong> reports what its source can establish, when, and who owns the next decision. All three are on demand. To vary the depth independently, use <code>const pack oracle --effort focused --discipline rex=light --discipline rivet=deep</code>. The studio adds no observer service, subscription or upgrade job.</li>
 <li>The <strong>concierge</strong> is the familiar agent in the current conversation. A shared policy and one work reference supply the first behavior. A full customer-facing concierge and cross-department context remain later work.</li>
@@ -1681,7 +1678,7 @@ const work constellation-s0-studio --namespace default --occurrence hssx3xom9r03
 </code></pre>
 <p>Try the same choices in <strong>Effort</strong> on the map. Selections produce a plan and references. No invoice is sent. <code>sales</code> is a client-free transfer example. The current Made Well runtime remains under its existing owner.</p>
 <h2>Maintain the installation</h2>
-<p>Agent Core owns this client and its credential helper in <code>~/agent-core/executor/bin</code>. The former Studio path is a bookmark alias to the same checkout. Keep host connections in their native settings. Never export copies to a personal skills repository or a global skills directory. <a href="docs/TOUCHPOINTS.md">Connection details</a> cover the supported clients.</p>
+<p>Agent Core owns this client and its credential helper in <code>~/agent-core/executor/bin</code>. Keep host connections in their native settings. Never export copies to a personal skills repository or a global skills directory. <a href="docs/TOUCHPOINTS.md">Connection details</a> cover the supported clients.</p>
 <pre><code class="language-sh">cd ~/agent-core/executor
 node bin/install.ts --check
 node bin/catalog.ts --check
@@ -1844,7 +1841,7 @@ node bin/skill-inventory.ts --m5
 </table></div>
 <p>A useful Studio case is a changed delivery receipt. A useful future Infinity case is an approved guest-count revision. In both, a notification suggests a re-read. It cannot authorize an action, replace the business record or transfer access between organizations.</p>
 </template>
-<template data-file="docs/PROOF.md" data-sha256="cc4f0155f95c86f81b11104e0dd055b48059914b53e45761384f0fa2308014c7">
+<template data-file="docs/PROOF.md" data-sha256="719b23ff91a099117b316d146102da1fe47dfce61b9fd44d76085ec206276d5d">
 <h1>Studio 0.1 · Installation evidence</h1>
 <p>12 December 2026 · M5 · local manual WorkUnit</p>
 <p><strong>Historical installation.</strong> These observations document the original proof. The global skill links have since been removed. <a href="docs/TOUCHPOINTS.md">Current M5 connections</a> and <a href="README.md">the Agent Core client</a> describe the active setup.</p>
@@ -1858,7 +1855,7 @@ node bin/skill-inventory.ts --m5
 <tr><td>Delivery evidence</td><td><code>rivet-unit status constellation-s0-studio --namespace default --occurrence hssx3xom9r03bwv66k8nr6eudrcl00 --evidence</code></td></tr>
 <tr><td>Functional candidate</td><td><code>e642a993832e369078432105e6aa6e0a0c7c087b</code> · tree <code>6c64edbeb7377b56c01b1a431568ee687532d762</code></td></tr>
 <tr><td>Source definition</td><td><a href="docs/briefs/constellation/00-scope.md">Pinned charter</a> · <code>3492c5c</code></td></tr>
-<tr><td>Installation</td><td><code>~/.local/bin/cstl</code> and four links to one skill in this private checkout</td></tr>
+<tr><td>Installation</td><td>One M5 source repository and an existing Executor connection. Individual harness links have been retired.</td></tr>
 <tr><td>Reversibility</td><td>Real user-level removal left all five paths empty. Reinstall restored all five. A second install changed zero. Foreign files and symlinks survived isolated tests.</td></tr>
 </tbody>
 </table></div>
@@ -1871,7 +1868,7 @@ node bin/skill-inventory.ts --m5
 </thead>
 <tbody>
 <tr><td>Fresh CLI from another directory</td><td>The mode-0600 reference contained only namespace, key and occurrence. A clean launch from <code>/</code> with <code>PATH=/usr/bin:/bin</code> recovered this exact occurrence.</td></tr>
-<tr><td>Fresh Pi harness</td><td>Pi 1.7.0, offline RPC startup, no saved session. <code>get_commands</code> found <code>skill:constellation-studio</code>. Its Bash operation ran the installed resume command at 16:59:24 UTC. It returned this occurrence, one open item and N/A for landing and runtime. No prompt or inference call.</td></tr>
+<tr><td>Earlier Pi harness</td><td>Historical offline startup verified the old installation before consolidation.</td></tr>
 <tr><td>Fresh Rex terminal</td><td>Direct M5 launch at 17:05:39 UTC returned the same occurrence and next step. Removed the session. The release check below uses a different process with that session absent.</td></tr>
 <tr><td>Inapplicable deployment</td><td><code>madewell-agent-seeds</code> · occurrence <code>d9jye0a11j6hgxdtdqsh60ew20dl00</code> returned DONE yes and LANDED/LIVE N/A.</td></tr>
 <tr><td>Missing deployment evidence</td><td><code>rivet-candidate-origin</code> returned DONE and LANDED yes with LIVE unknown. Runtime evidence moved from partial to unknown between reads. Neither became a positive claim.</td></tr>
@@ -1880,20 +1877,19 @@ node bin/skill-inventory.ts --m5
 </table></div>
 <p>The Pi and Rex reads prove explicit resumption across contexts. The roadmap retains field use between two model-driven conversations as S1. This release measured no automatic selection rate or long-term efficiency gain.</p>
 <h2>Skill discovery and catalog</h2>
+<p>The <a href="docs/WORKSHOP.md">workshop index</a> records the current release. The agent member connection returned all 133 entry hashes and all 486 prompt previews. Those checks cover retrieval and metadata. Agent behavior under a fresh launch remains untested.</p>
 <div class="paper-scroll" role="region" tabindex="0" aria-label="Scrollable reference table"><table>
 <thead>
-<tr><th>Runtime</th><th>Version on M5</th><th>Evidence</th></tr>
+<tr><th>Scope</th><th>Result</th><th>Boundary</th></tr>
 </thead>
 <tbody>
-<tr><td>Codex</td><td>0.177.1</td><td>App-server <code>skills/list</code> returned one enabled match from <code>~/.agents/skills</code>.</td></tr>
-<tr><td>Claude Code</td><td>2.1.346</td><td>The initialization response listed the shared command with normal skill discovery. Bare mode did not enumerate it.</td></tr>
-<tr><td>OpenCode</td><td>1.19.0</td><td><code>debug skill</code> listed the exact path under <code>~/.config/opencode/skills</code>.</td></tr>
-<tr><td>Pi</td><td>1.7.0</td><td>The default loader and the live RPC command list both resolved it under <code>~/.pi/agent/skills</code>.</td></tr>
+<tr><td>M5 distribution</td><td>15 custom roots clear, nine client configurations</td><td>Native provider features stay separate</td></tr>
+<tr><td>Shared instructions</td><td>Eight paths resolve to one policy</td><td>Idempotent update, unrelated policy intact</td></tr>
+<tr><td>Discovery</td><td>95 skill probes and 75 recorded requests</td><td>Offline regression evidence</td></tr>
+<tr><td>Actions</td><td>Eight workspace examples executed, 42 connected paths enumerated</td><td>No administrative operation needed for retrieval</td></tr>
 </tbody>
 </table></div>
-<p>The Claude path is <code>~/.claude/skills/constellation-studio</code>. All four resolved to <code>skills/constellation-studio/SKILL.md</code>, SHA-256 <code>018c30a554dbd2b85d84ca9dcd9b6f386152457877cfa8705e6e8f05ebc8a3d7</code>. No claims about hook enforcement, model choice or other accounts.</p>
-<p>The local index and Executor member catalog agreed on <code>47fb58a64719949567f76ad25d44e7c6aa6ee982</code>. All 685 files matched the Git tree. The 133 primary entries cover 95 skills, 10 commands, 25 tool guides and three MCP guides. Another 399 text files can be requested by exact relative name. The nine primitive contracts include the five host responsibilities outside this catalog.</p>
-<p>The member client read <code>skills/simplicity-reviewer</code> with SHA-256 <code>2fb24c7a8f04be6c55836c8836ea43a49bf3ed325b8ca03366c77a81cbd2fb2b</code>, the 25-byte <code>skills/claude-drawing</code> reference <code>requirements.txt</code> and the 740,752-byte main entry. A fresh read followed the byte offsets through the last page and verified the entire digest. See <a href="docs/ADOPTION.md">adoption decisions</a> for the negotiated protocol, image evidence, current limits and unreleased work.</p>
+<p>A live Rivet read matched the namespace, key and occurrence after isolated save and resume. The original bookmark remained unchanged.</p>
 <h2>Scoped proof</h2>
 <p>45 distinct tests passed in affected groups. Test counts include the independent negative cases. Repeated checks are counted once. The implementation passed TypeScript checks in this package. The browser proof used a private, offline headless Chrome profile with network interception.</p>
 <div class="paper-scroll" role="region" tabindex="0" aria-label="Scrollable reference table"><table>

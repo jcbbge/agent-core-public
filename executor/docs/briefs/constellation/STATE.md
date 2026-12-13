@@ -4,7 +4,7 @@
 {
   "slug": "constellation",
   "project": "constellation-studio",
-  "repo": "/Users/jrg/constellation-studio",
+  "repo": "/Users/jrg/agent-core/executor",
   "dossiers": {
     "commit": "3492c5cc979b685ab1abe2adbeb1f5cfd7c45827"
   },

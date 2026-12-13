@@ -32,14 +32,8 @@ Next time, “Pick up the invoice work” should bring a fresh answer. The agent
 
 **Your Mac can read work on Hive while Rex stays on M5.** Ghostty hosts the conversation. The agent reads a work record directly from Rivet. Studio checks Rex through the Mac’s local connection. No one needs to open a tab, paste a command or relay a transcript. [See the three paths](../Field-Guide.html#bridge).
 
-There is one important exception when assigning work. Creating a new Rivet unit normally requests a Hive Rex session. The agent must opt out for M5-only work. The older shared start, end and coordination procedures still cover both machines. This local change leaves those procedures in place.
+On M5, saying you are starting or finishing a session calls for one of two [continuity prompts](WORKSHOP.md#job-packs). The agent checks the current work and the next owner. It handles any owned cleanup at the same level it was created. A new work unit for an authorized M5-only assignment needs the no-Rex option to avoid a remote session.
 
-The [starting procedure](../../../rexconfig/skills/starting-m5-session/SKILL.md) and [ending procedure](../../../rexconfig/skills/ending-m5-session/SKILL.md) are already linked for Codex and Claude Code on M5. They describe project continuity, exception checks, the owner of the next step and cleanup. Your project can span many visits to the computer. An empty terminal, a new tab or a worker waking up is not a new operator session.
+The saved work reference contains only namespace, key and occurrence. A fresh read verifies that occurrence before reporting progress. Choose a different reference only by explicit intent. No laptop hook, background watcher or cross-harness dispatcher runs at startup.
 
-The Studio method is available on demand. The present bookmark holds one work reference for the local user. It cannot identify the right project across every open pane. No automatic cross-harness handoff, global startup instruction, laptop event or universal guard was installed in this documentation pass.
-
-**The design choice.** Keep one shared start and end procedure with small host-specific bindings. The agent chooses the effort behind the scenes. A direct question stays inexpensive, a focused request gets just the relevant method, and a coordinated job uses its durable orders. The developer maintains one behavior, the person has one conversation pattern and each agent gets only the context and tools that apply to it.
-
-**The first meaningful proof** is a real job started in Ghostty and recovered through a different harness in Rex with no skill name, copied command, repeated brief or duplicate work. Then try the reverse. Compare the work identity, accepted decisions, new evidence and next owner. Test a second project open at the same time before trusting the default. These are proposed field checks.
-
-[Walk through the example](../Field-Guide.html#session) · [Agent reference](TOUCHPOINTS.md) · [Recovered search tools](TOOL-INVENTORY.md)
+The prompts and exact-occurrence recovery have been checked. Fresh harness behavior remains unmeasured.

@@ -2,7 +2,7 @@
 
 **Constellation is the agent’s workshop.** [The 100× agentic experience](FOUNDATION.md) is our design standard. Give the agent precise tools, room for judgment and the freedom to stay in flow.
 
-[Walk through a session](./Field-Guide.html) · [Read the short version](docs/SESSION.md) · [Open the build plan](./Constellation.html)
+[Browse all skills, tools and Made Well prompts](docs/WORKSHOP.md) · [Walk through a session](./Field-Guide.html) · [Read the short version](docs/SESSION.md) · [Open the build plan](./Constellation.html)
 
 **Tell the agent what you want.** In Ghostty, work directly with Codex or Claude Code on M5. In Rex, coordinate the job through your existing roles. Either can be the starting point. The agent should carry the work between them and give you the same answer in both places.
 
@@ -36,14 +36,14 @@ The [entry-point runbook](docs/TOUCHPOINTS.md) and [agent reference](docs/AGENT-
 | Check a source                                           | `const oracle rex`, `const oracle rivet`, `const oracle executor`               |
 | Check published releases and adoption gaps               | `const releases` or `const releases executor`                                   |
 
-Use `--json` on any command. For an exact work reference, pass both `--namespace NS` and `--occurrence ID` with the key. The saved pointer initially identifies this installation. It stores only three identifiers in a mode-0600 file under `~/.local/state/constellation-studio/`. A failed or mismatched read leaves it alone. Each resume asks the WorkUnit for the current answer.
+Use `--json` on any command. For an exact work reference, pass both `--namespace NS` and `--occurrence ID` with the key. It stores only three identifiers in a mode-0600 file under `~/agent-core/executor/.local/`. A failed or mismatched read leaves it alone. Each resume asks the WorkUnit for the current answer.
 
 **DONE** is the unit’s verdict. **LANDED** refers to the target branch. **LIVE** requires the applicable deployment or runtime evidence. N/A is an explicit absence of a deployment path. Unknown means the source could not establish the answer. A source failure returns no positive assurance. Inspect each observation in mixed reports, even on a successful command exit.
 
 ## How the pieces fit
 
 - The [original design](docs/ORIGIN.md) and `const primitives` preserve Agent Core’s nine installation contracts. A hook must demonstrate the required behavior on the host.
-- A **cartridge** supplies a replaceable method within Made Well. A **pack** selects useful contributions for a situation. The local recipes are in [packs.ts](src/packs.ts). The [Executor gateway packs](../primitives/mcp/skill-gateway/gateway.mjs) group Agent Core methods. Selecting either kind of pack grants no authority.
+- A **cartridge** supplies a replaceable method within Made Well. A **pack** brings the right methods to one decision. The [one registry](src/packs.ts) supplies the M5 client and the existing Executor connection. Four quick picks remain available for the most common situations. No pack activates itself.
 - Light can stay entirely native. Focused can retrieve specific guidance. Deep can use the authorized durable workflow. None of these choices removes mandatory evidence, checks or permissions.
 - An **Oracle** reports what its source can establish, when, and who owns the next decision. All three are on demand. To vary the depth independently, use `const pack oracle --effort focused --discipline rex=light --discipline rivet=deep`. The studio adds no observer service, subscription or upgrade job.
 - The **concierge** is the familiar agent in the current conversation. A shared policy and one work reference supply the first behavior. A full customer-facing concierge and cross-department context remain later work.
@@ -58,7 +58,7 @@ Try the same choices in **Effort** on the map. Selections produce a plan and ref
 
 ## Maintain the installation
 
-Agent Core owns this client and its credential helper in `~/agent-core/executor/bin`. The former Studio path is a bookmark alias to the same checkout. Keep host connections in their native settings. Never export copies to a personal skills repository or a global skills directory. [Connection details](docs/TOUCHPOINTS.md) cover the supported clients.
+Agent Core owns this client and its credential helper in `~/agent-core/executor/bin`. Keep host connections in their native settings. Never export copies to a personal skills repository or a global skills directory. [Connection details](docs/TOUCHPOINTS.md) cover the supported clients.
 
 ```sh
 cd ~/agent-core/executor

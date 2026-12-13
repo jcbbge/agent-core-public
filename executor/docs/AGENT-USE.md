@@ -6,6 +6,8 @@ Keep the operator in the current conversation. Use the local `const` command, or
 
 ## Resume and verify
 
+For an explicit start or end, select `const pack session-start` or `const pack session-end`. Reuse the current surface. Preserve existing work, ownership and the saved reference.
+
 For “where were we?” run `const resume`. With an explicit key use `const work KEY`. If given a namespace and occurrence, pass both with `--namespace` and `--occurrence`. Use `const remember KEY` only when asked to carry that specific work across sessions. It changes the saved reference.
 
 Read a fresh WorkUnit card before claiming DONE, LANDED or LIVE. Each is a separate fact. Preserve UNKNOWN and N/A. If a key has been reused, do not switch occurrences. When runtime evidence is partial, identify the affected service and the decision that remains. The work record owns state. Rex provides a view. Neither a terminal nor a release message proves deployment.
@@ -18,10 +20,16 @@ Start with the outcome, what failure would cost and how the result will be judge
 
 When a situation already fits, take the prepared pack directly, for example `const pack adjacent`. A pack offers a starting point. Skip unrelated members. Use `const guide skills/ID` for a selected method through the existing Executor connection. Check the host advice, source and revision. A method gives no authority to run a tool, write memory or dispatch work.
 
-- Light may use one prepared method or one precise action. For a known line in a large M5 file use `const pack code-search`. In the authorized Git directory, `const code --json` reads a program on stdin such as `return await tools.source.bigfile({file:"src/parser.ts",op:"context",line:12480})`. This is the single Big File action. Keep the source local.
+- Light can end with one observation. Match the question to a [verified tool route](WORKSHOP.md#tool-routes). Keep project files on the authorized host.
 - Focused adds only what resolves a remaining uncertainty. If a constraint changed, separate immediate possibilities from conditional ones. Add a second method only if it answers a different question.
 - Deep brings the reasoning the current phase needs. For authorized delivery, the orchestrator owns routing and dispatch through Made Well on Rivet. Keep the brief, selected tools and evidence with the work so the operator can switch priorities without relaying them. Pack selection alone starts nothing.
 - When disciplines differ, apply a local override. For example, `const pack invoice --effort focused --discipline backend=deep --discipline ux=light`.
+
+## The existing Executor connection
+
+Use `discoverPrimitives({q})` for a short job, skill, pack or action. A pack ID such as `mw-lenses focused` returns one inert `preview`. For browsing, `packs`, `made well` and `operations` return paged results. Carry the exact revision and next offset. Skills use `readPrimitive` with the returned kind, ID and revision. The four quick picks remain available with `discoverPacks({})`. Keep private prompts, paths and source material out of member search.
+
+See the [complete index](WORKSHOP.md) for roles, effort, boundaries and coverage.
 
 ## Stewardship
 

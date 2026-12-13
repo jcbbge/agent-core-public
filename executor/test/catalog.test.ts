@@ -46,7 +46,7 @@ test('the offline catalog has one identity per kind and ID and names its pinned 
   assert.deepEqual([...new Set(items.map((x) => x.kind))].sort(), ['commands', 'mcp', 'skills', 'tools'])
   assert.equal(new Set(items.map((x) => x.kind + '/' + x.id)).size, items.length)
   assert.ok(items.every((x) => x.id && typeof x.description === 'string'))
-  if (revision.startsWith('47fb58a')) {
+  if (revision.startsWith('47fb58a') || revision.startsWith('d857266')) {
     assert.equal(items.length, 133)
     assert.equal(items.filter((x) => x.kind === 'skills').length, 95)
   }

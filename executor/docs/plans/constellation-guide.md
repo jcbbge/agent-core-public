@@ -8,7 +8,7 @@
 
 ## Grounding
 
-- `README.md:7–29` and `skills/constellation-studio/SKILL.md:6–27` describe explicit use. `docs/PROOF.md:17–61` distinguishes terminal, API and harness discovery from automatic behavior. `docs/ORIGIN.md:40–84` separates the nine primitives and runtime duties. `docs/ADOPTION.md:9–45` records observations and decisions.
+- `README.md:7–29` and `docs/AGENT-USE.md` describe explicit use. `docs/PROOF.md:17–61` distinguishes terminal, API and harness discovery from automatic behavior. `docs/ORIGIN.md:40–84` separates the nine primitives and runtime duties. `docs/ADOPTION.md:9–45` records observations and decisions.
 - M5 inspection covered the active Ghostty files, four skill paths, instruction symlinks, `~/.config/orch/shell.zsh:1–16`, `~/.config/orch/orch:12–15,122–123`, `~/.config/rex/init.lua:4–6,28–30` and `~/rexconfig/m5/rex/workload.lua:64–95`. The route on Hive was checked separately via targeted Rex windows. The identical installation occurrence answered on both machines.
 - `~/rexconfig/bin/cord:167–202,295–315` sends agent instructions. In `~/rivet-node` at `dcb70a3`, `src/work.ts:639–663` forwards child text. `src/work-unit/live.ts:219–223,423–431,496–506` composes the prompt and sets the child's instructions to its work order. Inspect the final child prompt before claiming inheritance.
 - Hive `~/rivet-agents` at `6f0ce31`, `src/agent-guide.ts:11–15,40–43`, `src/main.ts:173–211`, `src/unit-tools.ts:318–340,446`, `src/unit-sandbox.ts:1–7,27` and `src/scheduled-main.ts:36,73–90` distinguish the agent, its tools, its workspace and scheduled roles. `~/madewell/agents/REPORT.md:3,90–106` limits the separate pinned role path.
@@ -23,7 +23,7 @@
    - [ ] **Deferred by the operator at 20:19 UTC.** Leave the session and work unit open. Release, removal of the managed Hive session and a post-release comparison are intentionally outstanding. Do not contact VPS Rex.
 5. [X] Operator addition at 19:53 UTC. Recover the large-file, mapping and search library by name and location. Separate source, executable observation and current Executor coverage. Leave legacy configs untouched.
 6. [X] Operator clarification at 19:58 UTC. Document one natural start and end in either Ghostty or Rex. Keep commands in the agent reference. Describe observed support and proposed behavior separately.
-7. [X] Operator addition. Make `const` the preferred M5 command, keep existing `cstl` calls usable, and trace the Ghostty, Rivet and Rex paths in the guide. No relay or automatic policy changes.
+7. [X] Operator addition. Make `const` the preferred M5 command, retire the earlier alias after consolidation, and trace the Ghostty, Rivet and Rex paths in the guide. No relay or automatic policy changes.
 8. [X] Operator clarification. Restrict Studio Rex calls to the local M5 server. Explain the existing default in Rivet, preserve prior observations as dated evidence and leave all VPS settings untouched.
 
 The active operator conversation is Codex in Ghostty on M5. A managed Rex record on Hive is evidence for this task, never the identity of that conversation. The operator → Codex → independent test author edge is unchanged. See `~/rexconfig/skills/starting-m5-session/SKILL.md:7–22` and `ending-m5-session/SKILL.md:7–14`. Codex and Claude skill links on M5 both resolve there. Neither file is a terminal startup hook. The operator asks for feedback and documentation, with no live activation of an automatic handoff. The later instructions govern the local launcher and limit Studio’s Rex calls to M5. The local checklist records these changes while the original Rivet unit stays open.
@@ -37,7 +37,7 @@ Open `Field-Guide.html` directly with networking disabled. After the operator cl
 The operator explicitly added the local rename after the documentation order. No server rollout or shell customization is included. On M5 `const` and `constl` were absent in the current shell and a clean zsh. The original launcher was `bin/cstl:1–7`. `bin/install.ts:15–33,42–72` already checks ownership, refuses collisions and verifies installed links. Keep that contract for both command paths and preserve the four existing skill links, reference format and data directory.
 
 1. Have the independent test author adjust the isolated installer and guide checks for two executable names, refusal to overwrite a foreign `const`, a repeatable upgrade and removal, and command-free operator text. Run only the affected checks.
-2. Install one real launcher as `bin/const` with a compatibility link from `bin/cstl`. Update command examples in the CLI, live skill, map and current instructions. Preserve dated installation proof. Verify the upgrade adds only `~/.local/bin/const`, reruns without changes and reads the same saved occurrence through both names. Regenerate the private map.
+2. Install the one launcher from `bin/const`. Keep one set of shared instructions and verify the client links. Preserve dated installation evidence.
 3. Explain `src/work.ts:124`, `src/oracle.ts:40–45`, `src/releases.ts:48–52`, `~/rexconfig/bin/rexrc:75,118–130` and the observed Rex inspection windows. Distinguish reading a shared record, native RPC and terminal status from automatic adoption. Verify the illustrated route locally and record cleanup.
 
 ## M5-only Rex amendment
