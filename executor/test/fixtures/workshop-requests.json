@@ -1,0 +1,95 @@
+[
+  [
+    "We’re about to sign a yearlong warehouse lease based on holiday demand. What would have to be true for that bet to pay off, and how can we check this week?",
+    ["challenging-assumptions"]
+  ],
+  [
+    "Here’s the warehouse cutover plan. Who falls through the cracks if a return arrives at the old site a week later?",
+    ["detecting-blind-spots"]
+  ],
+  [
+    "The team wants a faster search bar because support can’t find past refunds. How do we tell if search speed is even the problem?",
+    ["reframing-problems"]
+  ],
+  [
+    "We’ve pitched six ways to help support find refunds and every one boils down to a better search box. Give me a genuinely different way this could work.",
+    ["nonconvergence", "exploring-possibilities"]
+  ],
+  ["Convert 2.5 hours to minutes.", []],
+  [
+    "Every time we hire more support reps the queue shrinks for a month, then grows past where it started. Why might that happen?",
+    ["thinking-systemically"]
+  ],
+  [
+    "The night shift lead looks idle in our ticket reports. If we dropped that role, what would stop working first, and what might take months to show up?",
+    ["ablation"]
+  ],
+  [
+    "The invoice date test goes red on CI about once a week and passes on rerun. Track down the cause and fix it.",
+    ["fix-flaky-tests"]
+  ],
+  [
+    "We’ve chased three duplicate invoices and still can’t tie a retry back to the original job. Add the event fields we’ll need to settle the next one.",
+    ["debugging-with-logs"]
+  ],
+  ["Alphabetize these three keys for me — region, account, invoice.", []],
+  [
+    "This patch was supposed to add a CSV button. Which parts can we drop and still deliver exactly what was requested?",
+    ["simplicity-reviewer"]
+  ],
+  [
+    "Across the entire importer package, find abstractions that only have one use and dependencies we could remove. Keep the review strictly about complexity.",
+    ["tenex-review"]
+  ],
+  [
+    "Turn this checkout spec into a diagram so a new engineer can see who calls whom and where the payment callback fits.",
+    ["eraser-diagrams"]
+  ],
+  [
+    "Make a replay from yesterday’s checkout traces so I can watch orders pile up between the queue and the payment worker.",
+    ["visualizing-system-telemetry"]
+  ],
+  ["How do you spell ‘occurred’ in the past tense?", []],
+  [
+    "Turn these quarterly numbers and notes into a widescreen board deck I can present offline from one HTML file.",
+    ["atelier"]
+  ],
+  [
+    "Make these studio photos and short interviews into a full-bleed lookbook readers can swipe through sideways in a browser.",
+    ["editorial-magazine"]
+  ],
+  [
+    "At $12 a month, can two of us afford to sell this scheduling app to independent salons once you factor in support and customer acquisition?",
+    ["evaluating-business-strategy"]
+  ],
+  [
+    "Salon owners love the scheduling demo but go straight back to paper after a week. What should we learn from them before building more?",
+    ["evaluating-product-ideas"]
+  ],
+  ["Rewrite ‘Your appointment has been cancelled’ in a warmer tone under 60 characters.", []],
+  [
+    "Here are the approved outcomes for account closure. Break them into independently checkable pieces of work and spell out where each one ends.",
+    ["madewell-shaping-candidates"]
+  ],
+  [
+    "These account closure tasks are already agreed. Which ones actually depend on another team, what do they need, and who owes each answer?",
+    ["madewell-routing"]
+  ],
+  [
+    "Design the public HTTP contract for creating and listing payouts so clients can retry safely and page through a changing history.",
+    ["designing-apis"]
+  ],
+  [
+    "Our payout command is fine for humans but automation keeps parsing the progress spinner. Design predictable output and exit codes for unattended callers.",
+    ["robot-mode-maker"]
+  ],
+  ["What’s the plural of ‘analysis’?", []],
+  [
+    "The cancellation surveys, sales calls and usage data tell three different stories. Where do they actually agree, and which conclusions only hold for one segment?",
+    ["synthesizing-insights"]
+  ],
+  [
+    "I’ve got hundreds of interview notes in Markdown. Set up a way to link customers, themes and decisions so I can trace each claim back to the original quote.",
+    ["knowledge-graph-system"]
+  ]
+]

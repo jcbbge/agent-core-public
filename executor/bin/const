@@ -1,0 +1,7 @@
+#!/bin/sh
+# GUI-launched Rex processes can have only the system paths. Keep this local to this command.
+set -eu
+PATH="$PATH:$HOME/.local/bin:/opt/homebrew/bin:$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS:/usr/bin:/bin"
+export PATH
+launcher=$(realpath "$0")
+exec node "$(dirname "$launcher")/../src/cli.ts" "$@"

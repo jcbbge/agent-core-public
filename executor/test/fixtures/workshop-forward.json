@@ -1,0 +1,88 @@
+[
+  [
+    "Explain how a heat pump works to a curious teenager in a few short illustrated sections. I’d like to reuse the drawings individually in class.",
+    ["illustrated-explainer"]
+  ],
+  [
+    "Design a print-ready poster for our midnight jazz show. I’m picturing a big cobalt moon, tiny musicians and lots of empty space.",
+    ["canvas-design"]
+  ],
+  [
+    "I want a page where visitors can grow a field of curling ink trails, adjust the turbulence and share a number that recreates their favorite pattern.",
+    ["algorithmic-art"]
+  ],
+  ["What’s 18% of 240?", []],
+  [
+    "The old parser lives in a 38,000-line file. Find where it handles escaped quotes and show me just enough surrounding code to understand that branch.",
+    ["navigating-big-files"]
+  ],
+  [
+    "Take a close look at how these two open-source editors handle undo. Which patterns would carry over to our collaborative whiteboard, and which depend on their architecture?",
+    ["repo-deep-dive-analysis", "synthesizing-insights"]
+  ],
+  [
+    "We built a pile of prompt retries and output repair code around last year’s model. What can come out now, and how will we know when the rest can go?",
+    ["buoyant"]
+  ],
+  ["Put the words ‘Blue River Books’ in lowercase.", []],
+  [
+    "If the city gives us access to live bus positions, which rider features become feasible immediately and which would still need more data or agreements?",
+    ["mapping-adjacent-possibilities"]
+  ],
+  [
+    "Read these three field studies on school attendance. Can we explain their conflicting results without assuming the same intervention works in every district?",
+    ["synthesizing-insights"]
+  ],
+  [
+    "People love our neighborhood tool library until they have to arrange a pickup. Dig into that last mile and find the one change that could make borrowing as easy as buying.",
+    ["find-the-unlock", "reframing-problems"]
+  ],
+  [
+    "Come up with a dozen ways to make the first five minutes of our music app better, then argue against each and give me the three worth trying.",
+    ["idea-wizard"]
+  ],
+  ["Give me a two-line birthday greeting for my uncle who loves sailing.", []],
+  [
+    "We’ve settled on moving image uploads to object storage. Write the implementation brief with boundaries, prerequisites, who proves each outcome and how we back out if it goes wrong.",
+    ["madewell-planning", "delegate"]
+  ],
+  [
+    "I’ve isolated the bug to the timezone conversion in the export worker. Write a self-contained assignment another coding agent can pick up tomorrow without reading this thread.",
+    ["delegate", "madewell-planning"]
+  ],
+  [
+    "Condense this migration thread twice, once so the next assistant can resume at the exact stopping point and once so the director can decide whether to extend the deadline.",
+    ["dense-summarization"]
+  ],
+  ["Translate ‘See you at the station’ into Italian.", []],
+  [
+    "Now that the prototype is finished, write a guide for the next maintainer that tells the story of how it fits together and why we abandoned the first design.",
+    ["project-documentation"]
+  ],
+  [
+    "We’re taking our web app from a staging box to a public launch. Lay out how to serve the assets, handle old browser tabs and roll out database changes without downtime.",
+    ["shipping-web-apps"]
+  ],
+  [
+    "Can you check how hive is holding up, figure out what needs attention on the server and leave its maintenance notes current?",
+    ["vps-oracle"]
+  ],
+  ["Turn this list of names into a comma-separated line, preserving the order.", []],
+  [
+    "Should our offline field app sync whole documents or individual edits? We have two engineers, unreliable connections and occasional simultaneous changes. Recommend one and tell me what evidence would change your mind.",
+    ["think-critically"]
+  ],
+  [
+    "We’ve ended up with a scheduler, a lock service and a reconciliation job just to ensure each report goes out once. Can we keep that guarantee with fewer moving parts?",
+    ["right-side-of-the-curve", "think-critically"]
+  ],
+  [
+    "Before we commit to a custom charting engine, compare what that choice would mean for the people reading charts, the engineers maintaining them and the agents editing dashboards.",
+    ["madewell-applying-lenses", "think-critically"]
+  ],
+  ["How many tablespoons are in a quarter of a US cup?", []],
+  [
+    "We spent half this session correcting the same mistaken assumption about our release branches. Look back at how it happened and make a lasting change so the next session avoids it.",
+    ["retro"]
+  ]
+]

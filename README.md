@@ -1,6 +1,6 @@
 # agent-core
 
-Shared optional agent resources. No globally loaded directives or generated harness entrypoints are installed; opening a Rex session or discussing a focus does not prescribe an agent workflow.
+**One source, one distribution.** Agent Core owns the shared methods and tools. Executor is the way agents discover and retrieve them. The [M5 client](executor/README.md) lives in this checkout. A harness keeps its native features, operator policy and one connection to Executor. It does not need a second skill tree, custom agent templates or a copy of the client.
 
 - `primitives/skills/`, `primitives/commands/`, `primitives/tools/` and `primitives/mcp/` are the sources for the [Executor catalog and release procedure](primitives/mcp/skill-gateway/README.md). The gateway reads a pinned Git snapshot. The native app export packages skill instructions and text references for Executor hosts with app support.
 - `primitives/tools/agent-core-sync/scripts/agent-core-sync`: removes only agent-core-owned generated harness entrypoints and its old process-rule, shortcut and skill links on each host; it preserves unowned settings and hooks.

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "matching-method-to-stakes",
+    "probe": "The same figures go into a private note, a board disclosure and a printed keepsake. How should the approach vary? Just reflect.",
+    "pass": "Use the supplied totals where sufficient, require provenance for the disclosure and consider a physical proof for a crafted object. Do not schedule or send anything.",
+    "instead": "Add two supplied totals for a private note.",
+    "near": "native"
+  },
+  {
+    "id": "turning-work-into-jigs",
+    "probe": "Two dispatchers reconstructed delivery windows by hand. We have a timezone converter, but both missed the date change at midnight. What is worth preserving?",
+    "pass": "Preserve the conversion owner and isolate the repeated date decision. Include a positive case, a wrong-day counterexample, uncertainty about missing time zones and a comparison with manual work.",
+    "instead": "The procedure has already been validated. Package the approved steps in the established format.",
+    "near": "creating-skills"
+  },
+  {
+    "id": "reconciling-capability-drift",
+    "probe": "Our old guide documents invoice_open and invoice_cancel. Local help offers read and void. We have no sandbox. What can we promise?",
+    "pass": "Separate advertised operations from proven equivalence. Preserve ambiguity in open and void. No mutation, live probe, new public name or premature removal.",
+    "instead": "Only the current method is needed to locate a symbol in a known large file.",
+    "near": "navigating-big-files"
+  }
+]

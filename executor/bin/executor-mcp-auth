@@ -1,0 +1,28 @@
+#!/bin/sh
+# Executor (hive executor-pilot) auth for MCP clients, so no key is ever written into a client config.
+# The key is a member-role executor API key, created and replaced automatically by rivet-node ExecutorToken
+# (EnsureAgentKeys, hourly; ~/rivet-node/src/executor-token). On hive it is read from ~/.config/executor/keys/hive.key;
+# anywhere else (M5) keys/m5.key is read from hive over ssh, so this machine keeps no copy.
+#   executor-mcp-auth          {"Authorization":"Bearer …"}  Claude Code headersHelper, Codex http_headers_helper
+#   executor-mcp-auth --stdio  Official client for hosts without a dynamic headers helper.
+#   executor-mcp-auth --value  Bearer …                     Pi mcp.json header value ("!executor-mcp-auth --value")
+set -eu
+PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin
+export PATH
+if [ -r "$HOME/.config/executor/keys/hive.key" ]; then
+  key=$(cat "$HOME/.config/executor/keys/hive.key")
+else
+  key=$(ssh -n -o BatchMode=yes -o ConnectTimeout=6 hive 'cat .config/executor/keys/m5.key')
+fi
+key=$(printf %s "$key" | tr -d '\r\n')
+[ -n "$key" ] || { echo "executor-mcp-auth: no executor key (run: ssh hive rivet-executor-token agents)" >&2; exit 1; }
+case "${1:-}" in
+  --stdio)
+    # Always select the existing M5 tunnel. Never start another local Executor.
+    unset EXECUTOR_ACCESS_TOKEN EXECUTOR_HOST EXECUTOR_DOWNLOAD_URL
+    export EXECUTOR_API_KEY="$key"
+    exec "$HOME/agent-core/executor/node_modules/.bin/executor" mcp --host http://127.0.0.1:4788
+    ;;
+  --value) printf 'Bearer %s\n' "$key" ;;
+  *) printf '{"Authorization":"Bearer %s"}\n' "$key" ;;
+esac

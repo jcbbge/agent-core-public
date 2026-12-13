@@ -1,0 +1,44 @@
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta name="color-scheme" content="dark">
+<title>Constellation · Build plan</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header class="mast wrap">
+  <h1><svg class="emblem" width="38" height="38" viewBox="0 0 44 44" aria-hidden="true"><g stroke="currentColor" fill="none"><circle cx="22" cy="22" r="15" opacity=".65"/><path d="m10 10 24 24m0-24L10 34" opacity=".85"/></g><path d="M22 0 Q23 20 26 20 L44 22 Q25 23 24 26 L22 44 Q21 24 18 24 L0 22 Q19 21 20 18Z" fill="currentColor"/></svg>Constellation</h1>
+  <nav aria-label="Workspace">
+    <button data-view="plan" aria-pressed="true">Build plan</button>
+    <button data-view="transfer" aria-pressed="false">Carryover</button>
+    <button data-view="effort" aria-pressed="false">Effort</button>
+    <button data-view="guide" aria-pressed="false">Field guide</button>
+  </nav>
+  <div class="time"><span class="overline">Local snapshot</span><time id="generated"></time></div>
+</header>
+<section class="night" aria-label="Program phases">
+  <canvas aria-hidden="true" id="sky"></canvas>
+  <div class="skywrap wrap">
+    <svg id="paths" aria-hidden="true"></svg>
+    <div id="stars"></div>
+  </div>
+</section>
+<main class="wrap">
+  <noscript>Use const plan in a terminal to read the full program without JavaScript.</noscript>
+  <section id="plan" aria-label="Build plan">
+    <div class="intro" id="intro"></div>
+    <details id="workflow" hidden></details>
+    <div class="split"><div id="steps"></div><article id="detail" aria-live="polite"></article></div>
+  </section>
+  <section id="transfer" aria-label="Carryover" hidden></section>
+  <section id="effort" aria-label="Effort" hidden></section>
+  <section id="guide" aria-label="Field guide" hidden></section>
+</main>
+<footer class="wrap"><div id="timing"></div><div id="observation"></div><div id="refresh"></div></footer>
+<p id="announcement" role="status"></p>
+<script type="application/json" id="data">@@DATA@@</script>
+<script type="module">@@CLIENT@@</script>
+</body>
+</html>

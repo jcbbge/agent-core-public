@@ -1,0 +1,1537 @@
+{
+  "revision": "47fb58a64719949567f76ad25d44e7c6aa6ee982",
+  "records": [
+    {
+      "id": "ablation",
+      "declared": "ablation",
+      "bytes": 5638,
+      "lines": 68,
+      "totalBytes": 6852,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "aesthetic-interface-protocol",
+      "declared": "aesthetic-interface-protocol",
+      "bytes": 2194,
+      "lines": 48,
+      "totalBytes": 2194,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "algorithmic-art",
+      "declared": "algorithmic-art",
+      "bytes": 19779,
+      "lines": 405,
+      "totalBytes": 59806,
+      "files": 4,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "paged",
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "ambitious-collaboration",
+      "declared": "ambitious-collaboration",
+      "bytes": 4395,
+      "lines": 48,
+      "totalBytes": 7265,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "atelier",
+      "declared": "atelier",
+      "bytes": 12801,
+      "lines": 296,
+      "totalBytes": 76272,
+      "files": 10,
+      "references": 5,
+      "scripts": 3,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "bang-motion",
+      "declared": "bang-motion",
+      "bytes": 39343,
+      "lines": 551,
+      "totalBytes": 2342516,
+      "files": 46,
+      "references": 8,
+      "scripts": 9,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "paged",
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "big-brained-optimizer",
+      "declared": "big-brained-optimizer",
+      "bytes": 2166,
+      "lines": 35,
+      "totalBytes": 2166,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "brainstorm",
+      "declared": "brainstorm",
+      "bytes": 5421,
+      "lines": 59,
+      "totalBytes": 25224,
+      "files": 5,
+      "references": 3,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "building-with-solidjs",
+      "declared": "building-with-solidjs",
+      "bytes": 16262,
+      "lines": 636,
+      "totalBytes": 16262,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "building-with-solidstart",
+      "declared": "building-with-solidstart",
+      "bytes": 14179,
+      "lines": 640,
+      "totalBytes": 93280,
+      "files": 8,
+      "references": 7,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "buoyant",
+      "declared": "buoyant",
+      "bytes": 4110,
+      "lines": 44,
+      "totalBytes": 5349,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "canvas-design",
+      "declared": "canvas-design",
+      "bytes": 11950,
+      "lines": 130,
+      "totalBytes": 5556538,
+      "files": 83,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "challenging-assumptions",
+      "declared": "challenging-assumptions",
+      "bytes": 4275,
+      "lines": 48,
+      "totalBytes": 46962,
+      "files": 5,
+      "references": 2,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "claude-drawing",
+      "declared": "claude绘图",
+      "bytes": 740752,
+      "lines": 3098,
+      "totalBytes": 9525407,
+      "files": 270,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "name",
+        "pack-size",
+        "paged",
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "cognitive-approaches",
+      "declared": "cognitive-approaches",
+      "bytes": 3766,
+      "lines": 38,
+      "totalBytes": 4773,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "creating-skills",
+      "declared": "creating-skills",
+      "bytes": 18171,
+      "lines": 357,
+      "totalBytes": 50308,
+      "files": 7,
+      "references": 2,
+      "scripts": 3,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "paged",
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "creative-systems-thinking",
+      "declared": "creative-systems-thinking",
+      "bytes": 4267,
+      "lines": 51,
+      "totalBytes": 5490,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "criticality",
+      "declared": "criticality",
+      "bytes": 4438,
+      "lines": 47,
+      "totalBytes": 5894,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "debugging",
+      "declared": "debugging",
+      "bytes": 5010,
+      "lines": 69,
+      "totalBytes": 5010,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "debugging-with-logs",
+      "declared": "debugging-with-logs",
+      "bytes": 4596,
+      "lines": 76,
+      "totalBytes": 4596,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "delegate",
+      "declared": "delegate",
+      "bytes": 6450,
+      "lines": 187,
+      "totalBytes": 6450,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "dense-summarization",
+      "declared": "dense-summarization",
+      "bytes": 7821,
+      "lines": 158,
+      "totalBytes": 7821,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "design-intelligence",
+      "declared": "design-intelligence",
+      "bytes": 1062,
+      "lines": 29,
+      "totalBytes": 1062,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "designing-apis",
+      "declared": "designing-apis",
+      "bytes": 9734,
+      "lines": 353,
+      "totalBytes": 50500,
+      "files": 5,
+      "references": 4,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "detecting-blind-spots",
+      "declared": "detecting-blind-spots",
+      "bytes": 4192,
+      "lines": 56,
+      "totalBytes": 61015,
+      "files": 5,
+      "references": 3,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "dev-browser",
+      "declared": "dev-browser",
+      "bytes": 11862,
+      "lines": 237,
+      "totalBytes": 11862,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "editorial-magazine",
+      "declared": "editorial-magazine",
+      "bytes": 6082,
+      "lines": 153,
+      "totalBytes": 6082,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "emil-design-eng",
+      "declared": "emil-design-eng",
+      "bytes": 27929,
+      "lines": 667,
+      "totalBytes": 27929,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "paged",
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "enforcer",
+      "declared": "enforcer",
+      "bytes": 15707,
+      "lines": 459,
+      "totalBytes": 15707,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "eraser-diagrams",
+      "declared": "eraser-diagrams",
+      "bytes": 14157,
+      "lines": 393,
+      "totalBytes": 14157,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "evaluating-business-strategy",
+      "declared": "evaluating-business-strategy",
+      "bytes": 13409,
+      "lines": 325,
+      "totalBytes": 86356,
+      "files": 4,
+      "references": 3,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "evaluating-product-ideas",
+      "declared": "evaluating-product-ideas",
+      "bytes": 10389,
+      "lines": 283,
+      "totalBytes": 59414,
+      "files": 5,
+      "references": 3,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "exploring-possibilities",
+      "declared": "exploring-possibilities",
+      "bytes": 4896,
+      "lines": 55,
+      "totalBytes": 38281,
+      "files": 4,
+      "references": 2,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "find-the-unlock",
+      "declared": "find-the-unlock",
+      "bytes": 4058,
+      "lines": 57,
+      "totalBytes": 7606,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "fix-flaky-tests",
+      "declared": "fix-flaky-tests",
+      "bytes": 8351,
+      "lines": 153,
+      "totalBytes": 11701,
+      "files": 2,
+      "references": 1,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "fresh-eyes-review",
+      "declared": "fresh-eyes-review",
+      "bytes": 1215,
+      "lines": 31,
+      "totalBytes": 1215,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "idea-wizard",
+      "declared": "idea-wizard",
+      "bytes": 4253,
+      "lines": 51,
+      "totalBytes": 5451,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "illustrated-explainer",
+      "declared": "illustrated-explainer",
+      "bytes": 6924,
+      "lines": 72,
+      "totalBytes": 44234,
+      "files": 7,
+      "references": 1,
+      "scripts": 2,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "knowledge-graph-system",
+      "declared": "knowledge-graph-system",
+      "bytes": 2133,
+      "lines": 62,
+      "totalBytes": 2133,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "learning-opportunities",
+      "declared": "learning-opportunities",
+      "bytes": 2901,
+      "lines": 80,
+      "totalBytes": 2901,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "luck",
+      "declared": "luck",
+      "bytes": 6351,
+      "lines": 68,
+      "totalBytes": 7854,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "madewell-applying-lenses",
+      "declared": "madewell-applying-lenses",
+      "bytes": 5223,
+      "lines": 44,
+      "totalBytes": 7720,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "madewell-classifying",
+      "declared": "madewell-classifying",
+      "bytes": 5085,
+      "lines": 38,
+      "totalBytes": 7199,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "madewell-confirming",
+      "declared": "madewell-confirming",
+      "bytes": 5682,
+      "lines": 40,
+      "totalBytes": 8096,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "madewell-declaring-intent",
+      "declared": "madewell-declaring-intent",
+      "bytes": 4588,
+      "lines": 39,
+      "totalBytes": 6386,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "madewell-delivering",
+      "declared": "madewell-delivering",
+      "bytes": 6260,
+      "lines": 43,
+      "totalBytes": 8544,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "madewell-discovering",
+      "declared": "madewell-discovering",
+      "bytes": 5906,
+      "lines": 44,
+      "totalBytes": 8242,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "madewell-ideating",
+      "declared": "madewell-ideating",
+      "bytes": 5313,
+      "lines": 38,
+      "totalBytes": 7190,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "madewell-implementing",
+      "declared": "madewell-implementing",
+      "bytes": 6113,
+      "lines": 41,
+      "totalBytes": 8390,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "madewell-landing",
+      "declared": "madewell-landing",
+      "bytes": 6233,
+      "lines": 39,
+      "totalBytes": 15944,
+      "files": 3,
+      "references": 1,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "madewell-looking-first",
+      "declared": "madewell-looking-first",
+      "bytes": 4631,
+      "lines": 39,
+      "totalBytes": 6541,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "madewell-planning",
+      "declared": "madewell-planning",
+      "bytes": 6468,
+      "lines": 46,
+      "totalBytes": 8837,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "madewell-routing",
+      "declared": "madewell-routing",
+      "bytes": 5540,
+      "lines": 40,
+      "totalBytes": 7557,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "madewell-shaping-candidates",
+      "declared": "madewell-shaping-candidates",
+      "bytes": 5443,
+      "lines": 39,
+      "totalBytes": 7654,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "madewell-verifying",
+      "declared": "madewell-verifying",
+      "bytes": 6590,
+      "lines": 39,
+      "totalBytes": 9046,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "madewell-working",
+      "declared": "madewell-working",
+      "bytes": 6816,
+      "lines": 52,
+      "totalBytes": 26009,
+      "files": 6,
+      "references": 4,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "make-interfaces-feel-better",
+      "declared": "make-interfaces-feel-better",
+      "bytes": 7891,
+      "lines": 148,
+      "totalBytes": 32950,
+      "files": 5,
+      "references": 4,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "mapping-adjacent-possibilities",
+      "declared": "mapping-adjacent-possibilities",
+      "bytes": 4489,
+      "lines": 54,
+      "totalBytes": 53724,
+      "files": 4,
+      "references": 2,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "meta-agent-template",
+      "declared": "meta-agent-template",
+      "bytes": 1463,
+      "lines": 65,
+      "totalBytes": 1463,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "micro-animation-director",
+      "declared": "micro-animation-director",
+      "bytes": 10579,
+      "lines": 281,
+      "totalBytes": 10579,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [
+        "../emil-design-eng/SKILL.md"
+      ],
+      "signals": [
+        "sibling",
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "navigating-big-files",
+      "declared": "navigating-big-files",
+      "bytes": 7791,
+      "lines": 154,
+      "totalBytes": 7791,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "non-technical-async",
+      "declared": "non-technical-async",
+      "bytes": 1621,
+      "lines": 48,
+      "totalBytes": 1621,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "nonconvergence",
+      "declared": "nonconvergence",
+      "bytes": 6062,
+      "lines": 68,
+      "totalBytes": 10857,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "operator-mac",
+      "declared": "operator-mac",
+      "bytes": 5595,
+      "lines": 97,
+      "totalBytes": 9259,
+      "files": 4,
+      "references": 0,
+      "scripts": 3,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "polaroid",
+      "declared": "polaroid",
+      "bytes": 7835,
+      "lines": 142,
+      "totalBytes": 7835,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "prd",
+      "declared": "prd",
+      "bytes": 2991,
+      "lines": 65,
+      "totalBytes": 2991,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "project-documentation",
+      "declared": "project-documentation",
+      "bytes": 1639,
+      "lines": 70,
+      "totalBytes": 1639,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "refactor",
+      "declared": "refactor",
+      "bytes": 16842,
+      "lines": 645,
+      "totalBytes": 16842,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "paged",
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "reframing-problems",
+      "declared": "reframing-problems",
+      "bytes": 4015,
+      "lines": 49,
+      "totalBytes": 41269,
+      "files": 4,
+      "references": 2,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "repo-deep-dive-analysis",
+      "declared": "repo-deep-dive-analysis",
+      "bytes": 1529,
+      "lines": 63,
+      "totalBytes": 1529,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "retro",
+      "declared": "retro",
+      "bytes": 2692,
+      "lines": 45,
+      "totalBytes": 2692,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "rex",
+      "declared": "rex",
+      "bytes": 1137,
+      "lines": 14,
+      "totalBytes": 1137,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "right-side-of-the-curve",
+      "declared": "right-side-of-the-curve",
+      "bytes": 4574,
+      "lines": 36,
+      "totalBytes": 9301,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "robot-mode-maker",
+      "declared": "robot-mode-maker",
+      "bytes": 1394,
+      "lines": 51,
+      "totalBytes": 1394,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "secure-build",
+      "declared": "secure-build",
+      "bytes": 4242,
+      "lines": 57,
+      "totalBytes": 28098,
+      "files": 7,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "security-audit",
+      "declared": "security-audit",
+      "bytes": 6142,
+      "lines": 105,
+      "totalBytes": 6142,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "shipping-web-apps",
+      "declared": "shipping-web-apps",
+      "bytes": 9830,
+      "lines": 146,
+      "totalBytes": 9830,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "simplicity-reviewer",
+      "declared": "simplicity-reviewer",
+      "bytes": 3814,
+      "lines": 41,
+      "totalBytes": 10068,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "skill-review",
+      "declared": "skill-review",
+      "bytes": 8506,
+      "lines": 133,
+      "totalBytes": 134222,
+      "files": 9,
+      "references": 8,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "stanley",
+      "declared": "stanley",
+      "bytes": 2586,
+      "lines": 54,
+      "totalBytes": 2586,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "step-workflow",
+      "declared": "step-workflow",
+      "bytes": 1434,
+      "lines": 62,
+      "totalBytes": 1434,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "synthesizing-insights",
+      "declared": "synthesizing-insights",
+      "bytes": 4329,
+      "lines": 48,
+      "totalBytes": 50775,
+      "files": 5,
+      "references": 3,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "tenex",
+      "declared": "tenex",
+      "bytes": 4725,
+      "lines": 123,
+      "totalBytes": 4725,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "tenex-debt",
+      "declared": "tenex-debt",
+      "bytes": 2429,
+      "lines": 80,
+      "totalBytes": 2429,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "tenex-review",
+      "declared": "tenex-review",
+      "bytes": 3560,
+      "lines": 89,
+      "totalBytes": 3560,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "thermo-nuclear-code-quality-review",
+      "declared": "thermo-nuclear-code-quality-review",
+      "bytes": 12465,
+      "lines": 191,
+      "totalBytes": 12465,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "think-critically",
+      "declared": "think-critically",
+      "bytes": 3820,
+      "lines": 44,
+      "totalBytes": 5081,
+      "files": 2,
+      "references": 0,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "thinking-systemically",
+      "declared": "thinking-systemically",
+      "bytes": 4517,
+      "lines": 54,
+      "totalBytes": 51742,
+      "files": 6,
+      "references": 2,
+      "scripts": 0,
+      "checks": [
+        "evals/evals.json"
+      ],
+      "unresolved": [],
+      "siblings": [],
+      "signals": []
+    },
+    {
+      "id": "tldraw-offline",
+      "declared": "tldraw-offline",
+      "bytes": 18954,
+      "lines": 213,
+      "totalBytes": 18954,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "paged",
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "verify-then-write",
+      "declared": "verify-then-write",
+      "bytes": 3457,
+      "lines": 65,
+      "totalBytes": 3457,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "video-transcribe",
+      "declared": "video-transcribe",
+      "bytes": 2635,
+      "lines": 70,
+      "totalBytes": 2635,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "visualizing-system-telemetry",
+      "declared": "visualizing-system-telemetry",
+      "bytes": 5457,
+      "lines": 31,
+      "totalBytes": 35592,
+      "files": 8,
+      "references": 1,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "vox-explainer",
+      "declared": "vox-explainer",
+      "bytes": 10693,
+      "lines": 156,
+      "totalBytes": 30867,
+      "files": 7,
+      "references": 3,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "vps-oracle",
+      "declared": "vps-oracle",
+      "bytes": 8501,
+      "lines": 108,
+      "totalBytes": 8501,
+      "files": 1,
+      "references": 0,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    },
+    {
+      "id": "watercolor-string-diagrams",
+      "declared": "watercolor-string-diagrams",
+      "bytes": 7613,
+      "lines": 64,
+      "totalBytes": 10091,
+      "files": 2,
+      "references": 1,
+      "scripts": 0,
+      "checks": [],
+      "unresolved": [],
+      "siblings": [],
+      "signals": [
+        "no-test-file"
+      ]
+    }
+  ]
+}

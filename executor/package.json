@@ -1,0 +1,21 @@
+{
+  "name": "constellation-studio",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "description": "Local work evidence, capability selection and program map for the first Constellation installation",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "effect": "4.0.7",
+    "executor": "2.0.0-beta.79",
+    "typescript": "5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "prettier": "3.6.2",
+    "puppeteer-core": "24.40.0"
+  }
+}
