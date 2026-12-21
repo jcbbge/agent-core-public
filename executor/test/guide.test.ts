@@ -2,9 +2,10 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { test } from 'node:test'
 import { readGuide } from '../src/guide.ts'
+import catalog from '../data/catalog.json' with { type: 'json' }
 
-// Embedded bytes from the pinned Agent Core tree. No checkout, MCP client or member credential at runtime.
-const revision = '47fb58a64719949567f76ad25d44e7c6aa6ee982'
+// Embedded bytes are still checked against the catalog's pinned source hash.
+const { revision } = catalog
 const ref = 'mcp/circadian'
 const text =
   '---\nname: circadian\ndescription: "Cross-session memory: recall at session start, store what a future session could not re-derive."\n---\n\n# MCP — circadian\n\nCross-session memory. Recall at session start, store what a future session could not re-derive\n(the directive\'s "Memory" section). Tools: `memory_view`, `memory_recall`, `memory_search`,\n`memory_read`, `memory_expand`, `memory_history`, `memory_status`, `memory_request_change`.\n\n| | |\n|---|---|\n| Transport | stdio |\n| Command | `bun <circadian>/src/serve.ts` |\n| Env | `CIRCADIAN_HOME` — the circadian checkout |\n'
