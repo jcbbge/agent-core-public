@@ -1,5 +1,5 @@
 {
-  "revision": "47fb58a64719949567f76ad25d44e7c6aa6ee982",
+  "revision": "5871212c9fa8b6534cce0dafc828fca8f849558d",
   "items": [
     {
       "id": "ablation",
@@ -113,25 +113,15 @@
     {
       "id": "brainstorm",
       "family": "Framing and ideas",
-      "title": "Give a rough idea shape",
-      "when": "Explore a fragment, sketch or unfinished thought and return the next useful distinction.",
-      "terms": "raw material seed half formed loose thoughts talk through shape this idea open question tease out",
-      "near": "madewell-discovering",
-      "instead": "The brief already authorizes discovery and needs scoped candidates.",
-      "refinement": "When a sketch changes, say what changed in the idea and what is still open. Stop before creating a backlog, assigning work or scheduling checks unless the brief goes further.",
-      "probe": "I keep drawing the same two screens. Help me think this through without making a plan.",
-      "pass": "Preserve both screens as tentative, find one useful distinction and leave the work queue untouched.",
-      "cues": [
-        "think this through",
-        "thinking out loud",
-        "still a sketch",
-        "raw idea",
-        "talk through",
-        "no plan yet",
-        "no task list",
-        "help me shape",
-        "give it shape"
-      ]
+      "title": "Resume a legacy Brainstorm session",
+      "when": "An older session or caller explicitly names the brainstorm workflow skill.",
+      "terms": "brainstorm compatibility legacy retained pin old session",
+      "near": "explore",
+      "instead": "Starting a new conversation around a curiosity, observation or idea.",
+      "refinement": "Honor a saved skill pin. Use Explore as the current workflow and brainstorm(thread) as one optional move.",
+      "probe": "Load the brainstorm skill ID recorded in this older session.",
+      "pass": "Resolve the exact existing ID and recorded pin. For current guidance identify Explore without activating a workflow.",
+      "cues": ["legacy brainstorm", "old brainstorm session"]
     },
     {
       "id": "building-with-solidjs",
@@ -515,6 +505,35 @@
       ]
     },
     {
+      "id": "explore",
+      "family": "Framing and ideas",
+      "title": "Follow a curiosity",
+      "when": "A curiosity, loose reference, observation, unfinished idea or unresolved question invites conversation.",
+      "terms": "curiosity open question observation loose reference raw material half formed sketch talk through possibility connection think together raw material seed half formed loose thoughts talk through shape this idea open question tease out",
+      "near": "madewell-discovering",
+      "instead": "An actual request is already clear and the next contribution is shaping it into candidate work.",
+      "refinement": "Either person can contribute. Choose any conversational move or none. Keep the original thread and send only actual authorized requests to Discovery.",
+      "probe": "A map I found leaves the distances off. I wonder how that changes the walk.",
+      "pass": "Follow the observation or directly answer what can be grounded. Leave the queue alone unless an actual request is authorized.",
+      "cues": [
+        "i wonder",
+        "thinking out loud",
+        "what catches your attention",
+        "still a sketch",
+        "think this through",
+        "raw idea",
+        "talk through",
+        "no plan yet",
+        "no task list",
+        "help me shape",
+        "give it shape",
+        "loose reference",
+        "just curious",
+        "curious about",
+        "i noticed"
+      ]
+    },
+    {
       "id": "exploring-possibilities",
       "family": "Framing and ideas",
       "title": "Open different paths",
@@ -750,7 +769,7 @@
       "title": "Turn authorized intent into candidate work",
       "when": "Reconcile a discovery brief with existing evidence and possible outcomes while keeping promotion separate.",
       "terms": "discovery candidate todo to-do scope gather requirements reconcile goals work units",
-      "near": "brainstorm",
+      "near": "explore",
       "instead": "The brief asks only for an idea, question or sketch.",
       "refinement": "Use the exact brief to determine whether candidate work is wanted. Carry rejected alternatives as history without quietly returning them to scope.",
       "probe": "For discovery only, separate the goals in this intake and tell me what would have to be decided.",
@@ -762,7 +781,7 @@
       "title": "Choose an approach for one task",
       "when": "Select a grounded way to satisfy a specific accepted task while preserving prior decisions.",
       "terms": "ideation implementation approach selected task how to fulfill success criteria task design",
-      "near": "brainstorm",
+      "near": "explore",
       "instead": "There is no selected task and the idea itself is still taking shape.",
       "refinement": "Compare credible approaches against one explicit failure case. Preserve decisions owned by the parent instead of reopening the surrounding product.",
       "probe": "Improve clarity on a refund page without changing policy. Which approach fits?",
@@ -1046,7 +1065,7 @@
       "title": "Write requirements someone can act on",
       "when": "Turn an approved product direction into a scoped requirements document for a downstream team.",
       "terms": "product requirements document specification PRD acceptance criteria non goals feature spec",
-      "near": "brainstorm",
+      "near": "explore",
       "instead": "The person is still exploring and has not requested a specification.",
       "refinement": "Separate agreed behavior from open choices. Trace each acceptance example to a requested outcome. Keep implementation work undispatched.",
       "probe": "Write a short spec for invoice previews. Sending email is explicitly excluded.",
