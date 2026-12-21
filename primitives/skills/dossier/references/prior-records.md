@@ -1,6 +1,8 @@
 # Prior records: finding what the repository already knows
 
-Run this before mapping any input. The aim is to find decisions, owed work and earlier attempts that change the ask. A dossier that skips this reports "surprises" the repository had already recorded.
+Run this before mapping any input. The aim is to find decisions, owed work and earlier attempts that bear on the ask. A dossier that skips this reports "surprises" the repository had already recorded.
+
+**Records are history, not authority.** They show what was planned and the reasoning at the time. None of them decides this work: the requester can pivot, rebuild or change course. Search exhaustively, record the reasoning, then say what this work proposes. Never treat a record as a blocker.
 
 ## Search terms
 
@@ -34,17 +36,18 @@ For each relevant record, capture:
 
 - **Path** and **id**.
 - **Status:** proposed, accepted, in progress, shipped, reverted, superseded, retired, or owed. Verify status against the code and history; a card's own status can be stale.
-- **What it decided** (quote the line that matters) and **what it still owes**.
-- **Effect on this work:** confirms, narrows, conflicts, already owns part of it, or irrelevant after reading (list it anyway if a reader would wonder).
+- **What it decided and when** (quote the line that matters), and **what it still owes**.
+- **Reasoning then:** the evidence or constraint the decision rested on.
+- **What this work proposes now:** follow it, adjust it, or pivot from it, and why.
 
 ## Output
 
 1. The commands you ran, so a later agent can rerun them.
 2. The **Prior records** table:
 
-| Path | Id | Status | What it decided or owes | Effect on this work |
-| --- | --- | --- | --- | --- |
+| Path | Id | Status | What it decided, when | Reasoning then | What this work proposes now |
+| --- | --- | --- | --- | --- | --- |
 
-3. A dependency task (checklist 7) for every conflict and every owed piece this work needs.
+3. A dependency task (checklist 7) only where this work needs something built or changed. A record that merely disagrees is a proposal for the requester, not a task.
 
 If a search returns nothing, record "searched <command>, no hits". Absence you searched for is a finding; absence you did not search for is a gap.

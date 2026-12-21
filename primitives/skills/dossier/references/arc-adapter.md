@@ -1,8 +1,18 @@
 # Arc adapter
 
-Use this when the application repository is Arc (`~/infinity/arc` or any checkout of it). It supplies Arc's exact locations and rules for the generic steps in SKILL.md. Read Arc's own `AGENTS.md` first; it governs. Where this file and `AGENTS.md` differ, `AGENTS.md` wins; say so in the dossier.
+Use this when the application repository is Arc (any checkout of it). It supplies Arc's exact locations and rules for the generic steps in SKILL.md. Read Arc's own `AGENTS.md` first; it governs. Where this file and `AGENTS.md` differ, `AGENTS.md` wins; say so in the dossier.
 
-Contents: Read first · Prior records locations · Code grounding in Arc · Data changes · UI work · Plan format · Plan and delivery rules to carry into Steps · Do not touch
+Contents: Standing rulings · Read first · Prior records locations · Code grounding in Arc · Data changes · UI work · Plan format · Plan and delivery rules to carry into Steps · Do not touch
+
+## Standing rulings
+
+The operator's standing rulings for Arc dossiers live in the Arc repository, at `docs/developer/dossier-rulings.md`. They include:
+- the system of record for each kind of data;
+- which output the Build is the source of truth for;
+- how account numbers are mapped;
+- what counts as an unknown.
+
+Read that file before anything else, and quote the rulings that apply in the dossier. Where it is missing, say so and ask the requester for the rulings.
 
 ## Read first
 

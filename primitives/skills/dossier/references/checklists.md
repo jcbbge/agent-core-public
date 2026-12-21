@@ -24,13 +24,13 @@ Do this before mapping a single field. Full discovery steps are in prior-records
 - [ ] Run every search in prior-records.md with terms for the subject: its names, synonyms, the old names, the table and route names, the customer-facing words.
 - [ ] Read each hit far enough to know what it decided, what it still owes, and its status (proposed, accepted, in progress, shipped, reverted, retired).
 - [ ] Check history for work already landed or reverted.
-- [ ] For each record, write how it changes this work: it confirms it, narrows it, conflicts with it, or already owns part of it.
-- [ ] Every conflict or owed piece becomes a dependency task (checklist 7).
+- [ ] For each record, write the reasoning it rested on and what this work proposes now: follow, adjust or pivot. Records are history, not authority; none is a blocker.
+- [ ] An owed piece this work needs built becomes a dependency task (checklist 7). A record that only disagrees is a proposal for the requester.
 
 Evidence: the commands run, and a table:
 
-| Path | Id | Status | What it decided or owes | Effect on this work |
-| --- | --- | --- | --- | --- |
+| Path | Id | Status | What it decided, when | Reasoning then | What this work proposes now |
+| --- | --- | --- | --- | --- | --- |
 
 ## 3. Code grounding
 
@@ -111,16 +111,25 @@ Evidence:
 Collect every discrepancy as you go; do not wait until the end. Then turn each into a task.
 
 - [ ] Sweep your findings from checklists 2 to 6: MISSING inputs, conflicts with a decision, half-built features, missing integrations, version limits, fields with two meanings, docs that disagree with code, mock behaviour the system cannot do.
-- [ ] For each, write the card in the dossier's **Dependencies (must land first)** section: Making, Not making, Done when, Waits on.
+- [ ] For each gap that needs something built or changed, write the card in the dossier's **Dependencies** section: Making, Not making, Done when, Waits on, and **Gates** (the one later step whose placeholder it replaces; never Phase A). Unknowns that only need an answer go in the Unknowns table instead.
 - [ ] Point to the existing card or id that owns the work. If one exists, link it instead of describing it again. Mint no new id.
 - [ ] Give shared dependencies a stable key (`DEP-<name>`), and check sibling dossiers so the key and its wording match exactly.
 - [ ] Order the tasks by their Waits on. Say which can run in parallel.
-- [ ] Check the reverse: every MISSING in checklist 5 has a task, every conflicting prior record has a task, every unsupported version feature has a task.
+- [ ] Check the reverse: every MISSING in checklist 5 has a task or an unknown, and every unsupported version feature has a task. Every conflicting prior record appears in Prior records with a proposal.
+- [ ] Where a sibling dossier proposes a different shape for the same thing, list it under **Needs resolution across dossiers** with both proposals. Do not settle it; the consolidation review decides.
 
 Evidence: the Dependencies section, and a one-line cross-reference from each source finding to its task.
 
-## 8. Plan
+## 7b. Unknowns
 
+- [ ] List everything not established by the system of record or already in the app: what, why it matters, who can resolve it, the step it gates, and a recommended default marked unsettled.
+- [ ] Group them: needed before final deployment; needs clarity from the client; can wait.
+- [ ] Never resolve one by assumption.
+
+## 8. Plan, UI first
+
+- [ ] **Phase A** comes first and is unblocked: the full interface matched to the mock (view, layout, navigation, filters, tables, drill-downs, and every state). Build it on today's data, with labelled placeholders where data is unknown; mock sample rows are allowed behind a development flag. It waits on nothing but shared frame work.
+- [ ] **Phase B onward:** one step per dependency or unknown, each replacing one named placeholder.
 - [ ] Steps are small enough to commit on their own and ordered by dependency. Each step has one clear result.
 - [ ] Each step names the files it changes (full paths), the tests that go with it, and the dependencies it waits on.
 - [ ] Tests come before implementation. Say which tests are new and which existing ones own the touched files.

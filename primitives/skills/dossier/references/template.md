@@ -34,8 +34,10 @@ Searches run:
 
 - `<command>`: <n hits | no hits>
 
-| Path | Id | Status | What it decided or owes | Effect on this work |
-| --- | --- | --- | --- | --- |
+| Path | Id | Status | What it decided, when | Reasoning then | What this work proposes now |
+| --- | --- | --- | --- | --- | --- |
+
+Records are history, not authority: none of them blocks this work.
 
 ## 3. Grounding in the current code
 
@@ -72,7 +74,9 @@ One record versus many records. Worked example with numbers.
 
 New components, each with the reason nothing existing fits.
 
-## 7. Dependencies (must land first)
+## 7. Dependencies
+
+Each one gates a single later step. None gates Phase A.
 
 ### DEP-<key> or <existing id>: <title>
 
@@ -80,23 +84,45 @@ New components, each with the reason nothing existing fits.
 **Not making:** ...
 **Done when:** ...
 **Waits on:** ...
-**Owned by:** <existing card or id, or "no owner yet">
+**Gates:** <the step whose placeholder it replaces>
+**Owned by:** <existing card or id, as history, or "no owner yet">
 **Found in:** <section and finding>
 
-## 8. Steps
+## 8. Unknowns
 
-Each step: files (full paths), its tests, the dependencies it waits on, and whether it can run in
-parallel. Tests come before the code they test.
+Resolve these before final deployment, not before building.
+
+| # | Unknown | Why it matters | Who can resolve it | Gates | Recommended default (unsettled) |
+| --- | --- | --- | --- | --- | --- |
+
+Groups:
+
+1. Needed before final deployment: ...
+2. Needs clarity from the client: ...
+3. Can wait: ...
+
+## 9. Steps
+
+### Phase A: the interface (unblocked)
+
+The full view matched to the mock: layout, navigation, filters, tables, drill-downs, and the loading,
+empty, error and populated states. Build it on today's data, with labelled placeholders where data is
+unknown; mock sample rows are allowed behind a development flag. The requester reviews the layout here.
 
 1. ...
 
-Parallel groups: ...
+### Phase B onward: real data, one dependency at a time
 
-## 9. Tests
+Each step: files (full paths), its tests, the dependency or unknown it waits on, the placeholder it
+replaces, and whether it can run in parallel. Tests come before the code they test.
+
+1. ...
+
+## 10. Tests
 
 Only the tests that own touched files, plus the new ones. Never a whole suite.
 
-## 10. Verification and QA
+## 11. Verification and QA
 
 Agent checks, each with the expected result.
 
@@ -104,12 +130,19 @@ Browser QA for the requester (at most three):
 
 1. ...
 
-## 11. Open questions
+## 12. Open questions
 
 | # | Question | Why it matters | Default if no answer |
 | --- | --- | --- | --- |
 
-## 12. Self-check
+## 13. Needs resolution across dossiers
+
+| Topic | This dossier proposes | Sibling dossier proposes | Reasoning for each |
+| --- | --- | --- | --- |
+
+The consolidation review decides these and applies the decision everywhere.
+
+## 14. Self-check
 
 <The checklist from SKILL.md, each box ticked with a pointer to the evidence, or an explanation.>
 ````
@@ -119,4 +152,4 @@ Tips:
 - A card's four lines (Making, Not making, Done when, Waits on) appear at the top and again in each dependency. Keep each to the facts.
 - Tables for mappings and lists of facts; prose for reasoning.
 - Put long quoted source text in section 1 or in an appendix, not in the report back.
-- Order sections 7 and 8 so the building agent reads the dependencies before the steps.
+- The building agent reads dependencies and unknowns before the steps, but only the steps they gate wait on them. Phase A starts at once.
